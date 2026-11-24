@@ -86,7 +86,7 @@
     const bad = rows.filter(x => !x.val);
     let dep = 0, cut = -1; for (let i = 0; i < txt.length; i++) { const c = txt[i]; if ('([{'.includes(c)) dep++; else if (')]}'.includes(c)) dep--; else if (c === op && dep === 0) { cut = i; break; } } const L0 = txt.slice(0, cut).trim(), R0 = txt.slice(cut + 1).trim();
     return {
-      txt, taut,
+      txt, taut, rows, names, op, L0, R0,
       sol: `<p>Строим таблицу истинности (1 — истина, 0 — ложь). Левая часть: <b>${esc(L0)}</b>, правая: <b>${esc(R0)}</b>, главная связка «${op}».</p>
 <table class="ct"><tr>${names.map(x => `<th>${x}</th>`).join('')}<th>лев.</th><th>прав.</th><th>итог</th></tr>${rows.map(x => `<tr>${x.v.map(b => `<td>${tf(b)}</td>`).join('')}<td>${tf(x.l)}</td><td>${tf(x.rr)}</td><td${x.val ? '' : ' class="bad"'}>${tf(x.val)}</td></tr>`).join('')}</table>
 <p><b>Вывод:</b> ${taut ? 'в последнем столбце все значения равны 1, поэтому выражение <b>является тавтологией</b>.' : `в последнем столбце есть 0 (при ${names.map((nm, i) => nm + '=' + tf(bad[0].v[i])).join(', ')}), поэтому выражение <b>не является тавтологией</b>.`}</p>`
@@ -150,11 +150,12 @@ ${V.s.map((s, i) => `<div class="stmt" data-i="${i}"><p>${i + 1}. ${esc(s[0])}</
 <section class="lesson-card"><span class="lesson-number">ЗАДАНИЕ 2 · 5 баллов</span><h2>Тавтология?</h2>
 <p>Proszę sprawdzić czy poniższe wyrażenie jest tautologią rachunku zdań:</p><p class="formula">${esc(V.t2.txt)}</p>
 <textarea rows="4" placeholder="Твоя таблица истинности и вывод…"></textarea>
+<div id="tt2"></div>
 <div><button class="button primary" id="bShow2" type="button">Показать решение</button></div><div id="sol2" hidden>${V.t2.sol}</div></section>
 <section class="lesson-card"><span class="lesson-number">ЗАДАНИЕ 3 · 5 баллов</span><h2>Промежутки на оси</h2>
 <p>Proszę zaznaczyć przedziały na osi liczbowej: A = ${esc(V.t3.A)}, B = ${esc(V.t3.B)}, C = ${esc(V.t3.C)}, a następnie wyznaczyć zbiory:</p>
 <div class="ivs">${V.t3.names.map((n, i) => `<label>${esc(n)} = <input type="text" data-iv="${i}" autocomplete="off"></label>`).join('')}</div>
-<div><button class="button primary" id="bShow3" type="button">Показать решение</button></div><div id="sol3" hidden>${V.t3.sol}</div></section>
+<div><button class="button primary" id="bCheck3" type="button">Проверить ответы</button> <span id="res3" class="score"></span> <button class="button" id="bShow3" type="button">Показать решение</button></div><div id="sol3" hidden>${V.t3.sol}</div></section>
 <section class="lesson-card"><h2>Итог</h2><p>Задание 1: <span id="t1">—</span> · Задание 2 (самооценка 0–5): <input id="m2" type="number" min="0" max="5" value="0" style="width:60px"> · Задание 3 (самооценка 0–5): <input id="m3" type="number" min="0" max="5" value="0" style="width:60px"></p><p><b id="total">Сумма: —</b></p></section>`;
     tick();
     if (window.texify) texify(app);
@@ -162,6 +163,24 @@ ${V.s.map((s, i) => `<div class="stmt" data-i="${i}"><p>${i + 1}. ${esc(s[0])}</
     app.querySelector('#bStart').onclick = () => { if (left <= 0) left = 1800; start(); };
     app.querySelector('#bStop').onclick = stop;
     app.querySelector('#bNew').onclick = build;
+
+    /* интерактивная таблица истинности (задание 2) */
+    if (!document.getElementById('ttStyle')) { const st0 = document.createElement('style'); st0.id = 'ttStyle'; st0.textContent = '.cell{min-width:38px;padding:4px 8px;border-radius:6px;border:1px solid #6a7b94;background:transparent;color:inherit;font:inherit;cursor:pointer}.cell.ok{background:#1f7a4d;color:#fff}.cell.bad{background:#a33a3a;color:#fff}.tt2t td,.tt2t th{text-align:center;padding:4px 8px}.iv-ok{outline:2px solid #1f7a4d}.iv-bad{outline:2px solid #a33a3a}'; document.head.appendChild(st0); }
+    const t2 = V.t2, host = app.querySelector('#tt2'), cells = t2.rows.map(() => [null, null, null]);
+    host.innerHTML = `<p class="muted">Или заполни таблицу кликами (клетка: ? → 1 → 0). лев. = ${esc(t2.L0)}; прав. = ${esc(t2.R0)}; итог = лев. ${t2.op} прав.</p><table class="ct tt2t"><tr>${[...t2.names, 'лев.', 'прав.', 'итог'].map(h => `<th>${h}</th>`).join('')}</tr>${t2.rows.map((x, ri) => `<tr>${x.v.map(b => `<td>${tf(b)}</td>`).join('')}${[0, 1, 2].map(c => `<td><button type="button" class="cell" data-r="${ri}" data-c="${c}">?</button></td>`).join('')}</tr>`).join('')}</table><p>Вывод: <label><input type="radio" name="taut" value="1"> тавтология</label> <label><input type="radio" name="taut" value="0"> не тавтология</label></p><button class="button primary" id="bCheck2" type="button">Проверить таблицу</button> <span id="res2" class="score"></span>`;
+    host.querySelectorAll('.cell').forEach(b => b.onclick = () => { const r0 = +b.dataset.r, c0 = +b.dataset.c, cur = cells[r0][c0], nx = cur === null ? 1 : cur === 1 ? 0 : null; cells[r0][c0] = nx; b.textContent = nx === null ? '?' : nx; b.classList.remove('ok', 'bad'); });
+    host.querySelector('#bCheck2').onclick = () => {
+      let good = 0, filled = 0; const total = t2.rows.length * 3;
+      host.querySelectorAll('.cell').forEach(b => { const r0 = +b.dataset.r, c0 = +b.dataset.c, x = t2.rows[r0], exp = [x.l, x.rr, x.val][c0] ? 1 : 0, v = cells[r0][c0]; b.classList.remove('ok', 'bad'); if (v !== null) { filled++; if (v === exp) { good++; b.classList.add('ok'); } else b.classList.add('bad'); } });
+      const t = (host.querySelector('input[name="taut"]:checked') || {}).value, verdict = t === undefined ? 'вывод не выбран' : (t === (t2.taut ? '1' : '0') ? 'вывод верный ✓' : 'вывод неверный ✗ (' + (t2.taut ? 'это тавтология' : 'не тавтология') + ')');
+      host.querySelector('#res2').textContent = `Клетки: ${good} верно из ${filled} заполненных (всего ${total}); ${verdict}`;
+    };
+    /* проверка ответов к заданию 3 без показа решения */
+    const normIv = x => x.replace(/\s+/g, '').replace(/\sqrt|sqrt/gi, '√').replace(/\infty|infinity|inf|oo/gi, '∞').replace(/\emptyset|empty|\{\}/gi, '∅').replace(/\cup|[uU]/g, '∪').replace(/[-–−]/g, '−').replace(/\+/g, '').replace(/;/g, ',').replace(/√\((\d+)\)/g, '√$1');
+    app.querySelector('#bCheck3').onclick = () => {
+      const res = V.t3.results.map(([n, v], i) => { const inp = app.querySelector(`[data-iv="${i}"]`), u = inp.value; inp.classList.remove('iv-ok', 'iv-bad'); if (!u.trim()) return `${n} ·`; const ok = normIv(u) === normIv(v); inp.classList.add(ok ? 'iv-ok' : 'iv-bad'); return `${n} ${ok ? '✓' : '✗'}`; });
+      app.querySelector('#res3').textContent = res.join(' · ');
+    };
     app.querySelector('#bShow2').onclick = () => { app.querySelector('#sol2').hidden = false; };
     app.querySelector('#bShow3').onclick = () => {
       const sol = app.querySelector('#sol3'); sol.hidden = false;
