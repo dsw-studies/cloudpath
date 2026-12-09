@@ -181,10 +181,26 @@
   if(canonicalNav){
     const rawPage = location.pathname.split('/').pop() || 'index.html';
     const currentPage = rawPage.includes('.') ? rawPage : rawPage + '.html';
-    const navHtml = Object.entries(navLabels).map(([href,labels])=>{
-      const active=href===currentPage?' class="active" aria-current="page"':'';
+    const navGroups = [
+      [null, ['index.html']],
+      [['Учёба','Nauka','Study'], ['schedule.html','lectures.html','tasks.html','practice.html','deadlines.html','student-guide.html','subject-cards.html']],
+      [['С нуля','Od zera','From scratch'], ['python-basics.html','asd-zero.html','physics-zero.html']],
+      [['Подготовка','Przygotowanie','Prep'], ['colloquium-alg1.html','colloquium.html','physics-cheatsheet.html','physics-plan-2026-11-25.html','physics-2026-11-20.html','python-2026-11-20.html']],
+      [['Программирование и ИИ','Programowanie i AI','Coding & AI'], ['languages.html','syntax.html','courses.html','setup.html','tools.html','ai.html','glossary.html','english.html']],
+      [['Университет и жизнь','Uczelnia i życie','University & life'], ['semesters.html','specdeep.html','university.html','stypendium.html','certs.html','finance.html','housing.html','parttime.html','legal.html','faq.html','resources.html']]
+    ];
+    const grouped = new Set(navGroups.flatMap(g => g[1]));
+    const rest = Object.keys(navLabels).filter(h => !grouped.has(h));
+    if (rest.length) navGroups.push([['Ещё','Więcej','More'], rest]);
+    const linkHtml = href => {
+      const labels = navLabels[href];
+      if (!labels) return '';
+      const active = href===currentPage?' class="active" aria-current="page"':'';
       return '<a href="'+href+'"'+active+' data-i18n-ru="'+labels[0]+'" data-i18n-pl="'+labels[1]+'" data-i18n-en="'+labels[2]+'">'+labels[0]+'</a>';
-    }).join('');
+    };
+    const navHtml = navGroups.map(([title, hrefs]) =>
+      (title ? '<div class="nav-group" data-i18n-ru="'+title[0]+'" data-i18n-pl="'+title[1]+'" data-i18n-en="'+title[2]+'">'+title[0]+'</div>' : '') + hrefs.map(linkHtml).join('')
+    ).join('');
     canonicalNav.innerHTML='<div class="brand">CloudPath</div>'+navHtml;
   }
 
@@ -207,6 +223,7 @@
     body>nav.toc .brand{display:block!important;width:auto!important;margin:0 10px 18px!important;padding:0!important;color:#4fd8c4!important;font:800 18px/1.5 "SFMono-Regular",Consolas,"Liberation Mono",monospace!important;letter-spacing:.08em!important;text-transform:none!important;background:none!important;border:0!important}
     body>nav.toc .brand::before,body>nav.toc .brand::after{content:none!important;display:none!important}
     body>nav.toc a{display:block!important;width:auto!important;margin:2px 0!important;padding:8px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#7e92a8!important;font:400 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;white-space:normal!important}
+    body>nav.toc .nav-group{display:block!important;margin:16px 10px 4px!important;padding:0!important;color:#4fd8c4!important;opacity:.75!important;font:700 10.5px/1.4 "SFMono-Regular",Consolas,monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important}
     body>nav.toc a:hover,body>nav.toc a.active{color:#e7ecf2!important;background:#152536!important;border:0!important;text-decoration:none!important}
     body>nav.toc a.active{color:#4fd8c4!important}
     body>nav.toc~.main{margin-left:250px!important}
