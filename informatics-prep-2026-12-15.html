@@ -1,0 +1,138 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Подготовка к ćwiczenia по Podstawy informatyki 15.12: системы счисления, арифметика, U2, машина Тьюринга с разборами, тренажёр и контрольная на время."><meta name="robots" content="noindex,nofollow,noarchive"><title>Информатика 15.12: системы счисления, U2, машина Тьюринга — CloudPath</title><link rel="icon" href="cloudpath-icon.svg"><link rel="stylesheet" href="dashboard.css?v=20261026-1"><link rel="stylesheet" href="enhanced.css?v=20261026-1"><link rel="stylesheet" href="authored-study.css?v=20261026-1"><style>.physics-task.authored-task{display:block}.lesson-card{margin:16px 0}.lesson-card h3{margin:16px 0 6px;color:#74ddcb}.lesson-card ul{color:#c1d1dc;line-height:1.7;padding-left:20px}.lesson-card table{border-collapse:collapse;width:100%;margin:10px 0;color:#c1d1dc}.lesson-card td,.lesson-card th{border:1px solid #29495e;padding:6px 10px;text-align:left}.lesson-card th{background:#102333}.board{margin:14px 0}.board img{width:100%;border-radius:10px;background:#fff;border:1px solid #29495e}.board figcaption,.plot figcaption{color:#8aa3b5;font-size:.9em;margin-top:6px}.authored-content>.lesson-card{min-width:0}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}.plot{margin:14px 0}.plot svg{width:100%;max-width:520px;background:#0b1a26;border:1px solid #29495e;border-radius:10px}</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><nav class="toc" aria-label="Навигация CloudPath"><div class="brand">CloudPath</div><a href="index.html" data-i18n-ru="⌂ Учебный кабинет" data-i18n-pl="⌂ Panel nauki" data-i18n-en="⌂ Study dashboard">⌂ Учебный кабинет</a><a href="schedule.html" data-i18n-ru="🗓 Расписание" data-i18n-pl="🗓 Plan zajęć" data-i18n-en="🗓 Schedule">🗓 Расписание</a><a href="colloquium-alg1.html" data-i18n-ru="📝 Коллоквиум · алгебра" data-i18n-pl="📝 Kolokwium · algebra" data-i18n-en="📝 Colloquium · algebra">📝 Коллоквиум · алгебра</a><a href="colloquium.html" data-i18n-ru="📝 Коллоквиум · матанализ" data-i18n-pl="📝 Kolokwium · analiza" data-i18n-en="📝 Colloquium · analysis">📝 Коллоквиум · матанализ</a><a href="physics-lectures.html" data-i18n-ru="Физика · конспект 1–4" data-i18n-pl="Fizyka · notatki 1–4" data-i18n-en="Physics · lectures 1–4">Физика · конспект 1–4</a><a href="physics-list-1.html" data-i18n-ru="Физика · задачи 1–26" data-i18n-pl="Fizyka · zadania 1–26" data-i18n-en="Physics · problems 1–26">Физика · задачи 1–26</a><a href="physics-list-2.html" data-i18n-ru="Физика · задачи 2.1–2.17" data-i18n-pl="Fizyka · zadania 2.1–2.17" data-i18n-en="Physics · problems 2.1–2.17">Физика · задачи 2.1–2.17</a><a href="physics-list-3.html" data-i18n-ru="Физика · задачи 3.1–3.20" data-i18n-pl="Fizyka · zadania 3.1–3.20" data-i18n-en="Physics · problems 3.1–3.20">Физика · задачи 3.1–3.20</a><a href="physics-lectures-5.html" data-i18n-ru="Физика · лекция 5 (колебания)" data-i18n-pl="Fizyka · wykład 5 (drgania)" data-i18n-en="Physics · lecture 5 (oscillations)">Физика · лекция 5 (колебания)</a><a href="physics-2026-10-30.html" data-i18n-ru="Физика 30.10" data-i18n-pl="Fizyka 30.10" data-i18n-en="Physics 30.10">Физика 30.10</a><a href="mathematics-2026-10-30.html" data-i18n-ru="Математика 30.10" data-i18n-pl="Matematyka 30.10" data-i18n-en="Maths 30.10">Математика 30.10</a><a href="python-basics.html" data-i18n-ru="Python с нуля" data-i18n-pl="Python od zera" data-i18n-en="Python from scratch">Python с нуля</a><a href="colloquium-phys.html" data-i18n-ru="Коллоквиум · Физика" data-i18n-pl="Kolokwium · Fizyka" data-i18n-en="Colloquium · Physics">Коллоквиум · Физика</a><a href="informatics-review.html" data-i18n-ru="Информатика: повтор" data-i18n-pl="Informatyka: powtórka" data-i18n-en="Informatics review">Информатика: повтор</a><a href="python-trainer.html" data-i18n-ru="Python: тренажёр" data-i18n-pl="Python: trener" data-i18n-en="Python trainer">Python: тренажёр</a><a href="informatics-2026-11-09.html" data-i18n-ru="Информатика 09.11" data-i18n-pl="Informatyka 09.11" data-i18n-en="Informatics 09.11">Информатика 09.11</a><a href="analysis-2026-12-04.html" data-i18n-ru="📐 Матанализ 04.12" data-i18n-pl="📐 Analiza 04.12" data-i18n-en="📐 Analysis 4 Dec">📐 Матанализ 04.12</a><a href="algebra-2026-12-04.html" data-i18n-ru="🧮 Алгебра 04.12" data-i18n-pl="🧮 Algebra 04.12" data-i18n-en="🧮 Algebra 4 Dec">🧮 Алгебра 04.12</a><a href="physics-2026-12-04.html" data-i18n-ru="🪐 Физика 04.12" data-i18n-pl="🪐 Fizyka 04.12" data-i18n-en="🪐 Physics 4 Dec">🪐 Физика 04.12</a><a href="physics-2026-11-20.html" data-i18n-ru="Физика 20.11" data-i18n-pl="Fizyka 20.11" data-i18n-en="Physics 20 Nov">Физика 20.11</a><a href="python-2026-11-20.html" data-i18n-ru="Python 20.11" data-i18n-pl="Python 20.11" data-i18n-en="Python 20.11">Python 20.11</a><a href="python-2026-11-06.html" data-i18n-ru="Python 06.11" data-i18n-pl="Python 06.11" data-i18n-en="Python 06.11">Python 06.11</a><a href="asd-zero.html" data-i18n-ru="ASD с нуля" data-i18n-pl="ASD od zera" data-i18n-en="ASD from scratch">ASD с нуля</a><a href="physics-zero.html" data-i18n-ru="Физика с нуля (листы 1–2)" data-i18n-pl="Fizyka od zera (listy 1–2)" data-i18n-en="Physics from scratch (lists 1–2)">Физика с нуля (листы 1–2)</a><a href="algorithms-2026-11-13.html" data-i18n-ru="ASD · графы и MST (13.11)" data-i18n-pl="ASD · grafy i MST (13.11)" data-i18n-en="ASD · graphs and MST (13 Nov)">ASD · графы и MST (13.11)</a><a href="informatics-notes.html" data-i18n-ru="Информатика · конспект" data-i18n-pl="Informatyka · notatki" data-i18n-en="Informatics · notes">Информатика · конспект</a><a href="informatics-list-1.html" data-i18n-ru="Информатика · задачи гр.1" data-i18n-pl="Informatyka · zadania gr.1" data-i18n-en="Informatics · group 1 tasks">Информатика · задачи гр.1</a><a href="lessons-2026-10-23.html" data-i18n-ru="Конспект 23.10" data-i18n-pl="Notatki 23.10" data-i18n-en="Notes 23 Oct">Конспект 23.10</a><a href="glossary.html" data-i18n-ru="Глоссарий (чайник)" data-i18n-pl="Słowniczek (dla początkujących)" data-i18n-en="Glossary (beginner)">Глоссарий (чайник)</a><a href="semesters.html" data-i18n-ru="Семестры 1–7" data-i18n-pl="Semestry 1–7" data-i18n-en="Semesters 1–7">Семестры 1–7</a><a href="specdeep.html" data-i18n-ru="Спец. курсы подробно" data-i18n-pl="Kursy specjalizacyjne szczegółowo" data-i18n-en="Specialization courses in detail">Спец. курсы подробно</a><a href="languages.html" data-i18n-ru="Языки" data-i18n-pl="Języki" data-i18n-en="Languages">Языки</a><a href="syntax.html" data-i18n-ru="Синтаксис языков" data-i18n-pl="Składnia języków" data-i18n-en="Language syntax">Синтаксис языков</a><a href="courses.html" data-i18n-ru="Бесплатные курсы" data-i18n-pl="Darmowe kursy" data-i18n-en="Free courses">Бесплатные курсы</a><a href="english.html" data-i18n-ru="Английский" data-i18n-pl="Angielski" data-i18n-en="English">Английский</a><a href="ai.html" data-i18n-ru="Работа с ИИ" data-i18n-pl="Praca z AI" data-i18n-en="Working with AI">Работа с ИИ</a><a href="tools.html" data-i18n-ru="Приложения" data-i18n-pl="Aplikacje" data-i18n-en="Apps">Приложения</a><a href="setup.html" data-i18n-ru="Установка с нуля" data-i18n-pl="Instalacja od zera" data-i18n-en="Setup from scratch">Установка с нуля</a><a href="certs.html" data-i18n-ru="Сертификаты" data-i18n-pl="Certyfikaty" data-i18n-en="Certificates">Сертификаты</a><a href="finance.html" data-i18n-ru="Финансы / RKM" data-i18n-pl="Finanse / RKM" data-i18n-en="Finance / RKM">Финансы / RKM</a><a href="housing.html" data-i18n-ru="Жильё" data-i18n-pl="Mieszkanie" data-i18n-en="Housing">Жильё</a><a href="parttime.html" data-i18n-ru="Подработка" data-i18n-pl="Praca dodatkowa" data-i18n-en="Part-time work">Подработка</a><a href="legal.html" data-i18n-ru="Легализация пребывания" data-i18n-pl="Legalizacja pobytu" data-i18n-en="Stay legalization">Легализация пребывания</a><a href="faq.html" data-i18n-ru="FAQ — если что-то пошло не так" data-i18n-pl="FAQ — gdy coś pójdzie nie tak" data-i18n-en="FAQ — if something goes wrong">FAQ — если что-то пошло не так</a><a href="resources.html" data-i18n-ru="Ресурсы" data-i18n-pl="Zasoby" data-i18n-en="Resources">Ресурсы</a><a href="university.html" data-i18n-ru="ABC студента DSW Ideis" data-i18n-pl="ABC studenta DSW Ideis" data-i18n-en="DSW Ideis student ABC">ABC студента DSW Ideis</a></nav><main class="main" id="main-content"><header class="hero"><div class="eyebrow">Podstawy informatyki · ćwiczenia (mgr inż. Mateusz Hyk) · wtorek 15.12.2026</div><h1>Информатика 15.12: системы счисления → машина Тьюринга</h1><p>Короткая теория, разобранные машины Тьюринга с прогоном по шагам, тренажёр, в котором можно запустить свою машину, и контрольная на 30 минут с ответами.</p></header><div class="wrap"><div class="notice">По материалам курса: задачи группы 1 (системы счисления, двоичная арифметика, U2) и словам преподавателя «машина Тьюринга — на пятёрку». Что именно будет на ćwiczenia, точно неизвестно: если кто-то из группы знает, сверься.</div><section class="authored-content">
+
+<div class="lesson-card" id="l1"><span class="lesson-number">1</span><h2>Системы счисления: одна формула на всё</h2><p>Число в системе с основанием b (<i>system pozycyjny o podstawie b</i>):</p><p>\[(a_n a_{n-1}\dots a_1 a_0\,.\,a_{-1}a_{-2}\dots)_b=\sum_i a_i\,b^{\,i},\qquad 0\le a_i\le b-1\]</p><ul><li>Цифры в 16-ричной: 0–9, A=10, B=11, C=12, D=13, E=14, F=15.</li><li><b>b → 10</b>: умножаем каждую цифру на bⁱ (позиции справа налево с 0, после точки −1, −2, …) и складываем.</li><li><b>10 → b, целая часть</b>: делим на b, пишем остатки, читаем <b>снизу вверх</b>.</li><li><b>10 → b, дробная часть</b>: умножаем дробь на b, целую часть результата выписываем, продолжаем с дробной; читаем <b>сверху вниз</b>.</li><li><b>2 ↔ 8 ↔ 16</b> напрямую: группы по <b>3</b> бита (8) или по <b>4</b> бита (16) <b>от точки</b> (у целой части справа налево, у дроби слева направо), недостающие дополнить нулями.</li><li>Между двумя «неудобными» основаниями (например 6 → 5): через десятичную.</li></ul>
+<h3>Пример: 2026₁₀ во всех системах</h3><table><tr><th>основание</th><th>как</th><th>результат</th></tr><tr><td>2</td><td>2026 = 1024+512+256+128+64+32+8+2</td><td>11111101010₂</td></tr><tr><td>8</td><td>11 | 111 | 101 | 010 → 3 7 5 2</td><td>3752₈</td></tr><tr><td>16</td><td>111 | 1110 | 1010 → 7 E A</td><td>7EA₁₆</td></tr><tr><td>6</td><td>2026:6=337 r4; 337:6=56 r1; 56:6=9 r2; 9:6=1 r3; 1:6=0 r1</td><td>13214₆</td></tr></table>
+<p>Проверка 6-ричной: 1·1296 + 3·216 + 2·36 + 1·6 + 4 = 1296+648+72+6+4 = 2026 ✓.</p>
+<h3>Дробь: 0,6875₁₀ → 2</h3><p>0,6875·2 = <b>1</b>,375 → 0,375·2 = <b>0</b>,75 → 0,75·2 = <b>1</b>,5 → 0,5·2 = <b>1</b>,0 → стоп. Читаем сверху: <b>0,1011₂</b>. Проверка: ½ + ⅛ + 1⁄16 = 0,6875 ✓.</p><p>Если дробь не кончается (например 0,1₁₀ = 0,0(0011)₂ — период), считают до нужного числа знаков.</p></div>
+
+<div class="lesson-card" id="l2"><span class="lesson-number">2</span><h2>Арифметика в других системах</h2><p>Всё как «в столбик» в десятичной, только перенос происходит на <b>b</b>, а не на 10.</p><ul><li><b>Сложение</b>: если сумма в разряде ≥ b, пишем (сумма − b) и переносим 1.</li><li><b>Вычитание</b>: если не хватает, занимаем 1 у старшего разряда — это даёт <b>+b</b> к текущему.</li><li><b>Умножение в двоичной</b>: сдвиги и сложение (умножить на 10₂ = дописать 0).</li></ul>
+<p><b>Пример (8):</b> 457₈ + 376₈: 7+6 = 13 = 8+5 → 5, перенос 1; 5+7+1 = 13 → 5, перенос 1; 4+3+1 = 8 → 0, перенос 1. Ответ <b>1055₈</b>. Проверка: 303 + 254 = 557 = 512+40+5 ✓.</p>
+<p><b>Пример (16):</b> A9₁₆ + 5C₁₆: 9+12 = 21 = 16+5 → 5, перенос 1; 10+5+1 = 16 → 0, перенос 1. Ответ <b>105₁₆</b> (169 + 92 = 261 ✓).</p>
+<p><b>Пример (2):</b> 1011₂ · 110₂ = 1011·100 + 1011·10 = 101100 + 10110 = <b>1000010₂</b> (11·6 = 66 ✓).</p>
+<p><b>Пример (2), вычитание:</b> 111111₂ − 1101₂ = <b>110010₂</b> (63 − 13 = 50 ✓).</p></div>
+
+<div class="lesson-card" id="l3"><span class="lesson-number">3</span><h2>Kod U2 (дополнительный код)</h2><ul><li>n бит без знака: 0 … 2ⁿ − 1. В U2: <b>−2ⁿ⁻¹ … 2ⁿ⁻¹ − 1</b> (8 бит: −128 … 127).</li><li>Старший бит имеет вес <b>−2ⁿ⁻¹</b>: 11101100 = −128 + 64+32+8+4 = −20.</li><li><b>Отрицательное число −x</b>: записать x в двоичной на n бит, <b>инвертировать</b> все биты, <b>прибавить 1</b>.</li></ul><p>−45 на 8 бит: 45 = 00101101 → инверсия 11010010 → +1 → <b>11010011</b>.</p><p>Сложение в U2 обычное, перенос за пределы n бит отбрасывается. Переполнение — когда складываем два числа одного знака, а получаем знак другой.</p></div>
+
+<div class="lesson-card" id="l4"><span class="lesson-number">4</span><h2>Машина Тьюринга: что это</h2><ul><li><b>Taśma</b> (лента) — бесконечная в обе стороны, разбита на клетки. В каждой символ; пустая клетка — <b>blank</b> (на доске обычно <b>B</b>, □ или #; в тренажёре ниже — <code>_</code>).</li><li><b>Głowica</b> (головка) — стоит над одной клеткой, читает и пишет символ, двигается на 1 клетку <b>L</b> (lewo) или <b>R/P</b> (prawo), или стоит <b>S</b>.</li><li><b>Stany</b> (состояния) — q0 начальное, плюс состояние остановки (qH, или qT/qN — «да/нет»).</li><li><b>Funkcja przejścia</b> δ — таблица правил:</li></ul><p>\[\delta(q,\ a) = (q',\ b,\ \text{ruch})\]</p><p>«Если я в состоянии q и читаю a, то пишу b, двигаюсь, перехожу в q'.» Машина останавливается, когда для пары (состояние, символ) правила нет или пришла в состояние остановки.</p><p>Формально: M = (Q, Σ, Γ, δ, q₀, B, F) — состояния, входной алфавит, алфавит ленты (Σ плюс B и служебные символы), функция переходов, начальное состояние, blank, конечные (принимающие) состояния.</p><h3>Как строить машину с нуля (рецепт)</h3><ol><li>Описать идею словами: «иду вправо до конца, потом…».</li><li>Каждый этап идеи — отдельное состояние (q0 — «иду вправо», q1 — «возвращаюсь» …).</li><li>Для каждого состояния перебрать <b>все</b> символы, которые могут попасться (0, 1, B, служебные X/Y) и написать правило.</li><li>Прогнать на 2–3 входах, включая крайние (пустое слово, одна буква, «перенос через весь разряд»).</li></ol><p><b>Конфигурация</b> (для прогона по шагам) записывается так: содержимое ленты, где перед символом под головкой стоит состояние, например <code>1 0 q1 1 1</code> — машина в q1, головка над третьим символом.</p></div>
+
+<div class="lesson-card" id="l5"><span class="lesson-number">5</span><h2>Машина 1: инверсия битов (разминка)</h2><p>Вход: двоичное слово, головка на первом символе. Выход: каждый 0 → 1, 1 → 0.</p><table><tr><th>состояние</th><th>0</th><th>1</th><th>B</th></tr><tr><td>q0</td><td>q0, 1, R</td><td>q0, 0, R</td><td>qH, B, S</td></tr></table><p>Прогон на 101: <code>q0 1 0 1</code> → <code>0 q0 0 1</code> → <code>0 1 q0 1</code> → <code>0 1 0 q0 B</code> → <code>0 1 0 qH B</code>. Результат <b>010</b>.</p></div>
+
+<div class="lesson-card" id="l6"><span class="lesson-number">6</span><h2>Машина 2: двоичный инкремент (+1)</h2><p>Идея: дойти до последней цифры, затем идти влево: 1 → 0 (перенос идёт дальше), первый встреченный 0 или B → 1 и стоп.</p><table><tr><th>состояние</th><th>0</th><th>1</th><th>B</th><th>смысл</th></tr><tr><td>q0</td><td>q0, 0, R</td><td>q0, 1, R</td><td>q1, B, L</td><td>иду вправо к концу</td></tr><tr><td>q1</td><td>qH, 1, S</td><td>q1, 0, L</td><td>qH, 1, S</td><td>прибавляю 1 с переносом</td></tr></table><p>Прогон на 1011 (11₁₀):</p><p><code>q0 1011</code> → <code>1 q0 011</code> → <code>10 q0 11</code> → <code>101 q0 1</code> → <code>1011 q0 B</code> → <code>101 q1 1</code> → <code>10 q1 10</code> → <code>1 q1 000</code> → <code>1 qH 100</code>. Результат <b>1100</b> = 12 ✓.</p><p>Крайний случай 111: переносы доходят до B слева от числа, туда пишется 1 → <b>1000</b>.</p></div>
+
+<div class="lesson-card" id="l7"><span class="lesson-number">7</span><h2>Машина 3: сложение в унарной системе</h2><p>Число n записано n единицами. Вход <code>111+11</code> (3+2), выход <code>11111</code>. Идея: «+» заменить на 1 (стало на одну единицу больше), затем стереть последнюю 1.</p><table><tr><th>состояние</th><th>1</th><th>+</th><th>B</th></tr><tr><td>q0</td><td>q0, 1, R</td><td>q1, 1, R</td><td>—</td></tr><tr><td>q1</td><td>q1, 1, R</td><td>—</td><td>q2, B, L</td></tr><tr><td>q2</td><td>qH, B, S</td><td>—</td><td>—</td></tr></table><p>Работает и для «111+» (3+0): единица на месте «+» сама же и стирается.</p></div>
+
+<div class="lesson-card" id="l8"><span class="lesson-number">8</span><h2>Машина 4: копирование (1ⁿ → 1ⁿ 0 1ⁿ)</h2><p>Идея: пометить очередную 1 как X, сбегать вправо и дописать 1 в конец копии, вернуться к X, взять следующую. Когда исходные 1 кончились — вернуть X обратно в 1.</p><table><tr><th>состояние</th><th>1</th><th>0</th><th>X</th><th>B</th><th>смысл</th></tr><tr><td>q0</td><td>q1, X, R</td><td>q4, 0, L</td><td>—</td><td>qH, B, S</td><td>беру следующую 1</td></tr><tr><td>q1</td><td>q1, 1, R</td><td>q2, 0, R</td><td>—</td><td>q2, 0, R</td><td>иду к разделителю (если его нет — пишу)</td></tr><tr><td>q2</td><td>q2, 1, R</td><td>—</td><td>—</td><td>q3, 1, L</td><td>дописываю 1 в конец копии</td></tr><tr><td>q3</td><td>q3, 1, L</td><td>q3, 0, L</td><td>q0, X, R</td><td>—</td><td>возвращаюсь к X</td></tr><tr><td>q4</td><td>—</td><td>—</td><td>q4, 1, L</td><td>qH, B, R</td><td>X → 1, конец</td></tr></table><p>11 → <b>11011</b>. Приём «пометить символ и сбегать» — главный в задачах на 5: копирование, сравнение, палиндромы, 0ⁿ1ⁿ.</p></div>
+
+<div class="lesson-card" id="l9"><span class="lesson-number">9</span><h2>Машина 5: палиндром над {a, b}</h2><p>Идея: стереть первую букву и «запомнить» её состоянием (qa или qb), дойти до конца, сравнить с последней, стереть её, вернуться в начало. qT — «да, палиндром», qN — «нет».</p><table><tr><th>состояние</th><th>a</th><th>b</th><th>B</th></tr><tr><td>q0</td><td>qa, B, R</td><td>qb, B, R</td><td>qT, B, S</td></tr><tr><td>qa (помню a)</td><td>qa, a, R</td><td>qa, b, R</td><td>qa2, B, L</td></tr><tr><td>qa2 (последняя = a?)</td><td>q3, B, L</td><td>qN, b, S</td><td>qT, B, S</td></tr><tr><td>qb (помню b)</td><td>qb, a, R</td><td>qb, b, R</td><td>qb2, B, L</td></tr><tr><td>qb2 (последняя = b?)</td><td>qN, a, S</td><td>q3, B, L</td><td>qT, B, S</td></tr><tr><td>q3 (назад)</td><td>q3, a, L</td><td>q3, b, L</td><td>q0, B, R</td></tr></table><p>abba → T, aba → T, ab → N, пустое слово → T. В qa2 символ B означает, что слово было из одной буквы, — это тоже палиндром.</p></div>
+
+<div class="lesson-card" id="l10"><span class="lesson-number">10</span><h2>Тренажёр: запусти свою машину</h2><p>Одно правило на строку: <code>состояние,читаю -&gt; новое_состояние,пишу,ход</code>, ход L / R (или P) / S. Пустая клетка — <code>_</code>. Остановка: qH, qT («да»), qN («нет») или если правила нет.</p>
+<div class="tm"><div class="tm-row"><label>Готовая машина: <select id="tmPreset"></select></label><label>Вход: <input id="tmInput" size="18"></label></div>
+<textarea id="tmRules" rows="10" spellcheck="false"></textarea>
+<div class="tm-row"><button id="tmReset">⟲ Сброс</button><button id="tmStep">Шаг ▶</button><button id="tmRun">Выполнить ▶▶</button><span id="tmStatus"></span></div>
+<div id="tmTape" class="tm-tape"></div><ol id="tmLog" class="tm-log"></ol></div></div>
+
+<div class="lesson-card" id="l11"><span class="lesson-number">11</span><h2>Контрольная на 30 минут</h2><p>Таймер — и без подсказок. Ответы под каждым заданием, открывай после.</p><ol>
+<li>Переведи 1000₁₀ в системы 2, 8, 16 и 5.<details><summary>ответ</summary>1111101000₂; 1750₈; 3E8₁₆; 13000₅ (1000:5=200 r0; 200:5=40 r0; 40:5=8 r0; 8:5=1 r3; 1:5=0 r1).</details></li>
+<li>Переведи в десятичную: 10110,101₂; 274₈; 1F,8₁₆; 2104₅.<details><summary>ответ</summary>22,625; 188; 31,5; 2·125+1·25+0+4 = 279.</details></li>
+<li>Переведи 0,40625₁₀ в двоичную.<details><summary>ответ</summary>0,40625·2=0,8125→0; ·2=1,625→1; 0,625·2=1,25→1; 0,25·2=0,5→0; ·2=1,0→1. Ответ 0,01101₂.</details></li>
+<li>Переведи 3A7₁₆ в восьмеричную, не через десятичную.<details><summary>ответ</summary>0011 1010 0111 → 001 110 100 111 → 1647₈ (проверка: 935₁₀).</details></li>
+<li>Вычисли: 1101101₂ + 111011₂; 10100₂ − 1011₂; 1101₂ · 101₂.<details><summary>ответ</summary>10101000₂ (109+59=168); 1001₂ (20−11=9); 1000001₂ (13·5=65).</details></li>
+<li>Вычисли: 735₈ + 546₈ и 3C₁₆ · 2₁₆.<details><summary>ответ</summary>1503₈ (477+358=835); 78₁₆ (60·2=120).</details></li>
+<li>U2 на 8 бит: запиши −77 и −1; какое число 10010110? Диапазон 6-битного U2?<details><summary>ответ</summary>−77: 77=01001101 → 10110010 → +1 → 10110011. −1 = 11111111. 10010110 = −128+16+4+2 = −106. 6 бит: −32…31.</details></li>
+<li>Прогони машину-инкремент (раздел 6) на 1001: выпиши все конфигурации.<details><summary>ответ</summary>q0 1001 → 1 q0 001 → 10 q0 01 → 100 q0 1 → 1001 q0 B → 100 q1 1 → 10 q1 00 → 10 qH 10. Результат 1010.</details></li>
+<li>Построй машину, которая умножает двоичное число на 2.<details><summary>ответ</summary>q0,0→q0,0,R; q0,1→q0,1,R; q0,B→qH,0,S (дописать 0 в конец).</details></li>
+<li>Построй машину, которая для двоичного слова отвечает «чётное ли число» (qT/qN).<details><summary>ответ</summary>q0: 0,1 → R; B → q1,B,L. q1: 0 → qT; 1 → qN; B → qN (пустое слово). Чётно ⇔ последняя цифра 0.</details></li>
+<li><b>(на 5)</b> Построй машину, принимающую слова 0ⁿ1ⁿ (n ≥ 0): 01, 0011, 000111 — да; 001, 011, 10 — нет.<details><summary>ответ</summary>Идея: 0 → X, бегу вправо к первой 1 → Y, возвращаюсь к X, повторяю. Когда 0 кончились — проверяю, что справа только Y.<br><code>q0,0→q1,X,R; q0,Y→q3,Y,R; q0,_→qT,_,S</code><br><code>q1,0→q1,0,R; q1,Y→q1,Y,R; q1,1→q2,Y,L</code><br><code>q2,0→q2,0,L; q2,Y→q2,Y,L; q2,X→q0,X,R</code><br><code>q3,Y→q3,Y,R; q3,_→qT,_,S</code><br>Остальные случаи — правила нет → отказ. Проверь в тренажёре: пресет «0ⁿ1ⁿ».</details></li></ol></div>
+
+</section></div><footer>CloudPath · Информатика 15.12</footer></main>
+<style>
+.tm textarea{width:100%;font:13px/1.4 Consolas,monospace;background:#0b1622;color:#dfe7ef;border:1px solid #2a3b4d;border-radius:8px;padding:8px;margin:8px 0}
+.tm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.tm input,.tm select{background:#0b1622;color:#dfe7ef;border:1px solid #2a3b4d;border-radius:6px;padding:5px 7px;font:13px Consolas,monospace}
+.tm button{background:#152536;color:#4fd8c4;border:1px solid #24405a;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+#tmStatus{color:#9fb3c8}
+.tm-tape{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0;font:15px Consolas,monospace}
+.tm-tape span{min-width:28px;text-align:center;padding:5px 3px;border:1px solid #2a3b4d;border-radius:5px;background:#0b1622}
+.tm-tape span.head{border-color:#4fd8c4;background:#123832;color:#4fd8c4;font-weight:700}
+.tm-log{max-height:220px;overflow:auto;font:12px/1.5 Consolas,monospace;color:#9fb3c8}
+</style>
+<script>
+(function(){
+const P={
+ 'Инверсия битов':['101',`q0,0 -> q0,1,R
+q0,1 -> q0,0,R
+q0,_ -> qH,_,S`],
+ 'Инкремент (+1)':['1011',`q0,0 -> q0,0,R
+q0,1 -> q0,1,R
+q0,_ -> q1,_,L
+q1,1 -> q1,0,L
+q1,0 -> qH,1,S
+q1,_ -> qH,1,S`],
+ 'Унарное сложение':['111+11',`q0,1 -> q0,1,R
+q0,+ -> q1,1,R
+q1,1 -> q1,1,R
+q1,_ -> q2,_,L
+q2,1 -> qH,_,S`],
+ 'Копирование 1ⁿ → 1ⁿ0 1ⁿ':['111',`q0,1 -> q1,X,R
+q0,0 -> q4,0,L
+q0,_ -> qH,_,S
+q1,1 -> q1,1,R
+q1,0 -> q2,0,R
+q1,_ -> q2,0,R
+q2,1 -> q2,1,R
+q2,_ -> q3,1,L
+q3,1 -> q3,1,L
+q3,0 -> q3,0,L
+q3,X -> q0,X,R
+q4,X -> q4,1,L
+q4,_ -> qH,_,R`],
+ 'Палиндром {a,b}':['abba',`q0,a -> qa,_,R
+q0,b -> qb,_,R
+q0,_ -> qT,_,S
+qa,a -> qa,a,R
+qa,b -> qa,b,R
+qa,_ -> qa2,_,L
+qa2,a -> q3,_,L
+qa2,b -> qN,b,S
+qa2,_ -> qT,_,S
+qb,a -> qb,a,R
+qb,b -> qb,b,R
+qb,_ -> qb2,_,L
+qb2,b -> q3,_,L
+qb2,a -> qN,a,S
+qb2,_ -> qT,_,S
+q3,a -> q3,a,L
+q3,b -> q3,b,L
+q3,_ -> q0,_,R`],
+ '0ⁿ1ⁿ':['000111',`q0,0 -> q1,X,R
+q0,Y -> q3,Y,R
+q0,_ -> qT,_,S
+q1,0 -> q1,0,R
+q1,Y -> q1,Y,R
+q1,1 -> q2,Y,L
+q2,0 -> q2,0,L
+q2,Y -> q2,Y,L
+q2,X -> q0,X,R
+q3,Y -> q3,Y,R
+q3,_ -> qT,_,S`],
+ 'Своя машина':['',`q0,_ -> qH,_,S`]};
+const $=id=>document.getElementById(id), sel=$('tmPreset');
+if(!sel) return;
+Object.keys(P).forEach(k=>sel.add(new Option(k,k)));
+let tape,head,state,rules,steps,done;
+function parse(){const r={};let bad=[];$('tmRules').value.split('\n').forEach((l,i)=>{l=l.replace(/#.*/,'').trim();if(!l)return;const m=l.match(/^(\w+)\s*,\s*(\S)\s*-+>\s*(\w+)\s*,\s*(\S)\s*,\s*([LRPSN])$/i);if(!m){bad.push(i+1);return;}r[m[1]+'|'+m[2]]=[m[3],m[4],{L:-1,R:1,P:1,S:0,N:0}[m[5].toUpperCase()]];});return [r,bad];}
+function reset(){const[r,bad]=parse();rules=r;tape={};[...$('tmInput').value.replace(/ /g,'_')].forEach((c,i)=>tape[i]=c);head=0;state='q0';steps=0;done=false;$('tmLog').innerHTML='';status(bad.length?'⚠ не понял строки: '+bad.join(', '):'готово к запуску');draw();}
+function cell(i){return tape[i]===undefined?'_':tape[i];}
+function conf(){const ks=Object.keys(tape).map(Number).filter(i=>tape[i]!=='_');let lo=Math.min(head,...ks),hi=Math.max(head,...ks);if(!isFinite(lo)){lo=hi=head;}let s='';for(let i=lo;i<=hi;i++){s+=(i===head?state+' ':'')+(cell(i)==='_'?'B':cell(i))+(i===head?' ':'');}return s.trim();}
+function draw(){const ks=Object.keys(tape).map(Number);let lo=Math.min(head,...ks,0)-1,hi=Math.max(head,...ks,0)+1;let h='';for(let i=lo;i<=hi;i++)h+='<span class="'+(i===head?'head':'')+'">'+(cell(i)==='_'?'□':cell(i))+'</span>';$('tmTape').innerHTML=h;}
+function status(t){$('tmStatus').textContent='состояние '+state+' · шаг '+steps+' · '+t;}
+function step(){if(done)return false;const halt={qH:'стоп (qH)',qT:'✅ ПРИНЯТО (qT)',qN:'❌ ОТВЕРГНУТО (qN)'};if(halt[state]){done=true;status(halt[state]);return false;}const r=rules[state+'|'+cell(head)];if(!r){done=true;status('нет правила для ('+state+', '+cell(head)+') — остановка'+(/^q[HT]$/.test(state)?'':' (отказ)'));return false;}
+const li=document.createElement('li');li.textContent=conf();$('tmLog').appendChild(li);tape[head]=r[1];head+=r[2];state=r[0];steps++;draw();status('…');if(halt[state]){done=true;const l2=document.createElement('li');l2.textContent=conf();$('tmLog').appendChild(l2);status(halt[state]);}return !done;}
+sel.onchange=()=>{const p=P[sel.value];$('tmInput').value=p[0];$('tmRules').value=p[1];reset();};
+$('tmReset').onclick=reset;$('tmInput').onchange=reset;$('tmRules').onchange=reset;
+$('tmStep').onclick=()=>{if(done)reset();step();};
+$('tmRun').onclick=()=>{if(done)reset();let n=0;while(step()&&++n<5000);if(n>=5000)status('5000 шагов — похоже на зацикливание');};
+sel.value='Инкремент (+1)';sel.onchange();
+window.__tm={setPreset:k=>{sel.value=k;sel.onchange();},run:inp=>{$('tmInput').value=inp;reset();let n=0;while(step()&&++n<5000);return{state,tape:Object.keys(tape).map(Number).sort((a,b)=>a-b).map(i=>tape[i]).join('').replace(/^_+|_+$/g,'')};}};
+})();
+</script><script src="site-enhancements.js?v=20261213-2"></script><script src="search-data.js?v=20261213-1"></script><script src="search-widget.js?v=20261116-1"></script></body></html>

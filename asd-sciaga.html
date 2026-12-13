@@ -1,0 +1,142 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Шпаргалка ASD на лист A4: сложность, поиск, сортировки, стек/очередь/куча, рекурсия, графы, MST, Хаффман, ДП."><meta name="robots" content="noindex,nofollow,noarchive"><title>Ściąga ASD — sprawdzian 16.12 — CloudPath</title><link rel="icon" href="cloudpath-icon.svg"><link rel="stylesheet" href="dashboard.css?v=20261026-1"><link rel="stylesheet" href="enhanced.css?v=20261026-1"><link rel="stylesheet" href="authored-study.css?v=20261026-1"><style>.physics-task.authored-task{display:block}.lesson-card{margin:16px 0}.lesson-card h3{margin:16px 0 6px;color:#74ddcb}.lesson-card ul{color:#c1d1dc;line-height:1.7;padding-left:20px}.lesson-card table{border-collapse:collapse;width:100%;margin:10px 0;color:#c1d1dc}.lesson-card td,.lesson-card th{border:1px solid #29495e;padding:6px 10px;text-align:left}.lesson-card th{background:#102333}.board{margin:14px 0}.board img{width:100%;border-radius:10px;background:#fff;border:1px solid #29495e}.board figcaption,.plot figcaption{color:#8aa3b5;font-size:.9em;margin-top:6px}.authored-content>.lesson-card{min-width:0}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}.plot{margin:14px 0}.plot svg{width:100%;max-width:520px;background:#0b1a26;border:1px solid #29495e;border-radius:10px}</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script><style>
+.sheet{margin:0 0 30px;padding:18px 20px;background:#fdfdfb;color:#111;border-radius:12px;columns:2;column-gap:20px;column-rule:1px solid #ccc;font:13px/1.38 "Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sheet h1{column-span:all;font-size:16px;margin:0 0 6px;border-bottom:2px solid #111;padding-bottom:3px;color:#111}
+.sheet h2{font-size:12.5px;margin:7px 0 3px;padding:2px 6px;background:#e3ece9;color:#0d3b35;border-left:3px solid #2a9d8f;break-after:avoid}
+.sheet .box{break-inside:avoid;margin-bottom:5px}
+.sheet p,.sheet ul,.sheet ol{margin:2px 0;color:#111}
+.sheet pre{margin:2px 0;padding:3px 6px;background:#f2f4f4;color:#111;border:0;border-left:3px solid #999;border-radius:0;font:11px/1.3 Consolas,"Courier New",monospace;white-space:pre-wrap}
+.sheet table{border-collapse:collapse;width:100%;font-size:11.5px;margin:2px 0;background:none}
+.sheet td,.sheet th{border:1px solid #aaa;padding:1px 4px;text-align:left;vertical-align:top;color:#111;background:none}
+.sheet th{background:#eef1f1}
+.sheet b{color:#000}.sheet .pl{color:#555;font-style:italic}
+.print-btn{display:inline-block;margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#152536;color:#4fd8c4;font:inherit;cursor:pointer}
+@media (max-width:800px){.sheet{columns:1}}
+@media print{
+ @page{size:A4;margin:8mm}
+ body{background:#fff!important}
+ body>nav.toc,.hero,.notice,footer,.lang-switch,[class*="search"],[class*="lang"]{display:none!important}
+ body>nav.toc~.main,.main{margin:0!important;padding:0!important}
+ .wrap{max-width:none!important;padding:0!important;margin:0!important}
+ .sheet{box-shadow:none;border-radius:0;padding:0;margin:0;column-gap:10px;font-size:10px;line-height:1.25;columns:2}
+ .sheet h1{font-size:12px}.sheet h2{font-size:10px;margin:4px 0 2px}
+ .sheet pre{font-size:8.6px}.sheet table{font-size:9px}
+}
+</style></head><body><nav class="toc" aria-label="Навигация CloudPath"><div class="brand">CloudPath</div><a href="index.html" data-i18n-ru="⌂ Учебный кабинет" data-i18n-pl="⌂ Panel nauki" data-i18n-en="⌂ Study dashboard">⌂ Учебный кабинет</a><a href="schedule.html" data-i18n-ru="🗓 Расписание" data-i18n-pl="🗓 Plan zajęć" data-i18n-en="🗓 Schedule">🗓 Расписание</a><a href="colloquium-alg1.html" data-i18n-ru="📝 Коллоквиум · алгебра" data-i18n-pl="📝 Kolokwium · algebra" data-i18n-en="📝 Colloquium · algebra">📝 Коллоквиум · алгебра</a><a href="colloquium.html" data-i18n-ru="📝 Коллоквиум · матанализ" data-i18n-pl="📝 Kolokwium · analiza" data-i18n-en="📝 Colloquium · analysis">📝 Коллоквиум · матанализ</a><a href="physics-lectures.html" data-i18n-ru="Физика · конспект 1–4" data-i18n-pl="Fizyka · notatki 1–4" data-i18n-en="Physics · lectures 1–4">Физика · конспект 1–4</a><a href="physics-list-1.html" data-i18n-ru="Физика · задачи 1–26" data-i18n-pl="Fizyka · zadania 1–26" data-i18n-en="Physics · problems 1–26">Физика · задачи 1–26</a><a href="physics-list-2.html" data-i18n-ru="Физика · задачи 2.1–2.17" data-i18n-pl="Fizyka · zadania 2.1–2.17" data-i18n-en="Physics · problems 2.1–2.17">Физика · задачи 2.1–2.17</a><a href="physics-list-3.html" data-i18n-ru="Физика · задачи 3.1–3.20" data-i18n-pl="Fizyka · zadania 3.1–3.20" data-i18n-en="Physics · problems 3.1–3.20">Физика · задачи 3.1–3.20</a><a href="physics-lectures-5.html" data-i18n-ru="Физика · лекция 5 (колебания)" data-i18n-pl="Fizyka · wykład 5 (drgania)" data-i18n-en="Physics · lecture 5 (oscillations)">Физика · лекция 5 (колебания)</a><a href="physics-2026-10-30.html" data-i18n-ru="Физика 30.10" data-i18n-pl="Fizyka 30.10" data-i18n-en="Physics 30.10">Физика 30.10</a><a href="mathematics-2026-10-30.html" data-i18n-ru="Математика 30.10" data-i18n-pl="Matematyka 30.10" data-i18n-en="Maths 30.10">Математика 30.10</a><a href="python-basics.html" data-i18n-ru="Python с нуля" data-i18n-pl="Python od zera" data-i18n-en="Python from scratch">Python с нуля</a><a href="colloquium-phys.html" data-i18n-ru="Коллоквиум · Физика" data-i18n-pl="Kolokwium · Fizyka" data-i18n-en="Colloquium · Physics">Коллоквиум · Физика</a><a href="informatics-review.html" data-i18n-ru="Информатика: повтор" data-i18n-pl="Informatyka: powtórka" data-i18n-en="Informatics review">Информатика: повтор</a><a href="python-trainer.html" data-i18n-ru="Python: тренажёр" data-i18n-pl="Python: trener" data-i18n-en="Python trainer">Python: тренажёр</a><a href="informatics-2026-11-09.html" data-i18n-ru="Информатика 09.11" data-i18n-pl="Informatyka 09.11" data-i18n-en="Informatics 09.11">Информатика 09.11</a><a href="analysis-2026-12-04.html" data-i18n-ru="📐 Матанализ 04.12" data-i18n-pl="📐 Analiza 04.12" data-i18n-en="📐 Analysis 4 Dec">📐 Матанализ 04.12</a><a href="algebra-2026-12-04.html" data-i18n-ru="🧮 Алгебра 04.12" data-i18n-pl="🧮 Algebra 04.12" data-i18n-en="🧮 Algebra 4 Dec">🧮 Алгебра 04.12</a><a href="physics-2026-12-04.html" data-i18n-ru="🪐 Физика 04.12" data-i18n-pl="🪐 Fizyka 04.12" data-i18n-en="🪐 Physics 4 Dec">🪐 Физика 04.12</a><a href="physics-2026-11-20.html" data-i18n-ru="Физика 20.11" data-i18n-pl="Fizyka 20.11" data-i18n-en="Physics 20 Nov">Физика 20.11</a><a href="python-2026-11-20.html" data-i18n-ru="Python 20.11" data-i18n-pl="Python 20.11" data-i18n-en="Python 20.11">Python 20.11</a><a href="python-2026-11-06.html" data-i18n-ru="Python 06.11" data-i18n-pl="Python 06.11" data-i18n-en="Python 06.11">Python 06.11</a><a href="asd-zero.html" data-i18n-ru="ASD с нуля" data-i18n-pl="ASD od zera" data-i18n-en="ASD from scratch">ASD с нуля</a><a href="physics-zero.html" data-i18n-ru="Физика с нуля (листы 1–2)" data-i18n-pl="Fizyka od zera (listy 1–2)" data-i18n-en="Physics from scratch (lists 1–2)">Физика с нуля (листы 1–2)</a><a href="algorithms-2026-11-13.html" data-i18n-ru="ASD · графы и MST (13.11)" data-i18n-pl="ASD · grafy i MST (13.11)" data-i18n-en="ASD · graphs and MST (13 Nov)">ASD · графы и MST (13.11)</a><a href="informatics-notes.html" data-i18n-ru="Информатика · конспект" data-i18n-pl="Informatyka · notatki" data-i18n-en="Informatics · notes">Информатика · конспект</a><a href="informatics-list-1.html" data-i18n-ru="Информатика · задачи гр.1" data-i18n-pl="Informatyka · zadania gr.1" data-i18n-en="Informatics · group 1 tasks">Информатика · задачи гр.1</a><a href="lessons-2026-10-23.html" data-i18n-ru="Конспект 23.10" data-i18n-pl="Notatki 23.10" data-i18n-en="Notes 23 Oct">Конспект 23.10</a><a href="glossary.html" data-i18n-ru="Глоссарий (чайник)" data-i18n-pl="Słowniczek (dla początkujących)" data-i18n-en="Glossary (beginner)">Глоссарий (чайник)</a><a href="semesters.html" data-i18n-ru="Семестры 1–7" data-i18n-pl="Semestry 1–7" data-i18n-en="Semesters 1–7">Семестры 1–7</a><a href="specdeep.html" data-i18n-ru="Спец. курсы подробно" data-i18n-pl="Kursy specjalizacyjne szczegółowo" data-i18n-en="Specialization courses in detail">Спец. курсы подробно</a><a href="languages.html" data-i18n-ru="Языки" data-i18n-pl="Języki" data-i18n-en="Languages">Языки</a><a href="syntax.html" data-i18n-ru="Синтаксис языков" data-i18n-pl="Składnia języków" data-i18n-en="Language syntax">Синтаксис языков</a><a href="courses.html" data-i18n-ru="Бесплатные курсы" data-i18n-pl="Darmowe kursy" data-i18n-en="Free courses">Бесплатные курсы</a><a href="english.html" data-i18n-ru="Английский" data-i18n-pl="Angielski" data-i18n-en="English">Английский</a><a href="ai.html" data-i18n-ru="Работа с ИИ" data-i18n-pl="Praca z AI" data-i18n-en="Working with AI">Работа с ИИ</a><a href="tools.html" data-i18n-ru="Приложения" data-i18n-pl="Aplikacje" data-i18n-en="Apps">Приложения</a><a href="setup.html" data-i18n-ru="Установка с нуля" data-i18n-pl="Instalacja od zera" data-i18n-en="Setup from scratch">Установка с нуля</a><a href="certs.html" data-i18n-ru="Сертификаты" data-i18n-pl="Certyfikaty" data-i18n-en="Certificates">Сертификаты</a><a href="finance.html" data-i18n-ru="Финансы / RKM" data-i18n-pl="Finanse / RKM" data-i18n-en="Finance / RKM">Финансы / RKM</a><a href="housing.html" data-i18n-ru="Жильё" data-i18n-pl="Mieszkanie" data-i18n-en="Housing">Жильё</a><a href="parttime.html" data-i18n-ru="Подработка" data-i18n-pl="Praca dodatkowa" data-i18n-en="Part-time work">Подработка</a><a href="legal.html" data-i18n-ru="Легализация пребывания" data-i18n-pl="Legalizacja pobytu" data-i18n-en="Stay legalization">Легализация пребывания</a><a href="faq.html" data-i18n-ru="FAQ — если что-то пошло не так" data-i18n-pl="FAQ — gdy coś pójdzie nie tak" data-i18n-en="FAQ — if something goes wrong">FAQ — если что-то пошло не так</a><a href="resources.html" data-i18n-ru="Ресурсы" data-i18n-pl="Zasoby" data-i18n-en="Resources">Ресурсы</a><a href="university.html" data-i18n-ru="ABC студента DSW Ideis" data-i18n-pl="ABC studenta DSW Ideis" data-i18n-en="DSW Ideis student ABC">ABC студента DSW Ideis</a></nav><main class="main" id="main-content"><header class="hero"><div class="eyebrow">Algorytmy i struktury danych · sprawdzian 16.12.2026</div><h1>Ściąga ASD</h1><p>Вся программа на один лист A4: сложность, поиск, сортировки, структуры данных, рекурсия, графы, Хаффман, динамическое программирование.</p><button class="print-btn" onclick="print()">🖨 Печать / PDF</button></header><div class="wrap"><div class="notice">Печать: A4, в настройках печати «Поля: нет» и без колонтитулов — выйдет 1 лист (только сама шпаргалка, без меню). На sprawdzian можно только свою ściągę — лучше переписать от руки.</div><div class="sheet">
+<h1>ŚCIĄGA · Algorytmy i struktury danych · dr Ewa Gurbiel · sprawdzian 16.12.2026</h1>
+
+<div class="box"><h2>1. Złożoność / сложность — notacja O</h2>
+<p><b>f(n) = O(g(n))</b> ⇔ ∃ c&gt;0, n₀: f(n) ≤ c·g(n) для всех n ≥ n₀ (оценка сверху, худший случай). Ω — снизу, Θ — и сверху, и снизу.</p>
+<p>Порядок: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</b>. Константы и младшие члены отбрасываем: 3n²+5n+7 = O(n²).</p>
+<p>Считаем: цикл n раз → n; два вложенных → n²; «делим пополам» каждый шаг → log n; цикл × (деление пополам) → n log n.</p>
+<p><span class="pl">rozmiar danych</span> — n; <span class="pl">przypadek pesymistyczny</span> — худший, <span class="pl">średni</span> — средний.</p></div>
+
+<div class="box"><h2>2. Wyszukiwanie / поиск</h2>
+<table><tr><th>алгоритм</th><th>условие</th><th>время</th></tr>
+<tr><td><b>liniowe</b> (линейный)</td><td>любой массив</td><td>O(n)</td></tr>
+<tr><td><b>binarne</b> (бинарный)</td><td>массив <b>posortowana</b></td><td>O(log n)</td></tr></table>
+<pre>binsearch(A, x):  l=0; r=n-1
+  while l &lt;= r:
+    m = (l+r) div 2
+    if A[m]==x: return m
+    if A[m] &lt; x: l = m+1  else: r = m-1
+  return -1</pre>
+<p><b>min i max razem:</b> берём пары, меньший сравниваем с min, больший с max → <b>⌈3n/2⌉−2</b> сравнений (вместо 2n−2).</p></div>
+
+<div class="box"><h2>3. Sortowanie / сортировки</h2>
+<table><tr><th>алгоритм</th><th>худший</th><th>средний</th><th>память</th><th>stabilny</th></tr>
+<tr><td>bąbelkowe (пузырёк)</td><td>n²</td><td>n²</td><td>O(1)</td><td>tak</td></tr>
+<tr><td>przez wybór (selection)</td><td>n²</td><td>n²</td><td>O(1)</td><td>nie</td></tr>
+<tr><td>przez wstawianie (insertion)</td><td>n²</td><td>n² (лучш. n)</td><td>O(1)</td><td>tak</td></tr>
+<tr><td><b>przez scalanie (merge)</b></td><td>n log n</td><td>n log n</td><td>O(n)</td><td>tak</td></tr>
+<tr><td><b>szybkie (quick)</b></td><td><b>n²</b></td><td>n log n</td><td>O(log n)</td><td>nie</td></tr>
+<tr><td>przez kopcowanie (heap)</td><td>n log n</td><td>n log n</td><td>O(1)</td><td>nie</td></tr></table>
+<p><b>Stabilne</b> = равные элементы сохраняют исходный порядок.</p>
+<pre>insertion(A): for i=1..n-1: x=A[i]; j=i-1
+   while j&gt;=0 and A[j]&gt;x: A[j+1]=A[j]; j--
+   A[j+1]=x
+mergesort(A,l,r): if l&lt;r: m=(l+r)/2
+   mergesort(A,l,m); mergesort(A,m+1,r); merge(A,l,m,r)
+   # merge: два указателя, берём меньший → O(n)
+quicksort(A,l,r): if l&lt;r: p=partition(A,l,r)   # pivot на место:
+   quicksort(A,l,p-1); quicksort(A,p+1,r)     # слева ≤, справа ≥</pre>
+<p>Quick: худший n² — когда pivot всегда min/max (напр. уже отсортированный массив и pivot = последний).</p></div>
+
+<div class="box"><h2>4. Dziel i zwyciężaj / разделяй и властвуй</h2>
+<p>1) podziel на подзадачи, 2) rozwiąż рекурсивно, 3) połącz. Пример: merge sort T(n)=2T(n/2)+n → <b>O(n log n)</b>; бинарный поиск T(n)=T(n/2)+1 → <b>O(log n)</b>. Подзадачи <b>не пересекаются</b> (в отличие от ДП).</p></div>
+
+<div class="box"><h2>5. Stos, kolejka, kopiec / стек, очередь, куча</h2>
+<table><tr><th>структура</th><th>принцип</th><th>операции (O(1))</th></tr>
+<tr><td><b>stos</b> (стек)</td><td>LIFO</td><td>push, pop, top, isEmpty</td></tr>
+<tr><td><b>kolejka</b> (очередь)</td><td>FIFO</td><td>enqueue, dequeue, front</td></tr>
+<tr><td>tablica (массив)</td><td>доступ по индексу O(1)</td><td>вставка/удаление в середине O(n)</td></tr>
+<tr><td>lista (список)</td><td>доступ к k-му O(n)</td><td>вставка/удаление по указателю O(1)</td></tr></table>
+<p><b>Kopiec min</b> (min-куча): полное бинарное дерево, родитель ≤ детей, сверху минимум. В массиве (с 1): дети i → <b>2i, 2i+1</b>, родитель → <b>⌊i/2⌋</b>.</p>
+<p>insert: в конец + «всплытие» вверх O(log n); extractMin: корень ↔ последний, удалить, «просеивание» вниз O(log n); getMin O(1); budowa кучи из n элементов O(n). <b>Kolejka priorytetowa</b> = куча.</p></div>
+
+<div class="box"><h2>6. Rekurcja / рекурсия</h2>
+<p>Нужны: <b>warunek stopu</b> (базовый случай) + вызов на меньшем входе. Каждый вызов кладётся на стек вызовов.</p>
+<pre>NWD(a,b): if b==0: return a      # Euclid, O(log min(a,b))
+          return NWD(b, a mod b)   # NWD(48,18)=NWD(18,12)=NWD(12,6)=NWD(6,0)=6
+hanoi(n,A,B,C): if n==0: return    # A→C через B
+   hanoi(n-1,A,C,B); przenieś A→C; hanoi(n-1,B,A,C)</pre>
+<p>Hanoi: T(n)=2T(n−1)+1 ⇒ <b>2ⁿ − 1 ruchów</b> (n=3 → 7). Fib рекурсивно — O(2ⁿ) (одни и те же подзадачи много раз).</p>
+<p><b>Problem stopu</b> (проблема останова) — неразрешим: нет алгоритма, который для любой программы и входа скажет, остановится ли она.</p></div>
+
+<div class="box"><h2>7. Grafy / графы</h2>
+<p>G = (V, E), n = |V|, m = |E|. Skierowany / nieskierowany, ważony (с весами). Drzewo = связный граф без циклов, рёбер n−1.</p>
+<table><tr><th></th><th>macierz sąsiedztwa</th><th>lista sąsiedztwa</th></tr>
+<tr><td>память</td><td>O(n²)</td><td>O(n+m)</td></tr>
+<tr><td>есть ли ребро u–v</td><td>O(1)</td><td>O(deg u)</td></tr>
+<tr><td>когда</td><td>граф плотный</td><td>граф разреженный</td></tr></table>
+<pre>DFS(v): odwiedzony[v]=true            # w głąb — СТЕК / рекурсия
+  for u in sąsiedzi(v): if not odwiedzony[u]: DFS(u)
+BFS(s): Q=[s]; odwiedzony[s]=true      # wszerz — ОЧЕРЕДЬ
+  while Q: v=Q.dequeue()
+    for u in sąsiedzi(v): if not odwiedzony[u]:
+       odwiedzony[u]=true; Q.enqueue(u)</pre>
+<p>Оба <b>O(n+m)</b> на списках (O(n²) на матрице). BFS даёт кратчайшие пути по <b>числу рёбер</b>. Соседей обходим по возрастанию номера/алфавиту, если не сказано иначе.</p></div>
+
+<div class="box"><h2>8. MST — minimalne drzewo rozpinające</h2>
+<p>Остовное дерево связного взвешенного графа с минимальной суммой весов; n−1 рёбер. Оба алгоритма <b>zachłanne</b> (жадные).</p>
+<p><b>Prim:</b> старт из вершины; дерево растёт: каждый шаг берём <b>самое лёгкое ребро из дерева наружу</b> (к вершине вне дерева). С кучей O(m log n).</p>
+<p><b>Kruskal:</b> сортируем <b>все рёбра</b> по весу; берём по очереди, если ребро <b>не создаёт цикла</b> (концы в разных множествах — Union-Find: find(u)≠find(v) → union). Пока не будет n−1 рёбер. O(m log m).</p>
+<p>На контрольной: записывать порядок добавленных рёбер и итоговую сумму весов. Если веса различны — MST единственно.</p></div>
+
+<div class="box"><h2>9. Kod Huffmana (жадный)</h2>
+<p><b>Kod prefiksowy</b>: ни одно кодовое слово не является началом другого ⇔ все символы в <b>листьях</b> бинарного дерева (лево = 0, право = 1). Декодируем: идём от корня по битам до листа, выписываем символ, снова в корень.</p>
+<pre>Huffman: все символы в min-кучу по частоте
+  repeat n-1 razy: x=extractMin; y=extractMin
+     z = nowy węzeł, z.freq = x.freq+y.freq, dzieci x,y
+     insert(z)
+  корень = последний элемент кучи        # O(n log n)</pre>
+<p>Пример 4,5,6,7,11,14,21: 4+5=9 → 6+7=13 → 9+11=20 → 13+14=27 → 20+21=41 → 27+41=68.</p>
+<p>Средняя длина = Σ pᵢ·(длина кода i). Сравнить с фиксированной длиной ⌈log₂ n⌉ бит.</p></div>
+
+<div class="box"><h2>10. Programowanie dynamiczne / ДП</h2>
+<p>Когда: <b>pokrywające się podproblemy</b> (подзадачи повторяются) + <b>optymalna podstruktura</b> (оптимум из оптимумов подзадач). 4 шага: 1) структура решения, 2) <b>рекуррентная формула</b>, 3) считаем значения (таблица), 4) восстанавливаем само решение.</p>
+<p><b>Memoizacja</b> (top-down): рекурсия + запоминаем ответы. <b>Tabulacja</b> (bottom-up): заполняем таблицу от маленьких к большим, без рекурсии.</p>
+<pre>fib_tab(n): F[0]=0; F[1]=1
+  for i=2..n: F[i]=F[i-1]+F[i-2]       # O(n) вместо O(2^n)
+fib_memo(n): if n in M: return M[n]
+  M[n] = n if n&lt;2 else fib_memo(n-1)+fib_memo(n-2); return M[n]</pre>
+<p><b>Plecak 0-1</b> (рюкзак, W — вместимость, wₖ вес, bₖ ценность):</p>
+<pre>V[0,w]=0, V[k,0]=0
+V[k,w] = V[k-1,w]                          если wₖ &gt; w
+V[k,w] = max( V[k-1,w], V[k-1,w-wₖ] + bₖ ) иначе</pre>
+<p>Ответ V[n,W]; время <b>O(n·W)</b> (перебор 2ⁿ). Восстановление: от V[n,W] назад: если V[k,w] ≠ V[k−1,w] → предмет k взят, w −= wₖ; k −= 1.</p>
+<p>Пример (w: 2,3,4,5; b: 3,4,5,6; W=5) → max 7, предметы 1 и 2.</p>
+<p><b>LCS</b> (najdłuższy wspólny podciąg) X[1..m], Y[1..n]:</p>
+<pre>c[i,0]=c[0,j]=0
+c[i,j] = c[i-1,j-1] + 1               если X[i]==Y[j]   (↖)
+c[i,j] = max(c[i-1,j], c[i,j-1])      иначе             (↑ или ←)</pre>
+<p>O(m·n). Ответ c[m,n]; сам подпоследовательность — идём из c[m,n] по стрелкам, на ↖ выписываем букву (читаем с конца).</p>
+<p><b>Cięcie pręta</b> (rod cutting), цены pᵢ за кусок длины i: r[0]=0, <b>r[n] = max₁≤ᵢ≤ₙ (pᵢ + r[n−i])</b>, O(n²).</p></div>
+
+<div class="box"><h2>11. Какую технику выбрать</h2>
+<table><tr><th>техника</th><th>идея</th><th>примеры</th></tr>
+<tr><td>dziel i zwyciężaj</td><td>независимые подзадачи</td><td>merge, quick, binsearch</td></tr>
+<tr><td>zachłanna (жадная)</td><td>локально лучший шаг, без возврата</td><td>Prim, Kruskal, Huffman, дробный рюкзак</td></tr>
+<tr><td>dynamiczna</td><td>повторяющиеся подзадачи → таблица</td><td>Fib, рюкзак 0-1, LCS, стержень</td></tr>
+<tr><td>brute force</td><td>перебрать всё</td><td>рюкзак перебором 2ⁿ</td></tr></table>
+<p>Жадный <b>не</b> работает для рюкзака 0-1 (W=50; (w,b) = (10,60), (20,100), (30,120): жадный по b/w берёт 1+2 = 160, а оптимум 2+3 = 220), работает для дробного (по bₖ/wₖ).</p></div>
+</div></div><footer>CloudPath · Ściąga ASD</footer></main><script src="site-enhancements.js?v=20261213-1"></script><script src="search-data.js?v=20261211-1"></script><script src="search-widget.js?v=20261116-1"></script></body></html>
