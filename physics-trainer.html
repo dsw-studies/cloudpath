@@ -1,0 +1,231 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Тренажёр по физике, листы 1–3: единицы, векторы, кинематика, броски, законы Ньютона, трение, окружность, энергия, импульс, вращение."><meta name="robots" content="noindex,nofollow,noarchive"><title>Тренажёр физики · CloudPath</title><link rel="icon" href="cloudpath-icon.svg"><link rel="stylesheet" href="dashboard.css?v=20261026-1"><link rel="stylesheet" href="enhanced.css?v=20261026-1"><link rel="stylesheet" href="authored-study.css?v=20261026-1"><style>.physics-task.authored-task{display:block}.lesson-card{margin:16px 0}.lesson-card h3{margin:16px 0 6px;color:#74ddcb}.lesson-card ul{color:#c1d1dc;line-height:1.7;padding-left:20px}.lesson-card table{border-collapse:collapse;width:100%;margin:10px 0;color:#c1d1dc}.lesson-card td,.lesson-card th{border:1px solid #29495e;padding:6px 10px;text-align:left}.lesson-card th{background:#102333}.board{margin:14px 0}.board img{width:100%;border-radius:10px;background:#fff;border:1px solid #29495e}.board figcaption,.plot figcaption{color:#8aa3b5;font-size:.9em;margin-top:6px}.authored-content>.lesson-card{min-width:0}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}.plot{margin:14px 0}.plot svg{width:100%;max-width:520px;background:#0b1a26;border:1px solid #29495e;border-radius:10px}</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><nav class="toc" aria-label="Навигация CloudPath"><div class="brand">CloudPath</div><a href="index.html" data-i18n-ru="⌂ Учебный кабинет" data-i18n-pl="⌂ Panel nauki" data-i18n-en="⌂ Study dashboard">⌂ Учебный кабинет</a><a href="schedule.html" data-i18n-ru="🗓 Расписание" data-i18n-pl="🗓 Plan zajęć" data-i18n-en="🗓 Schedule">🗓 Расписание</a><a href="colloquium-alg1.html" data-i18n-ru="📝 Коллоквиум · алгебра" data-i18n-pl="📝 Kolokwium · algebra" data-i18n-en="📝 Colloquium · algebra">📝 Коллоквиум · алгебра</a><a href="colloquium.html" data-i18n-ru="📝 Коллоквиум · матанализ" data-i18n-pl="📝 Kolokwium · analiza" data-i18n-en="📝 Colloquium · analysis">📝 Коллоквиум · матанализ</a><a href="physics-lectures.html" data-i18n-ru="Физика · конспект 1–4" data-i18n-pl="Fizyka · notatki 1–4" data-i18n-en="Physics · lectures 1–4">Физика · конспект 1–4</a><a href="physics-list-1.html" data-i18n-ru="Физика · задачи 1–26" data-i18n-pl="Fizyka · zadania 1–26" data-i18n-en="Physics · problems 1–26">Физика · задачи 1–26</a><a href="physics-list-2.html" data-i18n-ru="Физика · задачи 2.1–2.17" data-i18n-pl="Fizyka · zadania 2.1–2.17" data-i18n-en="Physics · problems 2.1–2.17">Физика · задачи 2.1–2.17</a><a href="physics-list-3.html" data-i18n-ru="Физика · задачи 3.1–3.20" data-i18n-pl="Fizyka · zadania 3.1–3.20" data-i18n-en="Physics · problems 3.1–3.20">Физика · задачи 3.1–3.20</a><a href="physics-lectures-5.html" data-i18n-ru="Физика · лекция 5 (колебания)" data-i18n-pl="Fizyka · wykład 5 (drgania)" data-i18n-en="Physics · lecture 5 (oscillations)">Физика · лекция 5 (колебания)</a><a href="physics-2026-10-30.html" data-i18n-ru="Физика 30.10" data-i18n-pl="Fizyka 30.10" data-i18n-en="Physics 30.10">Физика 30.10</a><a href="mathematics-2026-10-30.html" data-i18n-ru="Математика 30.10" data-i18n-pl="Matematyka 30.10" data-i18n-en="Maths 30.10">Математика 30.10</a><a href="python-basics.html" data-i18n-ru="Python с нуля" data-i18n-pl="Python od zera" data-i18n-en="Python from scratch">Python с нуля</a><a href="colloquium-phys.html" data-i18n-ru="Коллоквиум · Физика" data-i18n-pl="Kolokwium · Fizyka" data-i18n-en="Colloquium · Physics">Коллоквиум · Физика</a><a href="informatics-review.html" data-i18n-ru="Информатика: повтор" data-i18n-pl="Informatyka: powtórka" data-i18n-en="Informatics review">Информатика: повтор</a><a href="python-trainer.html" data-i18n-ru="Python: тренажёр" data-i18n-pl="Python: trener" data-i18n-en="Python trainer">Python: тренажёр</a><a href="informatics-2026-11-09.html" data-i18n-ru="Информатика 09.11" data-i18n-pl="Informatyka 09.11" data-i18n-en="Informatics 09.11">Информатика 09.11</a><a href="analysis-2026-12-04.html" data-i18n-ru="📐 Матанализ 04.12" data-i18n-pl="📐 Analiza 04.12" data-i18n-en="📐 Analysis 4 Dec">📐 Матанализ 04.12</a><a href="algebra-2026-12-04.html" data-i18n-ru="🧮 Алгебра 04.12" data-i18n-pl="🧮 Algebra 04.12" data-i18n-en="🧮 Algebra 4 Dec">🧮 Алгебра 04.12</a><a href="physics-2026-12-04.html" data-i18n-ru="🪐 Физика 04.12" data-i18n-pl="🪐 Fizyka 04.12" data-i18n-en="🪐 Physics 4 Dec">🪐 Физика 04.12</a><a href="physics-2026-11-20.html" data-i18n-ru="Физика 20.11" data-i18n-pl="Fizyka 20.11" data-i18n-en="Physics 20 Nov">Физика 20.11</a><a href="python-2026-11-20.html" data-i18n-ru="Python 20.11" data-i18n-pl="Python 20.11" data-i18n-en="Python 20.11">Python 20.11</a><a href="python-2026-11-06.html" data-i18n-ru="Python 06.11" data-i18n-pl="Python 06.11" data-i18n-en="Python 06.11">Python 06.11</a><a href="asd-zero.html" data-i18n-ru="ASD с нуля" data-i18n-pl="ASD od zera" data-i18n-en="ASD from scratch">ASD с нуля</a><a href="physics-zero.html" data-i18n-ru="Физика с нуля (листы 1–2)" data-i18n-pl="Fizyka od zera (listy 1–2)" data-i18n-en="Physics from scratch (lists 1–2)">Физика с нуля (листы 1–2)</a><a href="algorithms-2026-11-13.html" data-i18n-ru="ASD · графы и MST (13.11)" data-i18n-pl="ASD · grafy i MST (13.11)" data-i18n-en="ASD · graphs and MST (13 Nov)">ASD · графы и MST (13.11)</a><a href="informatics-notes.html" data-i18n-ru="Информатика · конспект" data-i18n-pl="Informatyka · notatki" data-i18n-en="Informatics · notes">Информатика · конспект</a><a href="informatics-list-1.html" data-i18n-ru="Информатика · задачи гр.1" data-i18n-pl="Informatyka · zadania gr.1" data-i18n-en="Informatics · group 1 tasks">Информатика · задачи гр.1</a><a href="lessons-2026-10-23.html" data-i18n-ru="Конспект 23.10" data-i18n-pl="Notatki 23.10" data-i18n-en="Notes 23 Oct">Конспект 23.10</a><a href="glossary.html" data-i18n-ru="Глоссарий (чайник)" data-i18n-pl="Słowniczek (dla początkujących)" data-i18n-en="Glossary (beginner)">Глоссарий (чайник)</a><a href="semesters.html" data-i18n-ru="Семестры 1–7" data-i18n-pl="Semestry 1–7" data-i18n-en="Semesters 1–7">Семестры 1–7</a><a href="specdeep.html" data-i18n-ru="Спец. курсы подробно" data-i18n-pl="Kursy specjalizacyjne szczegółowo" data-i18n-en="Specialization courses in detail">Спец. курсы подробно</a><a href="languages.html" data-i18n-ru="Языки" data-i18n-pl="Języki" data-i18n-en="Languages">Языки</a><a href="syntax.html" data-i18n-ru="Синтаксис языков" data-i18n-pl="Składnia języków" data-i18n-en="Language syntax">Синтаксис языков</a><a href="courses.html" data-i18n-ru="Бесплатные курсы" data-i18n-pl="Darmowe kursy" data-i18n-en="Free courses">Бесплатные курсы</a><a href="english.html" data-i18n-ru="Английский" data-i18n-pl="Angielski" data-i18n-en="English">Английский</a><a href="ai.html" data-i18n-ru="Работа с ИИ" data-i18n-pl="Praca z AI" data-i18n-en="Working with AI">Работа с ИИ</a><a href="tools.html" data-i18n-ru="Приложения" data-i18n-pl="Aplikacje" data-i18n-en="Apps">Приложения</a><a href="setup.html" data-i18n-ru="Установка с нуля" data-i18n-pl="Instalacja od zera" data-i18n-en="Setup from scratch">Установка с нуля</a><a href="certs.html" data-i18n-ru="Сертификаты" data-i18n-pl="Certyfikaty" data-i18n-en="Certificates">Сертификаты</a><a href="finance.html" data-i18n-ru="Финансы / RKM" data-i18n-pl="Finanse / RKM" data-i18n-en="Finance / RKM">Финансы / RKM</a><a href="housing.html" data-i18n-ru="Жильё" data-i18n-pl="Mieszkanie" data-i18n-en="Housing">Жильё</a><a href="parttime.html" data-i18n-ru="Подработка" data-i18n-pl="Praca dodatkowa" data-i18n-en="Part-time work">Подработка</a><a href="legal.html" data-i18n-ru="Легализация пребывания" data-i18n-pl="Legalizacja pobytu" data-i18n-en="Stay legalization">Легализация пребывания</a><a href="faq.html" data-i18n-ru="FAQ — если что-то пошло не так" data-i18n-pl="FAQ — gdy coś pójdzie nie tak" data-i18n-en="FAQ — if something goes wrong">FAQ — если что-то пошло не так</a><a href="resources.html" data-i18n-ru="Ресурсы" data-i18n-pl="Zasoby" data-i18n-en="Resources">Ресурсы</a><a href="university.html" data-i18n-ru="ABC студента DSW Ideis" data-i18n-pl="ABC studenta DSW Ideis" data-i18n-en="DSW Ideis student ABC">ABC студента DSW Ideis</a></nav><main class="main" id="main-content"><header class="hero"><div class="eyebrow">Fizyka 1 · ćwiczenia, kolokwium</div><h1>Тренажёр физики: листы 1–3 (+ вращение)</h1><p>11 шагов по темам листов: в каждом короткая теория с формулами и задачи с новыми числами, которые проверяются сразу (ответ — число, допуск ±2%). Шаг засчитывается после 3 правильных ответов подряд. В конце — коллоквиум на время. Прогресс сохраняется в браузере.</p></header><div class="wrap">
+<div class="tr-layout"><aside class="tr-nav" id="trNav"></aside><section class="tr-panel" id="trPanel"></section></div>
+</div><footer>CloudPath · Тренажёр физики</footer></main>
+<style>
+.tr-panel{min-width:0}.tr-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.tr-layout{grid-template-columns:1fr}}
+.tr-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;background:#0f1c2a;border:1px solid #1f3346;border-radius:12px;padding:10px}
+.tr-nav button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;color:#9fb3c8;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.tr-nav button:hover{background:#152536;color:#e7ecf2}
+.tr-nav button.on{background:#152536;color:#4fd8c4;font-weight:600}
+.tr-nav .tr-reset{margin-top:8px;font-size:12px;color:#6b7f94;justify-content:center}
+.tr-card{background:#0f1c2a;border:1px solid #1f3346;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.tr-card h2{margin:0 0 10px;font-size:22px}
+.tr-card h3{margin:14px 0 6px;font-size:16px;color:#4fd8c4}
+.tr-card table{border-collapse:collapse;margin:8px 0}
+.tr-card td,.tr-card th{border:1px solid #2a3b4d;padding:4px 9px;text-align:center}
+.tr-card th{background:#132436}
+.tr-q{font-size:18px;margin:4px 0 12px;line-height:1.5}
+.tr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tr-in{flex:1;min-width:200px;font:18px Consolas,monospace;padding:9px 12px;background:#0b1622;color:#e7ecf2;border:1px solid #2a3b4d;border-radius:9px}
+.tr-btn{background:#152536;color:#4fd8c4;border:1px solid #24405a;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit}
+.tr-btn.go{background:#1f6f63;color:#fff;border-color:#2a9d8f}
+.tr-btn:disabled{opacity:.45;cursor:default}
+.tr-fb{margin-top:12px;padding:12px 14px;border-radius:10px;line-height:1.6;display:none}
+.tr-fb.ok{display:block;background:#10302a;border:1px solid #2a9d8f}
+.tr-fb.bad{display:block;background:#331a1d;border:1px solid #b5525c}
+.tr-stat{color:#8fa4b8;font-size:14px;margin-top:10px}
+.tr-dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.tr-dots i{width:12px;height:12px;border-radius:50%;background:#24384c;display:inline-block}
+.tr-dots i.f{background:#4fd8c4}
+.tr-done{color:#4fd8c4;font-weight:700}
+.tr-ta{width:100%;min-height:170px;font:14px/1.45 Consolas,monospace;background:#0b1622;color:#e7ecf2;border:1px solid #2a3b4d;border-radius:9px;padding:9px;margin:8px 0}
+.tr-tests{font:13px/1.6 Consolas,monospace}
+.tr-tests .p{color:#4fd8c4}.tr-tests .f{color:#ff8b94}
+.tr-hint{color:#9fb3c8;font-size:14px}
+.tr-mono{font-family:Consolas,monospace}
+.tr-timer{font:700 26px Consolas,monospace;color:#4fd8c4}
+.tr-tq{border-top:1px solid #1f3346;padding:12px 0}
+details.tr-sol summary{cursor:pointer;color:#9fb3c8;margin-top:8px}
+
+.gsvg{display:block;max-width:100%;height:auto;margin:10px 0;background:#0b1622;border:1px solid #1f3346;border-radius:10px}
+.gsvg line{stroke:#5b7a92;stroke-width:2}.gsvg line.hl{stroke:#4fd8c4;stroke-width:4}
+.gsvg circle{fill:#152536;stroke:#4fd8c4;stroke-width:2}.gsvg circle.st{fill:#1f6f63}
+.gsvg .vt{fill:#e7ecf2;font:700 15px Consolas,monospace;text-anchor:middle}
+.gsvg .wb{fill:#0b1622;stroke:#2a3b4d}.gsvg .wt{fill:#ffb86b;font:700 13px Consolas,monospace;text-anchor:middle}
+.adj{font-size:14px;color:#9fb3c8;margin-bottom:6px}
+.tr-code{background:#0b1622;border:1px solid #2a3b4d;border-radius:9px;padding:10px 14px;font:15px/1.5 Consolas,monospace;color:#e7ecf2;white-space:pre;overflow-x:auto}
+.tr-arr{font:15px Consolas,monospace}.tr-card .tr-arr th{font-size:12px;color:#8fa4b8;background:none;border:0;padding:0 6px}
+.tr-card .tr-dp{font:14px Consolas,monospace}.tr-dp td.hit{background:#1f6f63;color:#fff;font-weight:700}.tr-dp td.eq{background:#10302a}
+.heapt{margin:8px 0;font:15px Consolas,monospace;text-align:center;max-width:420px}.heapt div{display:flex;justify-content:space-around;margin:4px 0}.heapt span{background:#152536;border:1px solid #2a9d8f;border-radius:50%;min-width:30px;padding:4px 2px}
+.dim{color:#6b7f94}
+</style>
+<script>
+(function(){
+const KEY='physTrainer';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||!S.steps) S={log:[],steps:{},tests:[],cur:1};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const arr=a=>'['+a.join(', ')+']';
+const mono=s=>`<span class="tr-mono">${s}</span>`;
+const CYR={'А':'A','В':'B','С':'C','Е':'E','Н':'H','О':'O','Р':'P','Т':'T','Х':'X','К':'K','М':'M','Д':'D','Г':'G','Ф':'F'};
+const up=s=>String(s).toUpperCase().replace(/[А-ЯЁ]/g,c=>CYR[c]||c);
+
+/* ---------- physics generators ---------- */
+const G=9.81;
+const r1=(a,b,st)=>{const n=Math.round((b-a)/st);return +(a+st*rnd(0,n)).toFixed(4);};
+const D2R=Math.PI/180;
+function fmt(x){if(!isFinite(x))return String(x);if(x===0)return'0';const ax=Math.abs(x);
+ if(ax>=1e5||ax<1e-3){const e=Math.floor(Math.log10(ax));let m=x/10**e;m=+m.toPrecision(3);return String(m).replace('.',',')+'·10'+sup(e);}
+ return String(+x.toPrecision(3)).replace('.',',');}
+function sup(e){return String(e).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c])).join('');}
+const SUPMAP={'⁻':'-','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function parseNum(s){s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/−|–/g,'-');
+ s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(c=>SUPMAP[c]).join(''));
+ s=s.replace(/[a-zа-яµμ°%\/²³]+$/i,'');
+ let m=s.match(/^([-+]?\d*\.?\d+)(?:(?:\*|·|x|×|х)10\^?\(?([-+]?\d+)\)?|e([-+]?\d+))?$/i);
+ if(m)return parseFloat(m[1])*10**(+(m[2]??m[3]??0));
+ m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return 10**(+m[1]);return NaN;}
+function num(t){t.norm='x';const exp=t.val,tol=t.tol??0.02;t.ans=fmt(exp)+(t.unit?' '+t.unit:'');
+ t.check=function(a){const v=parseNum(a);if(isNaN(v)){this.note='Не понял число. Пиши так: 12,5 или 3,2·10^5 или 3.2e5';return false;}
+  const ok=Math.abs(v-exp)<=Math.max(Math.abs(exp)*tol,1e-12);this.note=ok?'':(Math.abs(v+exp)<=Math.abs(exp)*tol?'Почти: знак перепутан.':Math.abs(v/exp-1000)<50||Math.abs(v/exp-0.001)<0.0001?'Похоже, ошибка в единицах (в 1000 раз).':'');return ok;};
+ t.q+=t.unit?` <span class="tr-hint">(в ${t.unit})</span>`:'';return t;}
+const sci=x=>fmt(x);
+
+/* 1. units */
+const PRE=[['T',12,'тера'],['G',9,'гига'],['M',6,'мега'],['k',3,'кило'],['c',-2,'санти'],['m',-3,'милли'],['μ',-6,'микро'],['n',-9,'нано'],['p',-12,'пико']];
+function genUnits(){const k=rnd(0,3);
+ if(k===0){const p=pick(PRE),v=pick([rnd(2,999),r1(0.1,9.9,0.1)]);return num({kind:'Приставки СИ',q:`Переведи <b>${String(v).replace('.',',')} ${p[0]}m</b> в метры.`,val:v*10**p[1],unit:'м',expl:`${p[0]} (${p[2]}) = 10${sup(p[1])}. ${String(v).replace('.',',')}·10${sup(p[1])} м = <b>${fmt(v*10**p[1])} м</b>.<br>Запись: a·10ⁿ, где 1 ≤ a &lt; 10.`});}
+ if(k===1){const v=rnd(18,144);return num({kind:'км/ч → м/с',q:`Переведи <b>${v} км/ч</b> в м/с.`,val:v/3.6,unit:'м/с',expl:`1 км/ч = 1000 м / 3600 с = 1/3,6 м/с. ${v}/3,6 = <b>${fmt(v/3.6)} м/с</b>.`});}
+ if(k===2){const v=rnd(2,90),p=pick([['cm',-2,'см'],['mm',-3,'мм'],['km',3,'км']]);return num({kind:'Объём',q:`Переведи <b>${v} ${p[2]}³</b> в м³.`,val:v*10**(3*p[1]),unit:'м³',expl:`1 ${p[2]} = 10${sup(p[1])} м, значит 1 ${p[2]}³ = (10${sup(p[1])})³ = 10${sup(3*p[1])} м³ — степень <b>умножаем на 3</b>.<br>${v}·10${sup(3*p[1])} = <b>${fmt(v*10**(3*p[1]))} м³</b>.`});}
+ const v=rnd(2,20)/10;return num({kind:'Плотность',q:`Переведи плотность <b>${String(v).replace('.',',')} г/см³</b> в кг/м³.`,val:v*1000,unit:'кг/м³',expl:`1 г = 10⁻³ кг, 1 см³ = 10⁻⁶ м³ ⇒ 1 г/см³ = 10⁻³/10⁻⁶ = 1000 кг/м³. Ответ <b>${fmt(v*1000)}</b>.`});}
+
+/* 2. vectors */
+function genVectors(){const A=[rnd(-6,6)||2,rnd(-6,6)||3],B=[rnd(-6,6)||-1,rnd(-6,6)||4];const k=rnd(0,3);const vs=`<b>A</b> = (${A.join('; ')}), <b>B</b> = (${B.join('; ')})`;
+ if(k===0){const S=[A[0]+B[0],A[1]+B[1]];const v=Math.hypot(...S);return num({kind:'Длина суммы',q:`${vs}. Найди длину вектора <b>A + B</b>.`,val:v,expl:`A + B = (${S.join('; ')}). |A+B| = √(${S[0]}² + ${S[1]}²) = √${S[0]**2+S[1]**2} ≈ <b>${fmt(v)}</b>.`});}
+ if(k===1){const d=A[0]*B[0]+A[1]*B[1];return num({kind:'Скалярное произведение',q:`${vs}. Найди скалярное произведение <b>A · B</b>.`,val:d,tol:0.001,expl:`A·B = AₓBₓ + AᵧBᵧ = ${A[0]}·${B[0]} + ${A[1]}·${B[1]} = <b>${d}</b>.`});}
+ if(k===2){const d=A[0]*B[0]+A[1]*B[1],c=d/Math.hypot(...A)/Math.hypot(...B),ang=Math.acos(c)/D2R;return num({kind:'Угол между векторами',q:`${vs}. Найди угол между векторами.`,val:ang,unit:'°',expl:`cos φ = A·B / (|A|·|B|) = ${d} / (${fmt(Math.hypot(...A))}·${fmt(Math.hypot(...B))}) = ${fmt(c)}.<br>φ = arccos(${fmt(c)}) ≈ <b>${fmt(ang)}°</b>.`});}
+ const M=rnd(3,15),al=pick([30,37,45,53,60]);const comp=pick(['x','y']);const v=comp==='x'?M*Math.cos(al*D2R):M*Math.sin(al*D2R);
+ return num({kind:'Проекция',q:`Вектор длиной <b>${M}</b> направлен под углом <b>${al}°</b> к оси x. Найди его проекцию на ось <b>${comp}</b>.`,val:v,expl:`Aₓ = A·cos α, Aᵧ = A·sin α. ${comp==='x'?`${M}·cos ${al}°`:`${M}·sin ${al}°`} = <b>${fmt(v)}</b>.`});}
+
+/* 3. kinematics */
+function genKinem(){const k=rnd(0,4);
+ if(k===0){const v0=rnd(0,10),a=rnd(1,5),t=rnd(2,10);const s=v0*t+a*t*t/2;return num({kind:'Равноускоренное: путь',q:`Тело движется с начальной скоростью ${v0} м/с и ускорением ${a} м/с². Какой путь оно пройдёт за ${t} с?`,val:s,unit:'м',expl:`s = v₀t + at²/2 = ${v0}·${t} + ${a}·${t}²/2 = <b>${fmt(s)} м</b>.`});}
+ if(k===1){const v=rnd(36,108),s=rnd(20,80);const vm=v/3.6,a=vm*vm/(2*s);return num({kind:'Торможение',q:`Машина едет ${v} км/ч и тормозит до остановки на пути ${s} м. Найди модуль ускорения.`,val:a,unit:'м/с²',expl:`v = ${v}/3,6 = ${fmt(vm)} м/с. Из v² = 2as: a = v²/(2s) = ${fmt(vm*vm)}/${2*s} = <b>${fmt(a)} м/с²</b>.`});}
+ if(k===2){const s1=rnd(10,60),v1=rnd(20,90),s2=rnd(10,60),v2=rnd(20,90);const vs=(s1+s2)/(s1/v1+s2/v2);return num({kind:'Средняя скорость',q:`Машина проехала ${s1} км со скоростью ${v1} км/ч, затем ${s2} км со скоростью ${v2} км/ч. Средняя скорость?`,val:vs,unit:'км/ч',expl:`Средняя скорость = весь путь / всё время (<b>не</b> среднее арифметическое!).<br>t = ${s1}/${v1} + ${s2}/${v2} = ${fmt(s1/v1+s2/v2)} ч; v = ${s1+s2}/${fmt(s1/v1+s2/v2)} = <b>${fmt(vs)} км/ч</b>.`});}
+ if(k===3){const v1=rnd(40,90),v2=rnd(40,90),d=rnd(20,200);const t=d/(v1+v2);return num({kind:'Встречное движение',q:`Две машины едут навстречу: ${v1} км/ч и ${v2} км/ч. Расстояние между ними ${d} км. Через сколько часов встретятся?`,val:t,unit:'ч',expl:`Навстречу — скорости <b>складываются</b>: v отн = ${v1+v2} км/ч. t = ${d}/${v1+v2} = <b>${fmt(t)} ч</b>.`});}
+ const v0=rnd(2,8),v1=rnd(9,15),t1=rnd(2,6),m=rnd(2,10);const a=(v1-v0)/t1;return num({kind:'График v(t)',q:`По графику v(t): скорость линейно растёт от ${v0} м/с до ${v1} м/с за ${t1} с. Масса тела ${m} кг. Найди силу.`,val:m*a,unit:'Н',expl:`Ускорение — наклон графика: a = Δv/Δt = (${v1}−${v0})/${t1} = ${fmt(a)} м/с². F = ma = ${m}·${fmt(a)} = <b>${fmt(m*a)} Н</b>.`});}
+
+/* 4. projectiles */
+function genThrow(){const k=rnd(0,4);
+ if(k===0){const v0=rnd(5,30);const t=v0/G,h=v0*v0/(2*G);return pick([num({kind:'Бросок вверх: время',q:`Тело бросили вертикально вверх со скоростью ${v0} м/с. Через сколько секунд оно окажется в верхней точке? (g = 9,81)`,val:t,unit:'с',expl:`В верхней точке v = 0: v₀ − gt = 0 ⇒ t = v₀/g = ${v0}/9,81 = <b>${fmt(t)} с</b>.`}),
+  num({kind:'Бросок вверх: высота',q:`Тело бросили вертикально вверх со скоростью ${v0} м/с. На какую высоту оно поднимется? (g = 9,81)`,val:h,unit:'м',expl:`h = v₀²/(2g) = ${v0*v0}/19,62 = <b>${fmt(h)} м</b>.`})]);}
+ if(k===1){const H=rnd(5,80);const t=Math.sqrt(2*H/G);return num({kind:'Свободное падение',q:`Камень падает с высоты ${H} м без начальной скорости. Сколько длится падение? (g = 9,81)`,val:t,unit:'с',expl:`H = gt²/2 ⇒ t = √(2H/g) = √(${2*H}/9,81) = <b>${fmt(t)} с</b>. Скорость в конце v = gt = ${fmt(G*t)} м/с.`});}
+ if(k===2){const H=rnd(5,60),v0=rnd(3,20);const t=Math.sqrt(2*H/G),x=v0*t;return num({kind:'Горизонтальный бросок',q:`Мяч бросили горизонтально с высоты ${H} м со скоростью ${v0} м/с. На каком расстоянии (по горизонтали) он упадёт? (g = 9,81)`,val:x,unit:'м',expl:`По вертикали — свободное падение: t = √(2H/g) = ${fmt(t)} с. По горизонтали — равномерно: x = v₀t = ${v0}·${fmt(t)} = <b>${fmt(x)} м</b>.`});}
+ if(k===3){const v0=rnd(10,40),al=pick([15,20,30,40,45,50,60,70]);const R=v0*v0*Math.sin(2*al*D2R)/G;return num({kind:'Бросок под углом: дальность',q:`Снаряд выпущен со скоростью ${v0} м/с под углом ${al}° к горизонту (с земли). Дальность полёта? (g = 9,81)`,val:R,unit:'м',expl:`R = v₀² sin 2α / g = ${v0*v0}·sin ${2*al}° / 9,81 = <b>${fmt(R)} м</b>. Максимум дальности при α = 45°.`});}
+ const v0=rnd(10,40),al=pick([20,30,45,60,75]);const H=(v0*Math.sin(al*D2R))**2/(2*G);return num({kind:'Бросок под углом: высота',q:`Снаряд выпущен со скоростью ${v0} м/с под углом ${al}°. Максимальная высота? (g = 9,81)`,val:H,unit:'м',expl:`Работает только вертикальная часть v₀ᵧ = v₀ sin α = ${fmt(v0*Math.sin(al*D2R))} м/с. H = v₀ᵧ²/(2g) = <b>${fmt(H)} м</b>.`});}
+
+/* 5. Newton */
+function genNewton(){const k=rnd(0,3);
+ if(k===0){const m1=rnd(1,5),m2=m1+rnd(1,5);const a=(m2-m1)*G/(m1+m2),T=m1*(G+a);return pick([num({kind:'Машина Атвуда: a',q:`Через блок перекинута нить с грузами ${m1} кг и ${m2} кг. Ускорение грузов? (g = 9,81)`,val:a,unit:'м/с²',expl:`Тянет разность весов, разгоняет вся масса: a = (m₂ − m₁)g/(m₁ + m₂) = ${m2-m1}·9,81/${m1+m2} = <b>${fmt(a)} м/с²</b>.`}),
+  num({kind:'Машина Атвуда: T',q:`Через блок перекинута нить с грузами ${m1} кг и ${m2} кг. Натяжение нити? (g = 9,81)`,val:T,unit:'Н',expl:`a = (m₂ − m₁)g/(m₁+m₂) = ${fmt(a)} м/с². Для лёгкого груза (едет вверх): T − m₁g = m₁a ⇒ T = m₁(g + a) = <b>${fmt(T)} Н</b>.`})]);}
+ if(k===1){const M=rnd(2,10),m=rnd(1,5);const a=m*G/(M+m),T=M*a;return pick([num({kind:'Тело на столе + груз',q:`Брусок ${M} кг лежит на гладком столе, нитью через блок связан с висящим грузом ${m} кг. Ускорение? (g = 9,81)`,val:a,unit:'м/с²',expl:`Тянет только вес висящего: a = mg/(M + m) = ${m}·9,81/${M+m} = <b>${fmt(a)} м/с²</b>.`}),
+  num({kind:'Тело на столе: T',q:`Брусок ${M} кг на гладком столе связан через блок с висящим грузом ${m} кг. Натяжение нити? (g = 9,81)`,val:T,unit:'Н',expl:`a = mg/(M+m) = ${fmt(a)} м/с². Брусок тянет только нить: T = Ma = <b>${fmt(T)} Н</b>.`})]);}
+ if(k===2){const m=[rnd(1,4),rnd(1,4),rnd(1,4)],F1=rnd(10,30),F2=rnd(0,8);const a=(F1-F2)/(m[0]+m[1]+m[2]),N=F1-m[0]*a;return pick([num({kind:'Бруски в ряд: a',q:`Бруски ${m.join(', ')} кг стоят в ряд на гладком полу. На левый действует ${F1} Н вправо, на правый ${F2} Н влево. Ускорение?`,val:a,unit:'м/с²',expl:`Вся цепочка едет вместе: a = (F₁ − F₂)/Σm = ${F1-F2}/${m[0]+m[1]+m[2]} = <b>${fmt(a)} м/с²</b>.`}),
+  num({kind:'Бруски в ряд: сила',q:`Бруски ${m.join(', ')} кг стоят в ряд на гладком полу. На левый действует ${F1} Н вправо, на правый ${F2} Н влево. С какой силой 1-й брусок давит на 2-й?`,val:N,unit:'Н',expl:`a = (F₁ − F₂)/Σm = ${fmt(a)} м/с². Для 1-го бруска: m₁a = F₁ − N ⇒ N = ${F1} − ${m[0]}·${fmt(a)} = <b>${fmt(N)} Н</b>.`})]);}
+ const fx=[rnd(-8,8),rnd(-8,8),rnd(-8,8)],fy=[rnd(-8,8),rnd(-8,8),rnd(-8,8)],m=rnd(1,5);const Fx=fx[0]+fx[1]+fx[2],Fy=fy[0]+fy[1]+fy[2];const F=Math.hypot(Fx,Fy);
+ return num({kind:'Равнодействующая',q:`На тело массой ${m} кг действуют силы F₁ = (${fx[0]}; ${fy[0]}), F₂ = (${fx[1]}; ${fy[1]}), F₃ = (${fx[2]}; ${fy[2]}) Н. Найди модуль ускорения.`,val:F/m,unit:'м/с²',expl:`Складываем покомпонентно: F = (${Fx}; ${Fy}) Н, |F| = ${fmt(F)} Н. a = F/m = <b>${fmt(F/m)} м/с²</b>.`});}
+
+/* 6. friction */
+function genFriction(){const k=rnd(0,3);
+ if(k===0){const f=pick([0.2,0.25,0.3,0.35,0.4,0.5,0.6]);const a=Math.atan(f)/D2R;return num({kind:'Угол начала скольжения',q:`Коэффициент трения покоя f = ${String(f).replace('.',',')}. При каком максимальном угле наклона тело ещё не скользит?`,val:a,unit:'°',expl:`Не скользит, пока mg sin α ≤ f·mg cos α ⇒ tg α ≤ f. α = arctg ${String(f).replace('.',',')} = <b>${fmt(a)}°</b>. Масса не важна.`});}
+ if(k===1){const al=pick([25,30,35,40,45]),f=pick([0.1,0.2,0.25,0.3]);const a=G*(Math.sin(al*D2R)-f*Math.cos(al*D2R));return num({kind:'Наклонная плоскость',q:`Тело соскальзывает с наклонной плоскости ${al}°, коэффициент трения ${String(f).replace('.',',')}. Ускорение? (g = 9,81)`,val:a,unit:'м/с²',expl:`Вдоль склона вниз: mg sin α, против — трение f·N = f·mg cos α. a = g(sin α − f cos α) = 9,81·(${fmt(Math.sin(al*D2R))} − ${String(f).replace('.',',')}·${fmt(Math.cos(al*D2R))}) = <b>${fmt(a)} м/с²</b>.`});}
+ if(k===2){const m=rnd(2,20),f=pick([0.1,0.2,0.3,0.4]),F=rnd(20,100);const a=(F-f*m*G)/m;if(a<=0)return genFriction();return num({kind:'Тянем по полу',q:`Ящик ${m} кг тянут по горизонтальному полу силой ${F} Н (горизонтально). Коэффициент трения ${String(f).replace('.',',')}. Ускорение? (g = 9,81)`,val:a,unit:'м/с²',expl:`Трение T = f·mg = ${String(f).replace('.',',')}·${m}·9,81 = ${fmt(f*m*G)} Н. a = (F − T)/m = (${F} − ${fmt(f*m*G)})/${m} = <b>${fmt(a)} м/с²</b>.`});}
+ const v=rnd(5,25),f=pick([0.2,0.3,0.4,0.5,0.7]);const s=v*v/(2*f*G);return num({kind:'Тормозной путь с трением',q:`Шайба скользит со скоростью ${v} м/с, коэффициент трения ${String(f).replace('.',',')}. Какой путь пройдёт до остановки? (g = 9,81)`,val:s,unit:'м',expl:`Тормозит только трение: a = f·g = ${fmt(f*G)} м/с². s = v²/(2a) = ${v*v}/${fmt(2*f*G)} = <b>${fmt(s)} м</b>.`});}
+
+/* 7. circular */
+function genCircle(){const k=rnd(0,4);
+ if(k===0){const f=pick([0.3,0.4,0.5,0.6,0.7]),R=rnd(20,200);const v=Math.sqrt(f*G*R);return num({kind:'Поворот без заноса',q:`Машина едет по дуге радиуса ${R} м, коэффициент трения ${String(f).replace('.',',')}. Максимальная скорость без заноса? (g = 9,81)`,val:v,unit:'м/с',expl:`Центростремительную силу даёт трение: mv²/R ≤ f·mg ⇒ v = √(fgR) = √(${String(f).replace('.',',')}·9,81·${R}) = <b>${fmt(v)} м/с</b> (${fmt(v*3.6)} км/ч).`});}
+ if(k===1){const r=r1(0.4,1.5,0.1);const w=Math.sqrt(G/r);return num({kind:'Ведро с водой',q:`Ведро вращают в вертикальной плоскости, радиус ${String(r).replace('.',',')} м. Минимальная угловая скорость, чтобы вода не вылилась? (g = 9,81)`,val:w,unit:'рад/с',expl:`В верхней точке mg = mω²r ⇒ ω = √(g/r) = √(9,81/${String(r).replace('.',',')}) = <b>${fmt(w)} рад/с</b>.`});}
+ if(k===2){const v=rnd(5,40),R=rnd(10,200);return num({kind:'Центростремительное ускорение',q:`Тело движется по окружности радиуса ${R} м со скоростью ${v} м/с. Центростремительное ускорение?`,val:v*v/R,unit:'м/с²',expl:`a = v²/R = ${v*v}/${R} = <b>${fmt(v*v/R)} м/с²</b>.`});}
+ if(k===3){const T=r1(0.5,10,0.5),R=r1(0.5,5,0.5);const w=2*Math.PI/T;return num({kind:'Период и скорость',q:`Точка делает один оборот за ${String(T).replace('.',',')} с по окружности радиуса ${String(R).replace('.',',')} м. Линейная скорость?`,val:w*R,unit:'м/с',expl:`ω = 2π/T = ${fmt(w)} рад/с. v = ωR = <b>${fmt(w*R)} м/с</b>.`});}
+ const m=r1(0.05,0.5,0.05),al=pick([10,20,30,45]);const T=m*G/Math.cos(al*D2R);return num({kind:'Конический маятник',q:`Шарик ${String(m).replace('.',',')} кг на нити вращается по горизонтальной окружности, нить отклонена на ${al}° от вертикали. Натяжение нити? (g = 9,81)`,val:T,unit:'Н',expl:`По вертикали равновесие: T cos α = mg ⇒ T = mg/cos α = <b>${fmt(T)} Н</b>. Центростремительная сила = T sin α = mg tg α.`});}
+
+/* 8. energy */
+function genEnergy(){const k=rnd(0,4);
+ if(k===0){const h=rnd(1,40);const v=Math.sqrt(2*G*h);return num({kind:'Сохранение энергии',q:`Тело скатывается без трения с горки высотой ${h} м (из покоя). Скорость внизу? (g = 9,81)`,val:v,unit:'м/с',expl:`mgh = mv²/2 ⇒ v = √(2gh) = √(19,62·${h}) = <b>${fmt(v)} м/с</b>. Масса сокращается.`});}
+ if(k===1){const m=rnd(50,120),v=rnd(36,108),s=rnd(10,60);const vm=v/3.6,F=m*vm*vm/(2*s);return num({kind:'Работа и энергия',q:`Пассажир ${m} кг в машине ${v} км/ч. Машина остановилась на пути ${s} м. Сила ремня безопасности (не находя ускорения)?`,val:F,unit:'Н',expl:`Работа силы = изменение кинетической энергии: F·s = mv²/2. v = ${fmt(vm)} м/с. F = mv²/(2s) = <b>${fmt(F)} Н</b>.`});}
+ if(k===2){const m=rnd(5,50),h=rnd(2,30),a=rnd(1,4);const W=m*(G+a)*h;return num({kind:'Подъём с ускорением',q:`Груз ${m} кг поднимают на ${h} м с ускорением ${a} м/с². Какая работа? (g = 9,81)`,val:W,unit:'Дж',expl:`Сила подъёма F = m(g + a) = ${fmt(m*(G+a))} Н. W = F·h = <b>${fmt(W)} Дж</b>.`});}
+ if(k===3){const F=rnd(100,2000),v=rnd(2,30);return num({kind:'Мощность',q:`Двигатель тянет с силой ${F} Н при скорости ${v} м/с. Мощность?`,val:F*v,unit:'Вт',expl:`P = F·v = ${F}·${v} = <b>${fmt(F*v)} Вт</b>.`});}
+ const l=rnd(1,15),al=pick([30,45,60]);const h=l*(1-Math.cos(al*D2R)),v=Math.sqrt(2*G*h);return num({kind:'Маятник / лиана',q:`Тарзан на лиане длиной ${l} м начинает с угла ${al}° от вертикали (из покоя). Скорость в нижней точке? (g = 9,81)`,val:v,unit:'м/с',expl:`Высота спуска h = l(1 − cos α) = ${fmt(h)} м. v = √(2gh) = <b>${fmt(v)} м/с</b>.`});}
+
+/* 9. momentum */
+function genMomentum(){const k=rnd(0,3);
+ if(k===0){const m1=rnd(1,10),v1=rnd(1,10),m2=rnd(1,10),v2=rnd(-8,8);const V=(m1*v1+m2*v2)/(m1+m2);return num({kind:'Неупругий удар',q:`Шар ${m1} кг со скоростью ${v1} м/с догоняет/сталкивается с шаром ${m2} кг, скорость которого ${v2} м/с (знак — направление по оси x). Удар абсолютно неупругий. Скорость после удара (с учётом знака)?`,val:V,unit:'м/с',expl:`Импульс сохраняется: m₁v₁ + m₂v₂ = (m₁+m₂)V. V = (${m1*v1} + ${m2*v2})/${m1+m2} = <b>${fmt(V)} м/с</b>${V<0?' (влево)':''}.`});}
+ if(k===1){const M=rnd(50,100),m=r1(0.1,0.5,0.05),v=rnd(20,50);const V=m*v/M;return num({kind:'Отдача',q:`Хоккеист ${M} кг на гладком льду бьёт шайбу ${String(m).replace('.',',')} кг, она летит ${v} м/с. Скорость отдачи хоккеиста?`,val:V,unit:'м/с',expl:`Сначала импульс 0 ⇒ MV = mv ⇒ V = mv/M = <b>${fmt(V)} м/с</b>.`});}
+ if(k===2){const m=r1(0.1,0.5,0.05),v=rnd(5,20),al=pick([0,20,30,45,60]),dt=pick([0.01,0.05,0.1]);const dp=2*m*v*Math.cos(al*D2R);return num({kind:'Удар о стенку',q:`Шар ${String(m).replace('.',',')} кг со скоростью ${v} м/с упруго ударяется о стенку под углом ${al}° к нормали. Удар длится ${String(dt).replace('.',',')} с. Средняя сила?`,val:dp/dt,unit:'Н',expl:`Меняется только нормальная составляющая: Δp = 2mv cos α = ${fmt(dp)} кг·м/с. F = Δp/Δt = <b>${fmt(dp/dt)} Н</b>.`});}
+ const m=r1(0.005,0.05,0.005),v=rnd(100,800),M=rnd(1,10);const V=m*v/(m+M);return num({kind:'Пуля в бруске',q:`Пуля ${String(m).replace('.',',')} кг со скоростью ${v} м/с застревает в бруске ${M} кг (брусок покоился). Скорость бруска с пулей?`,val:V,unit:'м/с',expl:`Неупругий удар: mv = (m + M)V ⇒ V = <b>${fmt(V)} м/с</b>.`});}
+
+/* 10. rotation (lecture 20.11) */
+const ITAB=[['обруч (ось через центр)',1,'mR²'],['сплошной цилиндр / диск',0.5,'½mR²'],['сплошной шар',0.4,'⅖mR²'],['тонкая сфера',2/3,'⅔mR²']];
+function genRotation(){const k=rnd(0,3);
+ if(k===0){const ms=[rnd(1,5),rnd(1,5),rnd(1,5)],xs=[rnd(0,9),rnd(0,9),rnd(0,9)];const xc=(ms[0]*xs[0]+ms[1]*xs[1]+ms[2]*xs[2])/(ms[0]+ms[1]+ms[2]);return num({kind:'Центр масс',q:`Массы ${ms.join(', ')} кг лежат на оси x в точках ${xs.join(', ')} м. Координата центра масс?`,val:xc,unit:'м',expl:`x_c = Σmᵢxᵢ / Σmᵢ = (${ms.map((m,i)=>m+'·'+xs[i]).join(' + ')})/${ms[0]+ms[1]+ms[2]} = <b>${fmt(xc)} м</b>.`});}
+ if(k===1){const F=rnd(10,100),r=r1(0.1,1,0.05),al=pick([30,45,60,90]);const M=F*r*Math.sin(al*D2R);return num({kind:'Момент силы',q:`Ключ длиной ${String(r).replace('.',',')} м, на конец действует сила ${F} Н под углом ${al}° к ключу. Момент силы?`,val:M,unit:'Н·м',expl:`M = rF sin α = ${String(r).replace('.',',')}·${F}·sin ${al}° = <b>${fmt(M)} Н·м</b>. Максимум при 90°.`});}
+ if(k===2){const b=pick(ITAB),m=rnd(1,10),R=r1(0.1,1,0.1);const I=b[1]*m*R*R;return num({kind:'Момент инерции',q:`Найди момент инерции: <b>${b[0]}</b>, m = ${m} кг, R = ${String(R).replace('.',',')} м.`,val:I,unit:'кг·м²',expl:`Формула из таблицы: I = ${b[2]} = <b>${fmt(I)} кг·м²</b>.`});}
+ const m=rnd(1,10),R=r1(0.1,0.5,0.05),F=rnd(5,50);const I=0.5*m*R*R,e=F*R/I;return num({kind:'M = Iε',q:`К ободу сплошного диска (m = ${m} кг, R = ${String(R).replace('.',',')} м) по касательной приложена сила ${F} Н. Угловое ускорение?`,val:e,unit:'рад/с²',expl:`M = FR = ${fmt(F*R)} Н·м; I = ½mR² = ${fmt(I)} кг·м². ε = M/I = <b>${fmt(e)} рад/с²</b>.`});}
+
+/* ---------- steps ---------- */
+const STEPS=[
+{t:'Единицы и приставки',gens:[genUnits],th:`<p>Приставка = степень десяти: T 10¹², G 10⁹, M 10⁶, k 10³, c 10⁻², m 10⁻³, μ 10⁻⁶, n 10⁻⁹, p 10⁻¹². Для площади степень ×2, для объёма ×3: 1 см³ = 10⁻⁶ м³. км/ч → м/с: делим на 3,6.</p><p>Ответ пиши как <span class="tr-mono">8,9·10^13</span> или <span class="tr-mono">8.9e13</span>. Допуск ±2%.</p>`},
+{t:'Векторы',gens:[genVectors],th:`<ul><li>Сумма — покомпонентно: (a₁+b₁; a₂+b₂). Длина |A| = √(Aₓ² + Aᵧ²).</li><li>Скалярное произведение A·B = AₓBₓ + AᵧBᵧ = |A||B| cos φ ⇒ cos φ = A·B/(|A||B|).</li><li>Проекции: Aₓ = A cos α, Aᵧ = A sin α.</li></ul>`},
+{t:'Кинематика',gens:[genKinem],th:`<ul><li>Равноускоренное: v = v₀ + at, s = v₀t + at²/2, v² = v₀² + 2as.</li><li>Средняя скорость = весь путь / всё время (не среднее скоростей!).</li><li>Навстречу скорости складываются, вдогонку — вычитаются.</li><li>По графику v(t): ускорение = наклон, путь = площадь под графиком.</li></ul>`},
+{t:'Броски',gens:[genThrow],th:`<ul><li>Вверх: время подъёма t = v₀/g, высота h = v₀²/(2g).</li><li>Падение с высоты H: t = √(2H/g).</li><li>Горизонтальный: по вертикали падение, по горизонтали x = v₀t.</li><li>Под углом: v₀ₓ = v₀ cos α, v₀ᵧ = v₀ sin α. Дальность R = v₀² sin 2α / g, высота H = v₀ᵧ²/(2g).</li></ul><p>g = 9,81 м/с² (как в листах).</p>`},
+{t:'Законы Ньютона, блоки',gens:[genNewton],th:`<ul><li>F = ma, F — <b>сумма</b> всех сил (векторно, по осям).</li><li>Связанные тела: сначала a для всей системы = (что тянет)/(вся масса), потом T из уравнения для одного тела.</li><li>Атвуд: a = (m₂−m₁)g/(m₁+m₂), T = m₁(g + a).</li><li>Стол + груз: a = mg/(M+m), T = Ma.</li></ul>`},
+{t:'Трение и наклонная',gens:[genFriction],th:`<ul><li>Трение T = f·N. На горизонтали N = mg, на склоне N = mg cos α.</li><li>Вдоль склона тянет mg sin α. Соскальзывание: a = g(sin α − f cos α).</li><li>Не скользит, пока tg α ≤ f.</li><li>Торможение трением: a = fg.</li></ul>`},
+{t:'Движение по окружности',gens:[genCircle],th:`<ul><li>a = v²/R = ω²R, v = ωR, ω = 2π/T = 2πf.</li><li>Поворот: трение даёт центростремительную силу ⇒ v max = √(fgR).</li><li>Ведро / мёртвая петля в верхней точке: ω min = √(g/r).</li><li>Конический маятник: T cos α = mg, F ц = mg tg α.</li></ul>`},
+{t:'Работа, мощность, энергия',gens:[genEnergy],th:`<ul><li>W = F·s·cos α; P = W/t = F·v.</li><li>E k = mv²/2, E p = mgh. Без трения mgh = mv²/2 ⇒ v = √(2gh).</li><li>Теорема: работа = изменение E k (сила торможения F = mv²/(2s)).</li><li>Маятник: h = l(1 − cos α).</li></ul>`},
+{t:'Импульс и удары',gens:[genMomentum],th:`<ul><li>p = mv. В замкнутой системе Σp до = Σp после (по оси, со знаком!).</li><li>Абсолютно неупругий (слиплись): V = (m₁v₁ + m₂v₂)/(m₁+m₂).</li><li>Отдача: MV = mv.</li><li>Удар о стенку: Δp = 2mv cos α, средняя сила F = Δp/Δt.</li></ul>`},
+{t:'Вращение (лекция 20.11, вероятно лист 4)',gens:[genRotation],th:`<p>Листа 4 пока нет на сайте — шаг собран по лекции 20.11. Пришли PDF листа 4, и я заменю его на настоящие задачи.</p><ul><li>Центр масс: x_c = Σmᵢxᵢ/Σmᵢ.</li><li>Момент силы M = rF sin α = F·d (d — плечо), Н·м.</li><li>M = Iε (как F = ma). Точка: I = mr².</li><li>Обруч mR², диск/цилиндр ½mR², шар ⅖mR², сфера ⅔mR².</li></ul>`},
+{t:'Коллоквиум на время',test:true,th:`<p><b>Как на коллоквиум</b>: 6 задач за 45 минут — по одной из разных тем листов 1–3. <b>Полный</b>: 10 задач (все темы) за 70 минут. Калькулятор можно. Ответ — число, допуск ±2%.</p>`}];
+/* ---------- UI ---------- */
+const nav=document.getElementById('trNav'),panel=document.getElementById('trPanel');
+const st=i=>S.steps[i]||(S.steps[i]={ok:0,all:0,streak:0,done:false});
+const TESTSTEP=STEPS.findIndex(s=>s.test)+1;
+function stepDone(i){const s=STEPS[i-1];if(s.test)return S.tests.length>0;return st(i).done;}
+function renderNav(){nav.innerHTML=STEPS.map((s,i)=>`<button class="${S.cur===i+1?'on':''}" data-i="${i+1}"><span>${i+1}. ${s.t}</span><span>${stepDone(i+1)?'✅':''}</span></button>`).join('')+'<button class="tr-reset" id="trReset">сбросить прогресс</button>';
+ nav.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;save();renderNav();renderStep();});
+ document.getElementById('trReset').onclick=()=>{if(confirm('Сбросить весь прогресс тренажёра?')){S={log:[],steps:{},tests:[],cur:1};save();renderNav();renderStep();}};}
+const strip=q=>q.replace(/<svg[\s\S]*?<\/svg>/g,'[граф]').replace(/<table[\s\S]*?<\/table>/g,'').replace(/<[^>]+>/g,'');
+function log(step,task,a,ok){S.log.push({t:new Date().toISOString(),step,kind:task.kind,q:strip(task.q),a,exp:task.ansText||task.ans,ok});if(S.log.length>500)S.log=S.log.slice(-500);
+ const s=st(step);s.all++;if(ok){s.ok++;s.streak++;if(s.streak>=3)s.done=true;}else s.streak=0;save();renderNav();}
+function check(task,a){if(task.check)return task.check(a);return NORM[task.norm](a)===NORM[task.norm](task.ans);}
+let cur=null;
+const dots=k=>`Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;
+function renderStep(){const i=S.cur,s=STEPS[i-1];
+ let h=`<div class="tr-card"><h2>Шаг ${i}. ${s.t}</h2>${s.th}</div>`;
+ if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn go" id="tReal">Как на коллоквиум: 6 задач, 45 мин</button><button class="tr-btn" id="tFull">Полный: 10 задач, 70 мин</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/${t.n}</b>, ${t.time}${t.mode==='real'?' · как на коллоквиум':''}</div>`).join('')}</div>`:'');panel.innerHTML=h;
+  document.getElementById('tReal').onclick=()=>startTest('real');document.getElementById('tFull').onclick=()=>startTest('full');return;}
+ const k=st(i);
+ h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn go" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div><div class="tr-stat">${dots(k)}</div></div>`;
+ panel.innerHTML=h;nextTask();}
+function nextTask(){cur=pick(STEPS[S.cur-1].gens)();document.getElementById('tq').innerHTML=cur.q;const a=document.getElementById('ta');a.value='';a.disabled=false;a.focus();
+ ['tc','tn'].forEach(id=>document.getElementById(id).disabled=false);document.getElementById('tx').disabled=true;const f=document.getElementById('tf');f.className='tr-fb';f.innerHTML='';
+ document.getElementById('tc').onclick=()=>answer(false);document.getElementById('tn').onclick=()=>answer(true);document.getElementById('tx').onclick=()=>renderStep();
+ a.onkeydown=e=>{if(e.key==='Enter'){if(!document.getElementById('tc').disabled)answer(false);else renderStep();}};}
+function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&!a.trim())return;const ok=!giveUp&&check(cur,a);log(S.cur,cur,giveUp?'(не знаю)':a,ok);
+ const f=document.getElementById('tf');f.className='tr-fb '+(ok?'ok':'bad');
+ f.innerHTML=(ok?'✅ <b>Верно!</b>':giveUp?`Правильный ответ: <b class="tr-mono">${cur.ans}</b>`:`❌ Не так. Ты ответил <b class="tr-mono">${esc(a)}</b>, правильно, например, <b class="tr-mono">${cur.ans}</b>.`+(cur.note?`<br>${cur.note}`:''))+'<br>'+cur.expl;
+ ['ta','tc','tn'].forEach(id=>document.getElementById(id).disabled=true);const x=document.getElementById('tx');x.disabled=false;x.focus();
+ document.querySelector('.tr-stat').innerHTML=dots(st(S.cur));}
+let timerId=null;
+function startTest(mode){const gens=mode==='real'?[pick([genUnits,genVectors]),pick([genKinem,genThrow]),pick([genNewton,genFriction]),genCircle,genEnergy,genMomentum]
+ :[genUnits,genVectors,genKinem,genThrow,genNewton,genFriction,genCircle,genEnergy,genMomentum,genRotation];
+ const N=gens.length,LIM=mode==='real'?2700:4200;const T=gens.map(g=>g());const t0=Date.now();const body=document.getElementById('tBody');
+ body.innerHTML=T.map((t,j)=>`<div class="tr-tq"><div class="tr-q"><b>${j+1}.</b> ${t.q}</div><input class="tr-in" autocomplete="off"><div class="tr-fb"></div></div>`).join('')+'<div class="tr-row" style="margin-top:12px"><button class="tr-btn go" id="tSubmit">Сдать</button></div>';
+ ['tReal','tFull'].forEach(id=>document.getElementById(id).disabled=true);const tm=document.getElementById('tTimer');clearInterval(timerId);
+ timerId=setInterval(()=>{const left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){submit();return;}tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;},500);
+ function submit(){clearInterval(timerId);let score=0;body.querySelectorAll('.tr-tq').forEach((el,j)=>{const inp=el.querySelector('input'),t=T[j],ok=!!inp.value.trim()&&check(t,inp.value);if(ok)score++;inp.disabled=true;
+   const f=el.querySelector('.tr-fb');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ Верно':`❌ Ответ: <b class="tr-mono">${t.ans}</b>`+(t.note&&inp.value.trim()?`<br>${t.note}`:''))+'<br>'+t.expl;
+   S.log.push({t:new Date().toISOString(),step:TESTSTEP,kind:'Коллоквиум: '+t.kind,q:strip(t.q),a:inp.value,exp:t.ansText||t.ans,ok});});
+  const sec=Math.round((Date.now()-t0)/1000),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');S.tests.push({t:new Date().toISOString(),score,n:N,time,mode});save();renderNav();
+  tm.textContent=`Итог: ${score}/${N} за ${time}`;document.getElementById('tSubmit').disabled=true;['tReal','tFull'].forEach(id=>document.getElementById(id).disabled=false);}
+ document.getElementById('tSubmit').onclick=submit;}
+window.__phys={S:()=>S,gens:{genUnits,genVectors,genKinem,genThrow,genNewton,genFriction,genCircle,genEnergy,genMomentum,genRotation},check,parseNum,fmt};
+renderNav();renderStep();
+})();
+</script>
+<script src="site-enhancements.js?v=20261214-1"></script><script src="search-data.js?v=20261214-1"></script><script src="search-widget.js?v=20261116-1"></script></body></html>
