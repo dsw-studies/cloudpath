@@ -1,4 +1,4 @@
-const CACHE = 'cloudpath-v88';
+const CACHE = 'cloudpath-v89';
 const CORE = [
   'content-i18n.js',
   '/practice-random.js',
@@ -67,6 +67,7 @@ const CORE = [
   '/asd-sciaga.html',
   '/informatics-prep-2026-12-15.html',
   '/informatics-trainer.html',
+  '/asd-trainer.html',
   '/analysis-2026-12-04.html',
   '/physics-plan-2026-11-25.html',
   '/physics-cheatsheet.html',

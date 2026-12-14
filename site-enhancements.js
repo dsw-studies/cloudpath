@@ -59,6 +59,7 @@
     'algebra-2026-12-11.html': ['🧮 Алгебра 11.12', '🧮 Algebra 11.12', '🧮 Algebra 11 Dec'],
     'asd-sciaga.html': ['📄 Шпаргалка: ASD', '📄 Ściąga: ASD', '📄 Cheat sheet: ASD'],
     'informatics-trainer.html': ['🎯 Тренажёр информатики', '🎯 Trener: informatyka', '🎯 Informatics trainer'],
+    'asd-trainer.html': ['🎯 Тренажёр ASD', '🎯 Trener: ASD', '🎯 Algorithms trainer'],
     'informatics-prep-2026-12-15.html': ['💻 Информатика 15.12 · Тьюринг', '💻 Informatyka 15.12 · Turing', '💻 CS 15 Dec · Turing'],
     'python-2026-12-07.html': ['🐍 Python 07.12', '🐍 Python 07.12', '🐍 Python 7 Dec'],
     'algorithms-2026-12-07.html': ['🌳 ASD 07.12 · Хаффман', '🌳 ASD 07.12 · Huffman', '🌳 ASD 7 Dec · Huffman'],
@@ -196,7 +197,7 @@
       [null, ['index.html']],
       [['Учёба','Nauka','Study'], ['schedule.html','lectures.html','tasks.html','practice.html','deadlines.html','student-guide.html','subject-cards.html']],
       [['С нуля','Od zera','From scratch'], ['python-basics.html','asd-zero.html','physics-zero.html']],
-      [['Подготовка','Przygotowanie','Prep'], ['colloquium-alg1.html','colloquium.html','informatics-trainer.html','informatics-prep-2026-12-15.html','asd-sciaga.html','physics-cheatsheet.html','physics-plan-2026-11-25.html','physics-2026-11-20.html','python-2026-11-20.html']],
+      [['Подготовка','Przygotowanie','Prep'], ['colloquium-alg1.html','colloquium.html','informatics-trainer.html','asd-trainer.html','informatics-prep-2026-12-15.html','asd-sciaga.html','physics-cheatsheet.html','physics-plan-2026-11-25.html','physics-2026-11-20.html','python-2026-11-20.html']],
       [['Программирование и ИИ','Programowanie i AI','Coding & AI'], ['languages.html','syntax.html','courses.html','setup.html','tools.html','ai.html','glossary.html','english.html']],
       [['Университет и жизнь','Uczelnia i życie','University & life'], ['semesters.html','specdeep.html','university.html','stypendium.html','certs.html','finance.html','housing.html','parttime.html','legal.html','faq.html','resources.html']]
     ];
