@@ -223,7 +223,7 @@ const STEPS=[
 {t:'Лист 4: колебания',gens:[genOsc],th:`<ul><li>x = A sin(ωt + φ₀), ω = 2π/T = 2πf, T = время/число колебаний.</li><li>v_max = Aω, a_max = Aω².</li><li>Пружина: T = 2π√(m/k), k = F/Δx. Маятник: T = 2π√(l/g).</li><li>Энергия E = kA²/2 = ½mω²A²; для маятника E = mgA²/(2l).</li></ul>`},
 {t:'Лист 5: момент инерции, энергия, L',gens:[genRotI,genRotation],th:`<ul><li>Точка: I = mr² (r — расстояние до оси). Система: I = Σmᵢrᵢ².</li><li>Обруч mR², диск ½mR², шар ⅖mR², сфера ⅔mR², стержень через центр ml²/12.</li><li>Штейнер: I = I_c + md².</li><li>E вращ = Iω²/2, момент импульса L = Iω = Σmvr. W = M·φ.</li><li>Без внешних моментов L сохраняется: I₁ω₁ + I₂ω₂ = (I₁+I₂)ω.</li></ul>`},
 {t:'Лист 5: динамика вращения, качение',gens:[genRoll],th:`<ul><li>M = Iε (как F = ma); для нити на валу M = F·r, a = εr.</li><li>Груз на диске: a = m₂g/(m₂ + m₁/2), T = ½m₁a.</li><li>Качение: E = ½mv² + ½Iω², ω = v/R. С высоты H: диск √(4gH/3), шар √(10gH/7).</li><li>Диск по наклонной: a = ⅔g sin θ, f_min = ⅓tg θ.</li></ul>`},
-{t:'Коллоквиум на время',test:true,th:`<p><b>Как на коллоквиум (лист 4)</b>: 6 задач за 45 минут — 3 на неинерциальные системы и 3 на колебания. <b>Полный</b>: 13 задач (все темы листов 1–5) за 90 минут. Калькулятор можно. Ответ — число, допуск ±2%.</p>`}];
+{t:'Коллоквиум на время',test:true,th:`<p><b>Коллоквиум по листу</b> (кнопки «Лист 1»…«Лист 5»): 6 задач за 45 минут только по темам этого листа. Следующий коллоквиум — <b>лист 4</b>: 3 задачи на неинерциальные системы и 3 на колебания. <b>Полный</b>: 13 задач (все темы листов 1–5) за 90 минут. Калькулятор можно. Ответ — число, допуск ±2%.</p>`}];
 /* ---------- UI ---------- */
 const nav=document.getElementById('trNav'),panel=document.getElementById('trPanel');
 const st=i=>S.steps[i]||(S.steps[i]={ok:0,all:0,streak:0,done:false});
@@ -240,8 +240,8 @@ let cur=null;
 const dots=k=>`Правильно подряд:<span class="tr-dots">${[0,1,2,3,4].map(j=>`<i class="${j<Math.min(k.streak,5)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;
 function renderStep(){const i=S.cur,s=STEPS[i-1];
  let h=`<div class="tr-card"><h2>Шаг ${i}. ${s.t}</h2>${s.th}</div>`;
- if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn go" id="tReal">Коллоквиум (лист 4): 6 задач, 45 мин</button><button class="tr-btn" id="tFull">Полный: 13 задач, 90 мин</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/${t.n}</b>, ${t.time}${t.mode==='real'?' · как на коллоквиум':''}</div>`).join('')}</div>`:'');panel.innerHTML=h;
-  document.getElementById('tReal').onclick=()=>startTest('real');document.getElementById('tFull').onclick=()=>startTest('full');return;}
+ if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row">${[1,2,3,4,5].map(n=>`<button class="tr-btn${n===4?' go':''}" data-l="${n}">Лист ${n}</button>`).join('')}<button class="tr-btn" id="tFull">Полный: 13 задач, 90 мин</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/${t.n}</b>, ${t.time}${/^l\d$/.test(t.mode)?' · лист '+t.mode[1]:t.mode==='real'?' · лист 4':''}</div>`).join('')}</div>`:'');panel.innerHTML=h;
+  panel.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startTest('l'+b.dataset.l));document.getElementById('tFull').onclick=()=>startTest('full');return;}
  const k=st(i);
  h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn go" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div><div class="tr-stat">${dots(k)}</div></div>`;
  panel.innerHTML=h;nextTask();}
@@ -255,17 +255,18 @@ function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&
  ['ta','tc','tn'].forEach(id=>document.getElementById(id).disabled=true);const x=document.getElementById('tx');x.disabled=false;x.focus();
  document.querySelector('.tr-stat').innerHTML=dots(st(S.cur));}
 let timerId=null;
-function startTest(mode){const gens=mode==='real'?[genNonInertial,genNonInertial,genNonInertial,genOsc,genOsc,genOsc]
+function startTest(mode){const LG={l1:[genUnits,genVectors,genVectors,genKinem,genKinem,genThrow],l2:[genThrow,genThrow,genNewton,genNewton,genFriction,genFriction],l3:[genCircle,genCircle,genEnergy,genEnergy,genMomentum,genMomentum],l4:[genNonInertial,genNonInertial,genNonInertial,genOsc,genOsc,genOsc],l5:[genRotI,genRotI,genRotation,genRoll,genRoll,genRoll]};
+ const gens=LG[mode]?LG[mode]
  :[genUnits,genVectors,genKinem,genThrow,genNewton,genFriction,genCircle,genEnergy,genMomentum,genNonInertial,genOsc,genRotI,genRoll];
- const N=gens.length,LIM=mode==='real'?2700:5400;const T=gens.map(g=>g());const t0=Date.now();const body=document.getElementById('tBody');
+ const N=gens.length,LIM=LG[mode]?2700:5400;const T=gens.map(g=>g());const t0=Date.now();const body=document.getElementById('tBody');
  body.innerHTML=T.map((t,j)=>`<div class="tr-tq"><div class="tr-q"><b>${j+1}.</b> ${t.q}</div><input class="tr-in" autocomplete="off"><div class="tr-fb"></div></div>`).join('')+'<div class="tr-row" style="margin-top:12px"><button class="tr-btn go" id="tSubmit">Сдать</button></div>';
- ['tReal','tFull'].forEach(id=>document.getElementById(id).disabled=true);const tm=document.getElementById('tTimer');clearInterval(timerId);
+ document.querySelectorAll('[data-l],#tFull').forEach(b=>b.disabled=true);const tm=document.getElementById('tTimer');clearInterval(timerId);
  timerId=setInterval(()=>{const left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){submit();return;}tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;},500);
  function submit(){clearInterval(timerId);let score=0;body.querySelectorAll('.tr-tq').forEach((el,j)=>{const inp=el.querySelector('input'),t=T[j],ok=!!inp.value.trim()&&check(t,inp.value);if(ok)score++;inp.disabled=true;
    const f=el.querySelector('.tr-fb');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ Верно':`❌ Ответ: <b class="tr-mono">${t.ans}</b>`+(t.note&&inp.value.trim()?`<br>${t.note}`:''))+'<br>'+t.expl;
    S.log.push({t:new Date().toISOString(),step:TESTSTEP,kind:'Коллоквиум: '+t.kind,q:strip(t.q),a:inp.value,exp:t.ansText||t.ans,ok});});
   const sec=Math.round((Date.now()-t0)/1000),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');S.tests.push({t:new Date().toISOString(),score,n:N,time,mode});save();renderNav();
-  tm.textContent=`Итог: ${score}/${N} за ${time}`;document.getElementById('tSubmit').disabled=true;['tReal','tFull'].forEach(id=>document.getElementById(id).disabled=false);}
+  tm.textContent=`Итог: ${score}/${N} за ${time}`;document.getElementById('tSubmit').disabled=true;document.querySelectorAll('[data-l],#tFull').forEach(b=>b.disabled=false);}
  document.getElementById('tSubmit').onclick=submit;}
 window.__phys={S:()=>S,gens:{genNonInertial,genOsc,genRotI,genRoll,genUnits,genVectors,genKinem,genThrow,genNewton,genFriction,genCircle,genEnergy,genMomentum,genRotation},check,parseNum,fmt};
 renderNav();renderStep();
