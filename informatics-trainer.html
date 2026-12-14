@@ -2,7 +2,7 @@
 <div class="tr-layout"><aside class="tr-nav" id="trNav"></aside><section class="tr-panel" id="trPanel"></section></div>
 </div><footer>CloudPath · Тренажёр информатики</footer></main>
 <style>
-.tr-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.tr-panel{min-width:0}.tr-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
 @media(max-width:900px){.tr-layout{grid-template-columns:1fr}}
 .tr-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;background:#0f1c2a;border:1px solid #1f3346;border-radius:12px;padding:10px}
 .tr-nav button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;color:#9fb3c8;font-size:14px;display:flex;justify-content:space-between;gap:8px}
@@ -19,7 +19,7 @@
 .tr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tr-in{flex:1;min-width:200px;font:18px Consolas,monospace;padding:9px 12px;background:#0b1622;color:#e7ecf2;border:1px solid #2a3b4d;border-radius:9px}
 .tr-btn{background:#152536;color:#4fd8c4;border:1px solid #24405a;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit}
-.tr-btn.main{background:#1f6f63;color:#fff;border-color:#2a9d8f}
+.tr-btn.go{background:#1f6f63;color:#fff;border-color:#2a9d8f}
 .tr-btn:disabled{opacity:.45;cursor:default}
 .tr-fb{margin-top:12px;padding:12px 14px;border-radius:10px;line-height:1.6;display:none}
 .tr-fb.ok{display:block;background:#10302a;border:1px solid #2a9d8f}
@@ -53,7 +53,8 @@ const fmt=x=>String(+x.toFixed(8)).replace('.',',');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 /* ---------- normalizers ---------- */
-function nNum(s){s=String(s).trim().toUpperCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[₀-₉]+$/,'').replace(/[_(].*$/,'');
+const CYR={'А':'A','В':'B','С':'C','Е':'E','О':'0','Х':'X'};
+function nNum(s){s=String(s).trim().toUpperCase().replace(/[АВСЕОХ]/g,c=>CYR[c]).replace(/\s+/g,'').replace(/,/g,'.').replace(/[₀-₉]+$/,'').replace(/[_(].*$/,'');
  if(s.includes('.')){s=s.replace(/0+$/,'').replace(/\.$/,'');}
  s=s.replace(/^0+(?=[0-9A-Z])/,''); if(s.startsWith('.'))s='0'+s; return s;}
 const NORM={
@@ -200,7 +201,7 @@ let cur=null;
 function newTask(i){const s=STEPS[i-1],k=st(i);if(s.first&&k.all<s.first.length)return s.first[k.all]();return pick(s.gens)();}
 function renderStep(){const i=S.cur,s=STEPS[i-1];
  let h=`<div class="tr-card"><h2>Шаг ${i}. ${s.t}</h2>${s.th}</div>`;
- if(s.build){h+=BUILD.map(b=>`<div class="tr-card" id="b-${b.id}"><h3>${S.build[b.id]?'✅ ':''}${b.t}</h3><p>${b.d}</p><textarea class="tr-ta" spellcheck="false" placeholder="q0,0 -> q0,1,R">${esc((S.buildSrc||{})[b.id]||'')}</textarea><div class="tr-row"><button class="tr-btn main">Проверить на тестах</button></div><div class="tr-tests"></div><details class="tr-sol"><summary>показать решение</summary><pre class="tr-mono">${b.sol}</pre></details></div>`).join('');panel.innerHTML=h;
+ if(s.build){h+=BUILD.map(b=>`<div class="tr-card" id="b-${b.id}"><h3>${S.build[b.id]?'✅ ':''}${b.t}</h3><p>${b.d}</p><textarea class="tr-ta" spellcheck="false" placeholder="q0,0 -> q0,1,R">${esc((S.buildSrc||{})[b.id]||'')}</textarea><div class="tr-row"><button class="tr-btn go">Проверить на тестах</button></div><div class="tr-tests"></div><details class="tr-sol"><summary>показать решение</summary><pre class="tr-mono">${b.sol}</pre></details></div>`).join('');panel.innerHTML=h;
   BUILD.forEach(b=>{const box=document.getElementById('b-'+b.id),ta=box.querySelector('textarea'),out=box.querySelector('.tr-tests');
    box.querySelector('button').onclick=()=>{S.buildSrc=S.buildSrc||{};S.buildSrc[b.id]=ta.value;const{r,bad}=parseRules(ta.value);let all=true;const lines=[];
     if(bad.length)lines.push(`<span class="f">⚠ не понял строки: ${bad.join(', ')} — формат q0,1 -&gt; q1,0,R</span>`);
@@ -209,10 +210,10 @@ function renderStep(){const i=S.cur,s=STEPS[i-1];
      if(!ok)all=false;lines.push(`<span class="${ok?'p':'f'}">${ok?'✔':'✘'} вход «${inp||'пусто'}» → ${got}; нужно ${b.type==='tape'?`«${exp}»`:(exp?'принять':'отвергнуть')}</span>`);});
     out.innerHTML=lines.join('<br>')+(all&&!bad.length?'<br><b class="p">Все тесты пройдены! 🎉</b>':'');
     if(all&&!bad.length)S.build[b.id]=true;S.log.push({t:new Date().toISOString(),step:8,kind:'МТ строим: '+b.t,q:'',a:ta.value,exp:'',ok:all&&!bad.length});save();renderNav();box.querySelector('h3').textContent=(S.build[b.id]?'✅ ':'')+b.t;};});return;}
- if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn main" id="tStart">Начать контрольную (30 мин)</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/10</b>, ${t.min} мин</div>`).join('')}</div>`:'');panel.innerHTML=h;
+ if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn go" id="tStart">Начать контрольную (30 мин)</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/10</b>, ${t.min} мин</div>`).join('')}</div>`:'');panel.innerHTML=h;
   document.getElementById('tStart').onclick=startTest;return;}
  const k=st(i);
- h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn main" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div>
+ h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn go" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div>
  <div class="tr-stat">Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}</div></div>`;
  panel.innerHTML=h;nextTask();}
 function nextTask(){const i=S.cur;cur=newTask(i);document.getElementById('tq').innerHTML=cur.q;const a=document.getElementById('ta');a.value='';a.disabled=false;a.focus();
@@ -225,7 +226,7 @@ function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&
  const k=st(S.cur);document.querySelector('.tr-stat').innerHTML=`Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;}
 let timerId=null;
 function startTest(){const gens=[genToDec,genFromDec,genFrac,genGroup,genArith,genArith,genU2,genU2,genTrace,genTrace];const T=gens.map(g=>g());const t0=Date.now();
- const body=document.getElementById('tBody');body.innerHTML=T.map((t,j)=>`<div class="tr-tq"><div class="tr-q"><b>${j+1}.</b> ${t.q}</div><input class="tr-in" data-j="${j}" autocomplete="off"><div class="tr-fb"></div></div>`).join('')+'<div class="tr-row" style="margin-top:12px"><button class="tr-btn main" id="tSubmit">Сдать</button></div>';
+ const body=document.getElementById('tBody');body.innerHTML=T.map((t,j)=>`<div class="tr-tq"><div class="tr-q"><b>${j+1}.</b> ${t.q}</div><input class="tr-in" data-j="${j}" autocomplete="off"><div class="tr-fb"></div></div>`).join('')+'<div class="tr-row" style="margin-top:12px"><button class="tr-btn go" id="tSubmit">Сдать</button></div>';
  document.getElementById('tStart').disabled=true;const tm=document.getElementById('tTimer');clearInterval(timerId);
  timerId=setInterval(()=>{const left=1800-Math.floor((Date.now()-t0)/1000);if(left<=0){clearInterval(timerId);submit();return;}tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;},500);
  function submit(){clearInterval(timerId);let score=0;body.querySelectorAll('.tr-tq').forEach((el,j)=>{const inp=el.querySelector('input'),t=T[j],ok=!!inp.value.trim()&&check(t,inp.value);if(ok)score++;inp.disabled=true;
