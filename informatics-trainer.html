@@ -69,7 +69,8 @@ const NORM={
  yesno:s=>{s=String(s).trim().toUpperCase();return /^(ДА|TAK|YES|Д|T|Y)$/.test(s)?'ДА':/^(НЕТ|NIE|NO|Н|N)$/.test(s)?'НЕТ':s;},
  range:s=>(String(s).match(/[-−–]?\d+/g)||[]).map(x=>x.replace(/[−–]/,'-')).map(Number).join('..'),
  tape:s=>String(s).replace(/[\s_□#]/g,'').replace(/^B+|B+$/g,''),
- conf:s=>String(s).replace(/\s+/g,'').toLowerCase().replace(/[_□#]/g,'b')
+ conf:s=>String(s).replace(/\s+/g,'').toLowerCase().replace(/[_□#]/g,'b'),
+ txt:s=>String(s).toUpperCase().replace(/[^A-ZĄĆĘŁŃÓŚŹŻ]/g,'')
 };
 
 /* ---------- generators ---------- */
@@ -119,6 +120,19 @@ function genArith(){const kind=pick(['add2','add2','sub2','add8','sub8','add16',
  const b={add2:2,sub2:2,add8:8,sub8:8,add16:16}[kind];const big=b===2?rnd(20,120):rnd(60,900),sm=b===2?rnd(5,big-3):rnd(20,big-10);
  if(kind.startsWith('add')){const x=big,y=sm;return{kind:'Сложение в '+b,q:`Вычисли <b class="tr-mono">${up(x,b)}${sub(b)} + ${up(y,b)}${sub(b)}</b> (ответ в системе ${b})`+colTask(up(x,b),up(y,b),'+'),ans:up(x+y,b),norm:'num',expl:colViewAdd(x,y,b)+'<b>По разрядам, справа налево</b> (маленькие 1 сверху — переносы):<br>'+colAdd(x,y,b).join('<br>')+`<br>Ответ: <b>${up(x+y,b)}${sub(b)}</b>. Проверка в десятичной: ${x} + ${y} = ${x+y}`};}
  return{kind:'Вычитание в '+b,q:`Вычисли <b class="tr-mono">${up(big,b)}${sub(b)} − ${up(sm,b)}${sub(b)}</b> (ответ в системе ${b})`+colTask(up(big,b),up(sm,b),'−'),ans:up(big-sm,b),norm:'num',expl:colViewSub(big,sm,b)+'<b>По разрядам, справа налево:</b><br>'+colSub(big,sm,b).join('<br>')+`<br>Ответ: <b>${up(big-sm,b)}${sub(b)}</b>. Проверка: ${big} − ${sm} = ${big-sm}`};}
+const PHR=['ZALICZE KURS','ALGORYTMY SA FAJNE','INFORMATYKA','KOLOKWIUM W GRUDNIU','SYSTEM BINARNY','KOD UZUPELNIEN','MASZYNA TURINGA','PODSTAWY INFORMATYKI','BARDZO DOBRA OCENA','SZYFR PLOTKOWY','ZDAM SESJE','LICZBY UJEMNE','KRYPTOGRAFIA'];
+function railRows(p,h){const rows=Array.from({length:h},()=>[]);let r=0,d=1;[...p].forEach((c,i)=>{rows[r].push([i,c]);if(h>1){if(r===0)d=1;else if(r===h-1)d=-1;r+=d;}});return rows;}
+function railView(p,h){const rows=railRows(p,h);return '<pre class="tr-mono" style="line-height:1.35">'+rows.map(R=>{const a=Array(p.length).fill('·');R.forEach(([i,c])=>a[i]=c);return a.join(' ');}).join('\n')+'</pre>';}
+function railEnc(p,h){return railRows(p,h).map(R=>R.map(x=>x[1]).join('')).join('');}
+function genCipher(){const k=pick(['e2','e2','e3','d2','bits','bits']);const ph=pick(PHR),p=ph.replace(/ /g,'');
+ if(k==='e2'||k==='e3'){const h=k==='e2'?2:3;const c=railEnc(p,h);const rows=railRows(p,h).map(R=>R.map(x=>x[1]).join(''));
+  return{kind:'Шифр płotkowy',q:`Зашифруй методом płotkowym (высота płotu = ${h}), пробелы убери:<br><b class="tr-mono">${ph}</b>`,ans:c,norm:'txt',expl:`Пишем буквы зигзагом по ${h} строкам${h===2?' (1-я вверх, 2-я вниз, 3-я вверх…)':' (вниз 1→2→3, потом вверх 2, снова вниз…)'}:`+railView(p,h)+`Читаем строки по очереди: ${rows.join(' + ')} = <b class="tr-mono">${c}</b>`};}
+ if(k==='d2'){const c=railEnc(p,2),n=Math.ceil(p.length/2);
+  return{kind:'Расшифровка płotkowa',q:`Расшифруй (płotkowy, высота 2): <b class="tr-mono">${c}</b>`,ans:p,norm:'txt',expl:`Длина ${p.length} ⇒ в верхней строке ⌈${p.length}/2⌉ = ${n} букв: <span class="tr-mono">${c.slice(0,n)}</span>, в нижней остальные: <span class="tr-mono">${c.slice(n)}</span>.<br>Читаем по очереди: верх, низ, верх, низ…`+railView(p,2)+`Ответ: <b class="tr-mono">${p}</b>`};}
+ const t=pick(['max','cnt','u2']);
+ if(t==='max'){const N=pick([7,15,31,63,100,200,255,256,500,1000,1023,1024,4095,5000]);const b=N.toString(2).length;return{kind:'Сколько бит',q:`Сколько <b>бит</b> нужно для записи целых чисел 0 … ${N}?`,ans:String(b),norm:'num',expl:`Ищем наименьшее n, при котором 2ⁿ − 1 ≥ ${N}: 2<sup>${b-1}</sup> − 1 = ${2**(b-1)-1} мало, 2<sup>${b}</sup> − 1 = ${2**b-1} хватает ⇒ <b>${b} бит</b>.`};}
+ if(t==='cnt'){const N=rnd(3,3000);const b=Math.ceil(Math.log2(N));return{kind:'Сколько бит',q:`Сколько <b>бит</b> нужно, чтобы закодировать ${N} разных значений?`,ans:String(b),norm:'num',expl:`n бит дают 2ⁿ значений. 2<sup>${b-1}</sup> = ${2**(b-1)} &lt; ${N} ≤ 2<sup>${b}</sup> = ${2**b} ⇒ <b>${b} бит</b>.`};}
+ const n=pick([4,5,6,7,8,10,12,16]);return{kind:'Диапазон U2',q:`Какое наибольшее <b>положительное</b> число можно записать в U2 на ${n} битах?`,ans:String(2**(n-1)-1),norm:'num',expl:`U2 на n битах: от −2<sup>n−1</sup> до 2<sup>n−1</sup> − 1 = <b>${2**(n-1)-1}</b> (наименьшее ${-(2**(n-1))}). Для 8 бит: 127 = 01111111, −1 = 11111111.`};}
 function genU2(){const kind=pick(['enc','enc','dec','dec','range']);const n=pick([8,8,8,6,4,10]);
  if(kind==='range')return{kind:'Диапазон U2',q:`Какой диапазон чисел можно записать в <b>${n}-битном</b> U2? Напиши «мин..макс»`,ans:`${-(2**(n-1))}..${2**(n-1)-1}`,norm:'range',expl:`n бит в U2: от −2<sup>n−1</sup> до 2<sup>n−1</sup>−1 → от ${-(2**(n-1))} до ${2**(n-1)-1}.`};
  if(kind==='enc'){const x=rnd(1,2**(n-1)),p=up(x,2).padStart(n,'0'),inv=[...p].map(c=>c==='0'?'1':'0').join(''),res=(2**n-x).toString(2).padStart(n,'0');
@@ -284,7 +298,13 @@ const STEPS=[
 <tr><th>ZM (znak-moduł)</th><td>старший бит 1, остальное — модуль x</td><td>минус + остальные биты</td><td>−127 … 127 (два нуля)</td></tr>
 <tr><th>U1</th><td>x в двоичной → инвертировать всё</td><td>инвертировать → минус</td><td>−127 … 127 (два нуля)</td></tr>
 <tr><th>U2</th><td>U1 + 1</td><td>старший бит весит −2<sup>n−1</sup></td><td>−128 … 127</td></tr></table>
-<p>−5 на 8 бит: 00000101 → ZM <b>10000101</b>, U1 <b>11111010</b>, U2 <b>11111011</b>.</p>`}
+<p>−5 на 8 бит: 00000101 → ZM <b>10000101</b>, U1 <b>11111010</b>, U2 <b>11111011</b>.</p>`},
+{t:'Шифр płotkowy и число бит',gens:[genCipher],th:`
+<p><b>Szyfr płotkowy (шифр изгороди)</b>, высота h: пишем текст зигзагом по h строкам, потом читаем строки по очереди. Пробелы обычно убирают.</p>
+<p>h = 2: буквы с нечётных мест (1, 3, 5…) → верхняя строка, с чётных → нижняя. Шифр = верх + низ.<br>Пример: INFORMATYKA → верх I F R A Y A, низ N O M T K → <b class="tr-mono">IFRAYANOMTK</b>.</p>
+<p>Расшифровка (h = 2): первые ⌈n/2⌉ букв — верх, остальные — низ; читаем верх, низ, верх, низ…</p>
+<p><b>Сколько бит</b>: n бит дают 2ⁿ значений (0 … 2ⁿ − 1). Для 0…255 нужно 8 бит. U2 на n битах: −2<sup>n−1</sup> … 2<sup>n−1</sup> − 1.</p>
+<p>Сложение и вычитание в двоичной — шаг «Арифметика».</p>`}
 ];
 const BUILD=[
  {id:'inv',t:'Инверсия битов',d:'Каждый 0 заменить на 1, каждую 1 — на 0.',type:'tape',tests:[['101','010'],['0','1'],['1100','0011'],['1','0']],sol:'q0,0 -> q0,1,R\nq0,1 -> q0,0,R\nq0,B -> qH,B,S'},
@@ -337,7 +357,7 @@ function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&
  document.getElementById('ta').disabled=true;document.getElementById('tc').disabled=true;document.getElementById('tn').disabled=true;const x=document.getElementById('tx');x.disabled=false;x.focus();
  const k=st(S.cur);document.querySelector('.tr-stat').innerHTML=`Правильно подряд:<span class="tr-dots">${[0,1,2,3,4].map(j=>`<i class="${j<Math.min(k.streak,5)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;}
 let timerId=null;
-function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,genAnyBase,genFrac,genGroup,genArith,genCodes];if(document.getElementById('tKmap').checked)six.push(()=>genKmapS());let gens;
+function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,genAnyBase,genFrac,genGroup,genArith,genCodes,genCipher];if(document.getElementById('tKmap').checked)six.push(()=>genKmapS());let gens;
  if(mode==='no'){const n=+document.getElementById('tCount').value;gens=[];for(let i=0;i<n;i++)gens.push(six[i%six.length]);}
  else if(mode==='real'){gens=[genTrace,()=>genKmapS(),genCodes,genAnyBase,pick([genFrac,genArith,genGroup])];}
  else gens=[genToDec,genFromDec,genFrac,genGroup,genArith,genArith,genU2,genU2,genTrace,genTrace];
@@ -350,7 +370,7 @@ function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,g
    if(!ok&&t.note&&inp.value.trim())f.innerHTML=f.innerHTML.replace('<br>','<br>'+t.note+'<br>');S.log.push({t:new Date().toISOString(),step:9,kind:'КР: '+t.kind,q:t.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a:inp.value,exp:t.ansText||t.ans,ok});});
   const sec=Math.round((Date.now()-t0)/1000),min=Math.round(sec/60),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');S.tests.push({t:new Date().toISOString(),score,n:N,min,time,noTM,mode:mode||'full'});save();renderNav();tm.textContent=`Итог: ${score}/${N} за ${time}`;document.getElementById('tSubmit').disabled=true;['tStart','tStartNo','tStartReal'].forEach(id=>document.getElementById(id).disabled=false);document.getElementById('tStart').textContent='Ещё раз';}
  document.getElementById('tSubmit').onclick=submit;}
-window.__trainer={S:()=>S,gens:{genToDec,genFromDec,genFrac,genGroup,genArith,genU2,genTrace,genValid,genKmapS,genKmapFill,genAnyBase,genCodes},minCover,parseF,check,BUILD,parseRules,runTM};
+window.__trainer={S:()=>S,gens:{genToDec,genFromDec,genFrac,genGroup,genArith,genU2,genTrace,genValid,genKmapS,genKmapFill,genAnyBase,genCodes,genCipher},minCover,parseF,check,BUILD,parseRules,runTM};
 renderNav();renderStep();
 })();
 </script>
