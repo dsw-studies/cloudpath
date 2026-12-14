@@ -36,6 +36,7 @@
 .tr-mono{font-family:Consolas,monospace}
 .tr-timer{font:700 26px Consolas,monospace;color:#4fd8c4}
 .tr-tq{border-top:1px solid #1f3346;padding:12px 0}
+.kmap{border-collapse:collapse;margin:10px 0 12px;font:18px Consolas,monospace}.tr-card .kmap td,.tr-card .kmap th{border:1px solid #3b5a70;width:46px;height:42px;text-align:center;padding:0}.kmap th{color:#9fb3c8;background:#102333;font-size:15px}.kmap th.kc{font-size:13px;width:60px}.kmap td.k1{color:#74ddcb;font-weight:700}.kmap td.kclk{cursor:pointer;background:#0d1d2a}.kmap td.kclk:hover{background:#18344a}.kmap td.kclk.k1{background:#12443f}.ov{text-decoration:overline}
 .tr-col{border-collapse:collapse;margin:6px 0 12px;font:20px/1.25 Consolas,monospace}
 .tr-card .tr-col td{border:0;padding:1px 0;width:1.05em;text-align:center}
 .tr-col td.sg{width:1.4em;color:#9fb3c8}
@@ -153,6 +154,59 @@ function genTrace(){const m=TM[pick(['inc','inc','inv','uadd','x2'])],inp=m.inp(
  if(Math.random()<.5||res.steps<3)return{kind:'Прогон МТ: результат',q:head+`Что будет на ленте, когда машина остановится, если вход <b class="tr-mono">${inp}</b>?`,ans:res.out,norm:'tape',expl:trace+`<br>Результат: <b>${res.out||'(пусто)'}</b>`};
  const k=rnd(2,res.steps-1);return{kind:'Прогон МТ: конфигурация',q:head+`Вход <b class="tr-mono">${inp}</b>. Запиши конфигурацию <b>после ${k}-го шага</b> в виде «символы, а перед символом под головкой — состояние», например <span class="tr-mono">1 0 q1 1 1</span>. Пустую клетку пиши B.`,ans:res.confs[k],norm:'conf',expl:trace+`<br>После шага ${k}: <b class="tr-mono">${res.confs[k]}</b>`};}
 
+/* ---------- Karnaugh maps ---------- */
+const GRAY=['00','01','11','10'],VARS='ABCD';
+const kLay=n=>n===4?{rv:'AB',cv:'CD',rows:GRAY,cols:GRAY}:{rv:'A',cv:'BC',rows:['0','1'],cols:GRAY};
+const kMin=(L,r,c)=>parseInt(L.rows[r]+L.cols[c],2);
+const cov=(cube,m,n)=>[...cube].every((ch,i)=>ch==='-'||+ch===((m>>(n-1-i))&1));
+function cubeMs(cube,n){const r=[];for(let m=0;m<2**n;m++)if(cov(cube,m,n))r.push(m);return r;}
+function allCubes(n){let a=[''];for(let i=0;i<n;i++)a=a.flatMap(s=>[s+'0',s+'1',s+'-']);return a;}
+function primes(F,n){const set=new Set(F);const imp=allCubes(n).filter(c=>cubeMs(c,n).every(m=>set.has(m)));const iset=new Set(imp);
+ return imp.filter(c=>![...c].some((ch,i)=>ch!=='-'&&iset.has(c.slice(0,i)+'-'+c.slice(i+1))));}
+const lits=c=>[...c].filter(x=>x!=='-').length;
+function minCover(F,n){const P=primes(F,n);let best=null;
+ const rec=(start,chosen,left)=>{if(!left.size){const cost=[chosen.length,chosen.reduce((s,c)=>s+lits(c),0)];if(!best||cost[0]<best.cost[0]||(cost[0]===best.cost[0]&&cost[1]<best.cost[1]))best={cubes:[...chosen],cost};return;}
+  if(best&&chosen.length>=best.cost[0])return;const m=[...left][0];
+  P.filter(p=>cov(p,m,n)).forEach(p=>{const nl=new Set([...left].filter(x=>!cov(p,x,n)));chosen.push(p);rec(0,chosen,nl);chosen.pop();});};
+ rec(0,[],new Set(F));return best;}
+function termHtml(c){if(!c.includes('0')&&!c.includes('1'))return'1';return[...c].map((ch,i)=>ch==='-'?'':ch==='1'?VARS[i]:`<span class="ov">${VARS[i]}</span>`).join('');}
+function termTxt(c){return[...c].map((ch,i)=>ch==='-'?'':ch==='1'?VARS[i]:'¬'+VARS[i]).join('');}
+function parseF(src,n){let s=String(src).toUpperCase().replace(/[АВСДБ]/g,c=>({'А':'A','В':'B','Б':'B','С':'C','Д':'D'}[c])).replace(/\s+/g,'');
+ s=s.replace(/([A-D])[̄̅]/g,"$1'");let i=0;const vars=VARS.slice(0,n);
+ const peek=()=>s[i];
+ function expr(){let t=[term()];while(peek()==='+'||peek()==='|'||peek()==='∨'){i++;t.push(term());}return m=>t.some(f=>f(m));}
+ function term(){let f=[factor()];while(i<s.length){const c=peek();if('·*&∧.'.includes(c)){i++;f.push(factor());}else if(/[A-D(¬!~01]/.test(c))f.push(factor());else break;}return m=>f.every(g=>g(m));}
+ function factor(){const c=peek();if(c==='¬'||c==='!'||c==='~'){i++;const g=factor();return m=>!g(m);}let g=prim();while(peek()==="'"||peek()==='’'){i++;const h=g;g=m=>!h(m);}return g;}
+ function prim(){const c=peek();if(c==='('){i++;const g=expr();if(peek()!==')')throw 0;i++;return g;}if(c==='0'||c==='1'){i++;return()=>c==='1';}
+  const k=vars.indexOf(c);if(k<0)throw 0;i++;return m=>!!((m>>(n-1-k))&1);}
+ const g=expr();if(i!==s.length)throw 0;return g;}
+function fCost(src){const s=String(src).replace(/\s+/g,'');return[s.split(/[+|∨]/).length,(s.match(/[A-DАВСДабсд]/gi)||[]).length];}
+function kTable(n,F,opt={}){const L=kLay(n),set=new Set(F);const cols=['#2a9d8f','#e9a23b','#c86bfa','#5aa9ff','#ff6b81'];
+ let h=`<table class="kmap"><tr><th class="kc">${L.rv}\\${L.cv}</th>${L.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ L.rows.forEach((r,ri)=>{h+=`<tr><th>${r}</th>`+L.cols.map((c,ci)=>{const m=kMin(L,ri,ci);let st='';
+  if(opt.groups){const sh=[];opt.groups.forEach((g,gi)=>{if(cov(g,m,n))sh.push(`inset 0 0 0 ${3+gi*4}px ${cols[gi%cols.length]}`)});if(sh.length)st=`box-shadow:${sh.join(',')}`;}
+  const v=opt.click?'':(set.has(m)?1:0);return`<td data-m="${m}" class="${opt.click?'kclk':''}${!opt.click&&set.has(m)?' k1':''}" style="${st}">${v}</td>`;}).join('')+'</tr>';});
+ return h+'</table>';}
+function kFunc(n){for(;;){const k=n===3?rnd(1,2):rnd(1,3);const set=new Set();
+ for(let j=0;j<k;j++){const fixed=n===3?rnd(1,2):pick([1,2,2,3]);let c=Array(n).fill('-');const pos=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,fixed);pos.forEach(p=>c[p]=String(rnd(0,1)));cubeMs(c.join(''),n).forEach(m=>set.add(m));}
+ const F=[...set].sort((a,b)=>a-b);if(F.length>=2&&F.length<2**n-1)return F;}}
+const bin=(m,n)=>m.toString(2).padStart(n,'0');
+function kGroupsExpl(n,best){const cols=['зелёная','оранжевая','фиолетовая','синяя','розовая'];
+ return best.cubes.map((c,gi)=>`<b>${cols[gi%5]}</b> группа (${cubeMs(c,n).length} кл.): `+[...c].map((ch,i)=>ch==='-'?`${VARS[i]} меняется → выкидываем`:ch==='1'?`${VARS[i]}=1 → <b>${VARS[i]}</b>`:`${VARS[i]}=0 → <b><span class="ov">${VARS[i]}</span></b>`).join('; ')+` ⇒ <b>${termHtml(c)}</b>`).join('<br>');}
+function genKmapS(nn){const n=nn||(Math.random()<.35?3:4),F=kFunc(n),best=minCover(F,n);const ansH=best.cubes.map(termHtml).join(' + '),ansT=best.cubes.map(termTxt).join(' + ');
+ return{kind:`Карно: упростить (${n} перем.)`,q:`Упрости функцию по карте Карно. Запиши минимальную формулу (сумму произведений), например <span class="tr-mono">AB + C'D</span> или <span class="tr-mono">A¬B + CD</span>. Отрицание: <span class="tr-mono">A'</span>, <span class="tr-mono">¬A</span> или <span class="tr-mono">!A</span>.`+kTable(n,F),
+  ans:ansH,ansText:ansT,norm:'exact',
+  check(a){let g;try{g=parseF(a,n)}catch(e){this.note='Не понял формулу. Пиши так: AB + C\'D (отрицание — апостроф после буквы).';return false;}
+   const set=new Set(F);for(let m=0;m<2**n;m++)if(g(m)!==set.has(m)){this.note=`Формула не совпадает с картой: например, при ${VARS.slice(0,n)} = ${bin(m,n)} у тебя ${g(m)?1:0}, а в карте ${set.has(m)?1:0}.`;return false;}
+   const [t,l]=fCost(a);if(t>best.cost[0]||l>best.cost[1]){this.note=`Формула верная, но не минимальная: можно ${best.cost[0]} слагаем. и ${best.cost[1]} букв. Бери группы крупнее.`;return false;}this.note='';return true;},
+  expl:kTable(n,F,{groups:best.cubes})+kGroupsExpl(n,best)+`<br>Ответ: <b>f = ${ansH}</b>`};}
+function genKmapFill(nn){const n=nn||(Math.random()<.35?3:4),F=kFunc(n),vars=VARS.slice(0,n);
+ return{kind:`Карно: заполнить (${n} перем.)`,grid:true,n,F,q:`Функция f(${[...vars].join(',')}) равна 1 только для этих наборов ${vars}: <b class="tr-mono">${F.map(m=>bin(m,n)).join(', ')}</b>. Нажми на клетки карты, где должна стоять 1, и нажми «Проверить».`,
+  ans:'карта ниже',ansText:F.map(m=>bin(m,n)).join(','),norm:'exact',
+  check(a){const got=a.split(',').filter(Boolean).map(Number).sort((x,y)=>x-y);return got.join(',')===F.join(',');},
+  expl:kTable(n,F)+`Как ставить: первые цифры набора (${kLay(n).rv}) — строка, остальные (${kLay(n).cv}) — столбец. Порядок строк и столбцов <b>00, 01, 11, 10</b>, поэтому, например, ${n===4?'1110 → строка 11, столбец 10 (последний)':'110 → строка 1, столбец 10 (последний)'}.`};}
+function genKmap(){const k=st(S.cur||1);if(k.all===0)return genKmapFill(3);if(k.all===1)return genKmapFill(4);if(k.all===2)return genKmapS(3);return Math.random()<.35?genKmapFill():genKmapS();}
+
 /* ---------- steps ---------- */
 const STEPS=[
 {t:'Позиционная система → 10',gens:[genToDec,genToDec,genValid],first:[()=>toDecFrom('110110',2),()=>toDecFrom('157',8),()=>toDecFrom('B4',16),()=>toDecFrom('1021',3),()=>validFrom('2193',8)],th:`
@@ -190,7 +244,15 @@ const STEPS=[
 {t:'Машина Тьюринга: строим',build:true,th:`
 <p>Пиши правила по одному на строку: <span class="tr-mono">q0,1 -&gt; q0,0,R</span> (можно и <span class="tr-mono">δ(q0,1)=(q0,0,R)</span>). Пустая клетка — <b>B</b> или <b>_</b>. Старт q0 на первом символе. Остановка: qH; для задач «да/нет» — qT (да) и qN или «нет правила» (нет). Комментарий — после <span class="tr-mono">//</span>.</p>
 <p><b>Рецепт:</b> 1) опиши идею словами; 2) каждый этап — своё состояние; 3) для каждого состояния перебери все символы (0, 1, B, служебные X/Y); 4) проверь на крайних входах. Приём «на 5»: <b>пометить символ (X), сбегать, вернуться</b>.</p>`},
-{t:'Контрольная на время',test:true,th:`<p>Три режима: <b>полная</b> — 10 задач со всех шагов за 30 минут; <b>как на КР</b> — 5 задач (одна на Тьюринга) за 15 минут; <b>без Тьюринга</b> — 6, 12, 18 или 30 задач, 6 видов по кругу, по 3 минуты на задачу. Ответы проверяются после «Сдать», с разбором каждой.</p>`}
+{t:'Контрольная на время',test:true,th:`<p>Три режима: <b>полная</b> — 10 задач со всех шагов за 30 минут; <b>как на КР</b> — 5 задач (одна на Тьюринга) за 15 минут; <b>без Тьюринга</b> — 6, 12, 18 или 30 задач, 6 видов по кругу, по 3 минуты на задачу. Галочка «+ Карно» добавляет карты Карно. Ответы проверяются после «Сдать», с разбором каждой.</p>`},
+{t:'Карты Карно (siatki Karnaugha)',gens:[genKmap],th:`
+<p>Карта Карно — та же таблица истинности, только разложенная квадратом. Слева значения <b>${'AB'}</b>, сверху <b>CD</b> (для 3 переменных: слева A, сверху BC). Клетка = одна комбинация, в ней значение функции 0 или 1.</p>
+<ul><li>Порядок строк и столбцов <b>00, 01, 11, 10</b> (код Грея): соседние клетки отличаются одной цифрой.</li>
+<li><b>Обводим единицы</b> прямоугольниками по <b>1, 2, 4, 8</b> клеток. Группы — как можно <b>больше</b>, групп — как можно <b>меньше</b>, пересекаться можно.</li>
+<li><b>Края склеены</b>: левый столбец — сосед правого, верхняя строка — соседка нижней; 4 угла — одна группа.</li>
+<li><b>Читаем группу</b>: переменная не меняется и = 1 → <b>A</b>; не меняется и = 0 → <b><span class="ov">A</span></b> (пиши <span class="tr-mono">A'</span>); меняется → выкидываем. Буквы группы — умножение, группы между собой — <b>+</b>.</li></ul>
+<p>Пример: вся строка AB=11 → <b>AB</b>; весь столбец CD=11 → <b>CD</b>; f = <b>AB + CD</b>. Группа из 2 клеток даёт 3 буквы, из 4 — 2 буквы, из 8 — 1 букву.</p>
+<p>Сначала будут задачи «заполни карту» (кликаешь клетки), потом «упрости формулу». В ответе пиши отрицание апострофом: <span class="tr-mono">A'B + CD'</span>.</p>`}
 ];
 const BUILD=[
  {id:'inv',t:'Инверсия битов',d:'Каждый 0 заменить на 1, каждую 1 — на 0.',type:'tape',tests:[['101','010'],['0','1'],['1100','0011'],['1','0']],sol:'q0,0 -> q0,1,R\nq0,1 -> q0,0,R\nq0,B -> qH,B,S'},
@@ -209,9 +271,9 @@ function stepDone(i){const s=STEPS[i-1];if(s.build)return BUILD.every(b=>S.build
 function renderNav(){nav.innerHTML=STEPS.map((s,i)=>`<button class="${S.cur===i+1?'on':''}" data-i="${i+1}"><span>${i+1}. ${s.t}</span><span>${stepDone(i+1)?'✅':''}</span></button>`).join('')+'<button class="tr-reset" id="trReset">сбросить прогресс</button>';
  nav.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;save();renderNav();renderStep();});
  document.getElementById('trReset').onclick=()=>{if(confirm('Сбросить весь прогресс тренажёра?')){S={log:[],steps:{},build:{},tests:[],cur:1};save();renderNav();renderStep();}};}
-function log(step,task,a,ok){S.log.push({t:new Date().toISOString(),step,kind:task.kind,q:task.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a,exp:task.ans,ok});if(S.log.length>500)S.log=S.log.slice(-500);
+function log(step,task,a,ok){S.log.push({t:new Date().toISOString(),step,kind:task.kind,q:task.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a,exp:task.ansText||task.ans,ok});if(S.log.length>500)S.log=S.log.slice(-500);
  const s=st(step);s.all++;if(ok){s.ok++;s.streak++;if(s.streak>=3)s.done=true;}else s.streak=0;save();renderNav();}
-function check(task,a){return NORM[task.norm](a)===NORM[task.norm](task.ans);}
+function check(task,a){if(task.check)return task.check(a);return NORM[task.norm](a)===NORM[task.norm](task.ans);}
 let cur=null;
 function newTask(i){const s=STEPS[i-1],k=st(i);if(s.first&&k.all<s.first.length)return s.first[k.all]();return pick(s.gens)();}
 function renderStep(){const i=S.cur,s=STEPS[i-1];
@@ -225,23 +287,26 @@ function renderStep(){const i=S.cur,s=STEPS[i-1];
      if(!ok)all=false;lines.push(`<span class="${ok?'p':'f'}">${ok?'✔':'✘'} вход «${inp||'пусто'}» → ${got}; нужно ${b.type==='tape'?`«${exp}»`:(exp?'принять':'отвергнуть')}</span>`);});
     out.innerHTML=lines.join('<br>')+(all&&!bad.length?'<br><b class="p">Все тесты пройдены! 🎉</b>':'');
     if(all&&!bad.length)S.build[b.id]=true;S.log.push({t:new Date().toISOString(),step:8,kind:'МТ строим: '+b.t,q:'',a:ta.value,exp:'',ok:all&&!bad.length});save();renderNav();box.querySelector('h3').textContent=(S.build[b.id]?'✅ ':'')+b.t;};});return;}
- if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn go" id="tStart">Начать контрольную (30 мин)</button><button class="tr-btn" id="tStartReal">Как на КР: 5 задач (1 Тьюринг), 15 мин</button><span class="tr-hint">Без Тьюринга:</span><select class="tr-btn" id="tCount"><option>6</option><option selected>12</option><option>18</option><option>30</option></select><button class="tr-btn" id="tStartNo">Начать без Тьюринга (3 мин на задачу)</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/${t.n||10}</b>, ${t.time||t.min+' мин'}${t.mode==='real'?' · как на КР':t.noTM?' · без Тьюринга':''}</div>`).join('')}</div>`:'');panel.innerHTML=h;
+ if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn go" id="tStart">Начать контрольную (30 мин)</button><button class="tr-btn" id="tStartReal">Как на КР: 5 задач (1 Тьюринг), 15 мин</button><span class="tr-hint">Без Тьюринга:</span><select class="tr-btn" id="tCount"><option>6</option><option selected>12</option><option>18</option><option>30</option></select><label class="tr-hint"><input type="checkbox" id="tKmap"> + Карно</label><button class="tr-btn" id="tStartNo">Начать без Тьюринга (3 мин на задачу)</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/${t.n||10}</b>, ${t.time||t.min+' мин'}${t.mode==='real'?' · как на КР':t.noTM?' · без Тьюринга':''}</div>`).join('')}</div>`:'');panel.innerHTML=h;
   document.getElementById('tStart').onclick=()=>startTest(false);document.getElementById('tStartNo').onclick=()=>startTest('no');document.getElementById('tStartReal').onclick=()=>startTest('real');return;}
  const k=st(i);
  h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn go" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div>
  <div class="tr-stat">Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}</div></div>`;
  panel.innerHTML=h;nextTask();}
-function nextTask(){const i=S.cur;cur=newTask(i);document.getElementById('tq').innerHTML=cur.q;const a=document.getElementById('ta');a.value='';a.disabled=false;a.focus();
+function nextTask(){const i=S.cur;cur=newTask(i);const tq=document.getElementById('tq');tq.innerHTML=cur.q;const a=document.getElementById('ta');a.value='';a.disabled=false;a.style.display=cur.grid?'none':'';
+ if(cur.grid){cur.sel=new Set();tq.insertAdjacentHTML('beforeend',kTable(cur.n,[],{click:true}));tq.querySelectorAll('td.kclk').forEach(td=>td.onclick=()=>{if(td.classList.contains('lock'))return;const m=+td.dataset.m;if(cur.sel.has(m)){cur.sel.delete(m);td.textContent='';td.classList.remove('k1');}else{cur.sel.add(m);td.textContent='1';td.classList.add('k1');}a.value=[...cur.sel].sort((x,y)=>x-y).join(',');});}
+ else a.focus();
  document.getElementById('tc').disabled=false;document.getElementById('tn').disabled=false;document.getElementById('tx').disabled=true;const f=document.getElementById('tf');f.className='tr-fb';f.innerHTML='';
  document.getElementById('tc').onclick=()=>answer(false);document.getElementById('tn').onclick=()=>answer(true);document.getElementById('tx').onclick=()=>renderStep();
  a.onkeydown=e=>{if(e.key==='Enter'){if(!document.getElementById('tc').disabled)answer(false);else renderStep();}};}
-function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&!a.trim())return;const ok=!giveUp&&check(cur,a);log(S.cur,cur,giveUp?'(не знаю)':a,ok);
- const f=document.getElementById('tf');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ <b>Верно!</b>':giveUp?`Правильный ответ: <b class="tr-mono">${cur.ans}</b>`:`❌ Не так. Ты ответил <b class="tr-mono">${esc(a)}</b>, правильно <b class="tr-mono">${cur.ans}</b>.`)+'<br>'+cur.expl;
+function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&!a.trim()&&!cur.grid)return;const ok=!giveUp&&check(cur,a);
+ const shown=cur.grid?(a?a.split(',').map(m=>bin(+m,cur.n)).join(','):'(пусто)'):a;log(S.cur,cur,giveUp?'(не знаю)':shown,ok);if(cur.grid)document.querySelectorAll('#tq td.kclk').forEach(td=>td.classList.add('lock'));
+ const f=document.getElementById('tf');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ <b>Верно!</b>':giveUp?`Правильный ответ: <b class="tr-mono">${cur.ans}</b>`:cur.grid?'❌ Не так. Правильная карта:':`❌ Не так. Ты ответил <b class="tr-mono">${esc(a)}</b>, правильно <b class="tr-mono">${cur.ans}</b>.`+(cur.note?`<br>${cur.note}`:''))+'<br>'+cur.expl;
  document.getElementById('ta').disabled=true;document.getElementById('tc').disabled=true;document.getElementById('tn').disabled=true;const x=document.getElementById('tx');x.disabled=false;x.focus();
  const k=st(S.cur);document.querySelector('.tr-stat').innerHTML=`Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;}
 let timerId=null;
-function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,genFrac,genGroup,genArith,genU2];let gens;
- if(mode==='no'){const n=+document.getElementById('tCount').value;gens=[];for(let i=0;i<n;i++)gens.push(six[i%6]);}
+function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,genFrac,genGroup,genArith,genU2];if(document.getElementById('tKmap').checked)six.push(()=>genKmapS());let gens;
+ if(mode==='no'){const n=+document.getElementById('tCount').value;gens=[];for(let i=0;i<n;i++)gens.push(six[i%six.length]);}
  else if(mode==='real'){gens=[pick([genToDec,genFromDec]),pick([genFrac,genGroup]),genArith,genU2,genTrace];}
  else gens=[genToDec,genFromDec,genFrac,genGroup,genArith,genArith,genU2,genU2,genTrace,genTrace];
  const N=gens.length,LIM=mode==='real'?900:mode==='no'?N*180:1800;const T=gens.map(g=>g());const t0=Date.now();
@@ -250,10 +315,10 @@ function startTest(mode){const noTM=mode==='no';const six=[genToDec,genFromDec,g
  timerId=setInterval(()=>{const left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){clearInterval(timerId);submit();return;}tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;},500);
  function submit(){clearInterval(timerId);let score=0;body.querySelectorAll('.tr-tq').forEach((el,j)=>{const inp=el.querySelector('input'),t=T[j],ok=!!inp.value.trim()&&check(t,inp.value);if(ok)score++;inp.disabled=true;
    const f=el.querySelector('.tr-fb');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ Верно':`❌ Ответ: <b class="tr-mono">${t.ans}</b>`)+'<br>'+t.expl;
-   S.log.push({t:new Date().toISOString(),step:9,kind:'КР: '+t.kind,q:t.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a:inp.value,exp:t.ans,ok});});
+   if(!ok&&t.note&&inp.value.trim())f.innerHTML=f.innerHTML.replace('<br>','<br>'+t.note+'<br>');S.log.push({t:new Date().toISOString(),step:9,kind:'КР: '+t.kind,q:t.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a:inp.value,exp:t.ansText||t.ans,ok});});
   const sec=Math.round((Date.now()-t0)/1000),min=Math.round(sec/60),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');S.tests.push({t:new Date().toISOString(),score,n:N,min,time,noTM,mode:mode||'full'});save();renderNav();tm.textContent=`Итог: ${score}/${N} за ${time}`;document.getElementById('tSubmit').disabled=true;['tStart','tStartNo','tStartReal'].forEach(id=>document.getElementById(id).disabled=false);document.getElementById('tStart').textContent='Ещё раз';}
  document.getElementById('tSubmit').onclick=submit;}
-window.__trainer={S:()=>S,gens:{genToDec,genFromDec,genFrac,genGroup,genArith,genU2,genTrace,genValid},check,BUILD,parseRules,runTM};
+window.__trainer={S:()=>S,gens:{genToDec,genFromDec,genFrac,genGroup,genArith,genU2,genTrace,genValid,genKmapS,genKmapFill},minCover,parseF,check,BUILD,parseRules,runTM};
 renderNav();renderStep();
 })();
 </script>
