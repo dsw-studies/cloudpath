@@ -272,7 +272,7 @@
       ['12:30–14:00','Analiza matematyczna 1','Wykład · WykS','Distance learning','mgr Janusz Grabski','Zaliczenie ocena'],
       ['14:15–15:45','Fizyka 1','Wykład · WykS','Distance learning','mgr Artur Rokosa','Egzamin'],
       ['16:00–17:30','Algebra liniowa z geometrią analityczną','Wykład · WykS','Distance learning','mgr Janusz Grabski','Egzamin'],
-      ['17:45–20:00','Matematyka (zajęcia dodatkowe, razem z GiK)','Zajęcia · 3 h lekcyjne','Distance learning','mgr Janusz Grabski','—']
+      ['17:45–20:00','Matematyka — zajęcia uzupełniające (KURS1S, z GiK)','Zajęcia · 3 h lekcyjne · Teams','Distance learning','mgr Janusz Grabski','Zaliczenie — warunek zaliczenia semestru']
     ]},
     {date:'2027-01-11',remote:true,items:[
       ['09:00–10:30','Etyka inżyniera i prawo autorskie','Wykład · WykS','Distance learning','dr inż. Joanna Nowicka','Zaliczenie ocena'],
@@ -317,7 +317,7 @@
       ['12:30–14:00','Analiza matematyczna 1','Wykład · WykS','Distance learning','mgr Janusz Grabski','Zaliczenie ocena'],
       ['14:15–15:45','Algebra liniowa z geometrią analityczną','Wykład · WykS','Distance learning','mgr Janusz Grabski','Egzamin'],
       ['16:00–17:30','Fizyka 1','Wykład · WykS','Distance learning','mgr Artur Rokosa','Egzamin'],
-      ['18:15–20:30','Matematyka (zajęcia dodatkowe, razem z GiK)','Zajęcia · 3 h lekcyjne','Distance learning','mgr Janusz Grabski','—']
+      ['18:15–20:30','Matematyka — zajęcia uzupełniające (KURS1S, z GiK)','Zajęcia · 3 h lekcyjne · Teams','Distance learning','mgr Janusz Grabski','Zaliczenie — warunek zaliczenia semestru']
     ]},
     {date:'2027-01-25',free:true,items:[]},
     {date:'2027-01-26',items:[
@@ -336,13 +336,13 @@
     {date:'2027-01-29',items:[
       ['14:15–15:45','Algebra liniowa z geometrią analityczną','Wykład · WykS','S55 111','mgr Janusz Grabski','Egzamin'],
       ['16:00–17:30','Fizyka 1','Wykład · WykS','S55 111','mgr Artur Rokosa','Egzamin'],
-      ['18:15–20:30','Matematyka (zajęcia dodatkowe, razem z GiK)','Zajęcia · 3 h lekcyjne','Distance learning','mgr Janusz Grabski','—']
+      ['18:15–20:30','Matematyka — zajęcia uzupełniające (KURS1S, z GiK)','Zajęcia · 3 h lekcyjne · Teams','Distance learning','mgr Janusz Grabski','Zaliczenie — warunek zaliczenia semestru']
     ]},
     {date:'2027-02-05',remote:true,items:[
-      ['18:15–20:30','Matematyka (zajęcia dodatkowe, razem z GiK)','Zajęcia · 3 h lekcyjne','Distance learning','mgr Janusz Grabski','—']
+      ['18:15–20:30','Matematyka — zajęcia uzupełniające (KURS1S, z GiK)','Zajęcia · 3 h lekcyjne · Teams','Distance learning','mgr Janusz Grabski','Zaliczenie — warunek zaliczenia semestru']
     ]},
     {date:'2027-02-12',remote:true,items:[
-      ['16:00–18:15','Matematyka (zajęcia dodatkowe, razem z GiK)','Zajęcia · 3 h lekcyjne','Distance learning','mgr Janusz Grabski','—']
+      ['16:00–18:15','Matematyka — zajęcia uzupełniające (KURS1S, z GiK)','Zajęcia · 3 h lekcyjne · Teams','Distance learning','mgr Janusz Grabski','Zaliczenie — warunek zaliczenia semestru']
     ]}
   ];
 
