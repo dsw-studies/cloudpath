@@ -36,6 +36,11 @@
 .tr-mono{font-family:Consolas,monospace}
 .tr-timer{font:700 26px Consolas,monospace;color:#4fd8c4}
 .tr-tq{border-top:1px solid #1f3346;padding:12px 0}
+.tr-col{border-collapse:collapse;margin:6px 0 12px;font:20px/1.25 Consolas,monospace}
+.tr-card .tr-col td{border:0;padding:1px 0;width:1.05em;text-align:center}
+.tr-col td.sg{width:1.4em;color:#9fb3c8}
+.tr-col tr.car td{font-size:13px;color:#ffb86b;height:14px}
+.tr-col tr.res td{border-top:2px solid #9fb3c8}
 details.tr-sol summary{cursor:pointer;color:#9fb3c8;margin-top:8px}
 </style>
 <script>
@@ -91,6 +96,15 @@ function genGroup(){const kind=pick(['2to16','2to8','16to2','8to2','16to8','8to1
  if(kind==='16to2'||kind==='8to2'){const base=kind==='16to2'?16:8,k=base===16?4:3,s=up(n,base);return{kind:base+' → 2',q:`Переведи <b class="tr-mono">${s}${sub(base)}</b> в двоичную`,ans:B,norm:'num',expl:`Каждую цифру заменяем ${k} битами:<br>${[...s].map(c=>`${c} → ${parseInt(c,base).toString(2).padStart(k,'0')}`).join(', ')}<br>Ответ (без ведущих нулей): <b>${B}${sub(2)}</b>`};}
  const from=kind==='16to8'?16:8,to=from===16?8:16,s=up(n,from),kf=from===16?4:3,kt=to===16?4:3;
  return{kind:from+' → '+to,q:`Переведи <b class="tr-mono">${s}${sub(from)}</b> в систему ${to} через двоичную`,ans:up(n,to),norm:'num',expl:`1) Каждую цифру в ${kf} бита: ${[...s].map(c=>parseInt(c,from).toString(2).padStart(kf,'0')).join(' ')}<br>2) Перегруппировать по ${kt} справа: <span class="tr-mono">${groups(B,kt).join(' | ')}</span><br>3) → <b>${up(n,to)}${sub(to)}</b>`};}
+function colGrid(rows,W){return '<table class="tr-col">'+rows.map(r=>{const s=String(r.s||'').padStart(W,' ');return`<tr class="${r.c||''}"><td class="sg">${r.sg||''}</td>${[...s].map(ch=>`<td>${ch===' '?'':ch}</td>`).join('')}</tr>`}).join('')+'</table>';}
+function colViewAdd(x,y,b){const A=up(x,b),Bs=up(y,b),R=up(x+y,b),W=R.length;const pa=A.padStart(W,'0'),pb=Bs.padStart(W,'0');let c=0,car=Array(W).fill(' ');
+ for(let i=W-1;i>=0;i--){const s=parseInt(pa[i],b)+parseInt(pb[i],b)+c;c=Math.floor(s/b);if(c&&i>0)car[i-1]='1';}
+ return colGrid([{s:car.join(''),c:'car',sg:''},{s:A},{s:Bs,sg:'+'},{s:R,c:'res'}],W);}
+function colViewSub(x,y,b){const A=up(x,b),Bs=up(y,b),R=up(x-y,b),W=A.length;const pb=Bs.padStart(W,'0');let br=0,mk=Array(W).fill(' ');
+ for(let i=W-1;i>=0;i--){const u=parseInt(A[i],b)-br,v=parseInt(pb[i],b);if(u<v){br=1;if(i>0)mk[i-1]='•';}else br=0;}
+ return colGrid([{s:mk.join(''),c:'car'},{s:A},{s:Bs,sg:'−'},{s:R,c:'res'}],W)+(mk.includes('•')?'<div class="tr-hint">• — из этого разряда заняли 1 (он уменьшается на 1, а соседний справа получает +'+b+')</div>':'');}
+function colViewMul(X,Y,P){const rows=[{s:X},{s:Y,sg:'×'}];const parts=[...Y].reverse().map((d,i)=>(d==='1'?X:'0'.repeat(X.length))+' '.repeat(i));
+ parts.forEach((p,i)=>rows.push({s:p,c:i===0?'res':'',sg:i>0?'+':''}));rows.push({s:P,c:'res'});return colGrid(rows,Math.max(P.length,parts[parts.length-1].length));}
 function colAdd(x,y,b){const A=up(x,b),Bs=up(y,b),L=Math.max(A.length,Bs.length),pa=A.padStart(L,'0'),pb=Bs.padStart(L,'0');let c=0,out=[];
  for(let i=L-1;i>=0;i--){const u=parseInt(pa[i],b),v=parseInt(pb[i],b),s=u+v+c,r=s%b,nc=Math.floor(s/b);out.push(`разряд ${L-1-i}: ${dv(u)} + ${dv(v)}${c?' + 1 (перенос)':''} = ${s}`+(nc?` = ${b} + ${r} → пишем <b>${up(r,b)}</b>, перенос 1`:` → пишем <b>${up(r,b)}</b>`));c=nc;}
  if(c)out.push('остался перенос 1 → пишем его впереди');return out;}
@@ -99,10 +113,10 @@ function colSub(x,y,b){const A=up(x,b),Bs=up(y,b).padStart(A.length,'0');let br=
   if(u<v){u+=b;br=1;line+=` → не хватает, занимаем: +${b} → ${u} − ${v} = <b>${up(u-v,b)}</b>`;}else{br=0;line+=` = <b>${up(u-v,b)}</b>`;}out.push(line);}return out;}
 function genArith(){const kind=pick(['add2','add2','sub2','add8','sub8','add16','mul2']);
  if(kind==='mul2'){const x=rnd(5,27),y=rnd(3,7),X=up(x,2),Y=up(y,2);const parts=[];[...Y].reverse().forEach((d,i)=>{if(d==='1')parts.push(X+'0'.repeat(i))});
-  return{kind:'Умножение в 2',q:`Вычисли <b class="tr-mono">${X}${sub(2)} · ${Y}${sub(2)}</b> (ответ в двоичной)`,ans:up(x*y,2),norm:'num',expl:`Для каждой 1 во втором множителе берём первый, сдвинутый влево на её позицию:<br><span class="tr-mono">${parts.join(' + ')}</span> = <b>${up(x*y,2)}${sub(2)}</b><br>Проверка: ${x} · ${y} = ${x*y}`};}
+  return{kind:'Умножение в 2',q:`Вычисли <b class="tr-mono">${X}${sub(2)} · ${Y}${sub(2)}</b> (ответ в двоичной)`,ans:up(x*y,2),norm:'num',expl:colViewMul(X,Y,up(x*y,2))+`Для каждой цифры второго множителя (справа налево) пишем строку: 1 → копия первого числа, 0 → нули; каждая следующая строка сдвинута на 1 влево. Потом складываем:<br><span class="tr-mono">${parts.join(' + ')}</span> = <b>${up(x*y,2)}${sub(2)}</b><br>Проверка: ${x} · ${y} = ${x*y}`};}
  const b={add2:2,sub2:2,add8:8,sub8:8,add16:16}[kind];const big=b===2?rnd(20,120):rnd(60,900),sm=b===2?rnd(5,big-3):rnd(20,big-10);
- if(kind.startsWith('add')){const x=big,y=sm;return{kind:'Сложение в '+b,q:`Вычисли <b class="tr-mono">${up(x,b)}${sub(b)} + ${up(y,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(x+y,b),norm:'num',expl:colAdd(x,y,b).join('<br>')+`<br>Ответ: <b>${up(x+y,b)}${sub(b)}</b>. Проверка в десятичной: ${x} + ${y} = ${x+y}`};}
- return{kind:'Вычитание в '+b,q:`Вычисли <b class="tr-mono">${up(big,b)}${sub(b)} − ${up(sm,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(big-sm,b),norm:'num',expl:colSub(big,sm,b).join('<br>')+`<br>Ответ: <b>${up(big-sm,b)}${sub(b)}</b>. Проверка: ${big} − ${sm} = ${big-sm}`};}
+ if(kind.startsWith('add')){const x=big,y=sm;return{kind:'Сложение в '+b,q:`Вычисли <b class="tr-mono">${up(x,b)}${sub(b)} + ${up(y,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(x+y,b),norm:'num',expl:colViewAdd(x,y,b)+'<b>По разрядам, справа налево</b> (маленькие 1 сверху — переносы):<br>'+colAdd(x,y,b).join('<br>')+`<br>Ответ: <b>${up(x+y,b)}${sub(b)}</b>. Проверка в десятичной: ${x} + ${y} = ${x+y}`};}
+ return{kind:'Вычитание в '+b,q:`Вычисли <b class="tr-mono">${up(big,b)}${sub(b)} − ${up(sm,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(big-sm,b),norm:'num',expl:colViewSub(big,sm,b)+'<b>По разрядам, справа налево:</b><br>'+colSub(big,sm,b).join('<br>')+`<br>Ответ: <b>${up(big-sm,b)}${sub(b)}</b>. Проверка: ${big} − ${sm} = ${big-sm}`};}
 function genU2(){const kind=pick(['enc','enc','dec','dec','range']);const n=pick([8,8,8,6,4,10]);
  if(kind==='range')return{kind:'Диапазон U2',q:`Какой диапазон чисел можно записать в <b>${n}-битном</b> U2? Напиши «мин..макс»`,ans:`${-(2**(n-1))}..${2**(n-1)-1}`,norm:'range',expl:`n бит в U2: от −2<sup>n−1</sup> до 2<sup>n−1</sup>−1 → от ${-(2**(n-1))} до ${2**(n-1)-1}.`};
  if(kind==='enc'){const x=rnd(1,2**(n-1)),p=up(x,2).padStart(n,'0'),inv=[...p].map(c=>c==='0'?'1':'0').join(''),res=(2**n-x).toString(2).padStart(n,'0');
