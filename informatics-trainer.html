@@ -1,0 +1,240 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Конспект лекции по алгебре 11.12: комплексные числа — сопряжение, модуль, аргумент, полярные координаты, тригонометрическая форма, формула Муавра, (1+i)^2026."><meta name="robots" content="noindex,nofollow,noarchive"><title>Тренажёр информатики · CloudPath</title><link rel="icon" href="cloudpath-icon.svg"><link rel="stylesheet" href="dashboard.css?v=20261026-1"><link rel="stylesheet" href="enhanced.css?v=20261026-1"><link rel="stylesheet" href="authored-study.css?v=20261026-1"><style>.physics-task.authored-task{display:block}.lesson-card{margin:16px 0}.lesson-card h3{margin:16px 0 6px;color:#74ddcb}.lesson-card ul{color:#c1d1dc;line-height:1.7;padding-left:20px}.lesson-card table{border-collapse:collapse;width:100%;margin:10px 0;color:#c1d1dc}.lesson-card td,.lesson-card th{border:1px solid #29495e;padding:6px 10px;text-align:left}.lesson-card th{background:#102333}.board{margin:14px 0}.board img{width:100%;border-radius:10px;background:#fff;border:1px solid #29495e}.board figcaption,.plot figcaption{color:#8aa3b5;font-size:.9em;margin-top:6px}.authored-content>.lesson-card{min-width:0}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}.plot{margin:14px 0}.plot svg{width:100%;max-width:520px;background:#0b1a26;border:1px solid #29495e;border-radius:10px}</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><nav class="toc" aria-label="Навигация CloudPath"><div class="brand">CloudPath</div><a href="index.html" data-i18n-ru="⌂ Учебный кабинет" data-i18n-pl="⌂ Panel nauki" data-i18n-en="⌂ Study dashboard">⌂ Учебный кабинет</a><a href="schedule.html" data-i18n-ru="🗓 Расписание" data-i18n-pl="🗓 Plan zajęć" data-i18n-en="🗓 Schedule">🗓 Расписание</a><a href="colloquium-alg1.html" data-i18n-ru="📝 Коллоквиум · алгебра" data-i18n-pl="📝 Kolokwium · algebra" data-i18n-en="📝 Colloquium · algebra">📝 Коллоквиум · алгебра</a><a href="colloquium.html" data-i18n-ru="📝 Коллоквиум · матанализ" data-i18n-pl="📝 Kolokwium · analiza" data-i18n-en="📝 Colloquium · analysis">📝 Коллоквиум · матанализ</a><a href="physics-lectures.html" data-i18n-ru="Физика · конспект 1–4" data-i18n-pl="Fizyka · notatki 1–4" data-i18n-en="Physics · lectures 1–4">Физика · конспект 1–4</a><a href="physics-list-1.html" data-i18n-ru="Физика · задачи 1–26" data-i18n-pl="Fizyka · zadania 1–26" data-i18n-en="Physics · problems 1–26">Физика · задачи 1–26</a><a href="physics-list-2.html" data-i18n-ru="Физика · задачи 2.1–2.17" data-i18n-pl="Fizyka · zadania 2.1–2.17" data-i18n-en="Physics · problems 2.1–2.17">Физика · задачи 2.1–2.17</a><a href="physics-list-3.html" data-i18n-ru="Физика · задачи 3.1–3.20" data-i18n-pl="Fizyka · zadania 3.1–3.20" data-i18n-en="Physics · problems 3.1–3.20">Физика · задачи 3.1–3.20</a><a href="physics-lectures-5.html" data-i18n-ru="Физика · лекция 5 (колебания)" data-i18n-pl="Fizyka · wykład 5 (drgania)" data-i18n-en="Physics · lecture 5 (oscillations)">Физика · лекция 5 (колебания)</a><a href="physics-2026-10-30.html" data-i18n-ru="Физика 30.10" data-i18n-pl="Fizyka 30.10" data-i18n-en="Physics 30.10">Физика 30.10</a><a href="mathematics-2026-10-30.html" data-i18n-ru="Математика 30.10" data-i18n-pl="Matematyka 30.10" data-i18n-en="Maths 30.10">Математика 30.10</a><a href="python-basics.html" data-i18n-ru="Python с нуля" data-i18n-pl="Python od zera" data-i18n-en="Python from scratch">Python с нуля</a><a href="colloquium-phys.html" data-i18n-ru="Коллоквиум · Физика" data-i18n-pl="Kolokwium · Fizyka" data-i18n-en="Colloquium · Physics">Коллоквиум · Физика</a><a href="informatics-review.html" data-i18n-ru="Информатика: повтор" data-i18n-pl="Informatyka: powtórka" data-i18n-en="Informatics review">Информатика: повтор</a><a href="python-trainer.html" data-i18n-ru="Python: тренажёр" data-i18n-pl="Python: trener" data-i18n-en="Python trainer">Python: тренажёр</a><a href="informatics-2026-11-09.html" data-i18n-ru="Информатика 09.11" data-i18n-pl="Informatyka 09.11" data-i18n-en="Informatics 09.11">Информатика 09.11</a><a href="analysis-2026-12-04.html" data-i18n-ru="📐 Матанализ 04.12" data-i18n-pl="📐 Analiza 04.12" data-i18n-en="📐 Analysis 4 Dec">📐 Матанализ 04.12</a><a href="algebra-2026-12-04.html" data-i18n-ru="🧮 Алгебра 04.12" data-i18n-pl="🧮 Algebra 04.12" data-i18n-en="🧮 Algebra 4 Dec">🧮 Алгебра 04.12</a><a href="physics-2026-12-04.html" data-i18n-ru="🪐 Физика 04.12" data-i18n-pl="🪐 Fizyka 04.12" data-i18n-en="🪐 Physics 4 Dec">🪐 Физика 04.12</a><a href="physics-2026-11-20.html" data-i18n-ru="Физика 20.11" data-i18n-pl="Fizyka 20.11" data-i18n-en="Physics 20 Nov">Физика 20.11</a><a href="python-2026-11-20.html" data-i18n-ru="Python 20.11" data-i18n-pl="Python 20.11" data-i18n-en="Python 20.11">Python 20.11</a><a href="python-2026-11-06.html" data-i18n-ru="Python 06.11" data-i18n-pl="Python 06.11" data-i18n-en="Python 06.11">Python 06.11</a><a href="asd-zero.html" data-i18n-ru="ASD с нуля" data-i18n-pl="ASD od zera" data-i18n-en="ASD from scratch">ASD с нуля</a><a href="physics-zero.html" data-i18n-ru="Физика с нуля (листы 1–2)" data-i18n-pl="Fizyka od zera (listy 1–2)" data-i18n-en="Physics from scratch (lists 1–2)">Физика с нуля (листы 1–2)</a><a href="algorithms-2026-11-13.html" data-i18n-ru="ASD · графы и MST (13.11)" data-i18n-pl="ASD · grafy i MST (13.11)" data-i18n-en="ASD · graphs and MST (13 Nov)">ASD · графы и MST (13.11)</a><a href="informatics-notes.html" data-i18n-ru="Информатика · конспект" data-i18n-pl="Informatyka · notatki" data-i18n-en="Informatics · notes">Информатика · конспект</a><a href="informatics-list-1.html" data-i18n-ru="Информатика · задачи гр.1" data-i18n-pl="Informatyka · zadania gr.1" data-i18n-en="Informatics · group 1 tasks">Информатика · задачи гр.1</a><a href="lessons-2026-10-23.html" data-i18n-ru="Конспект 23.10" data-i18n-pl="Notatki 23.10" data-i18n-en="Notes 23 Oct">Конспект 23.10</a><a href="glossary.html" data-i18n-ru="Глоссарий (чайник)" data-i18n-pl="Słowniczek (dla początkujących)" data-i18n-en="Glossary (beginner)">Глоссарий (чайник)</a><a href="semesters.html" data-i18n-ru="Семестры 1–7" data-i18n-pl="Semestry 1–7" data-i18n-en="Semesters 1–7">Семестры 1–7</a><a href="specdeep.html" data-i18n-ru="Спец. курсы подробно" data-i18n-pl="Kursy specjalizacyjne szczegółowo" data-i18n-en="Specialization courses in detail">Спец. курсы подробно</a><a href="languages.html" data-i18n-ru="Языки" data-i18n-pl="Języki" data-i18n-en="Languages">Языки</a><a href="syntax.html" data-i18n-ru="Синтаксис языков" data-i18n-pl="Składnia języków" data-i18n-en="Language syntax">Синтаксис языков</a><a href="courses.html" data-i18n-ru="Бесплатные курсы" data-i18n-pl="Darmowe kursy" data-i18n-en="Free courses">Бесплатные курсы</a><a href="english.html" data-i18n-ru="Английский" data-i18n-pl="Angielski" data-i18n-en="English">Английский</a><a href="ai.html" data-i18n-ru="Работа с ИИ" data-i18n-pl="Praca z AI" data-i18n-en="Working with AI">Работа с ИИ</a><a href="tools.html" data-i18n-ru="Приложения" data-i18n-pl="Aplikacje" data-i18n-en="Apps">Приложения</a><a href="setup.html" data-i18n-ru="Установка с нуля" data-i18n-pl="Instalacja od zera" data-i18n-en="Setup from scratch">Установка с нуля</a><a href="certs.html" data-i18n-ru="Сертификаты" data-i18n-pl="Certyfikaty" data-i18n-en="Certificates">Сертификаты</a><a href="finance.html" data-i18n-ru="Финансы / RKM" data-i18n-pl="Finanse / RKM" data-i18n-en="Finance / RKM">Финансы / RKM</a><a href="housing.html" data-i18n-ru="Жильё" data-i18n-pl="Mieszkanie" data-i18n-en="Housing">Жильё</a><a href="parttime.html" data-i18n-ru="Подработка" data-i18n-pl="Praca dodatkowa" data-i18n-en="Part-time work">Подработка</a><a href="legal.html" data-i18n-ru="Легализация пребывания" data-i18n-pl="Legalizacja pobytu" data-i18n-en="Stay legalization">Легализация пребывания</a><a href="faq.html" data-i18n-ru="FAQ — если что-то пошло не так" data-i18n-pl="FAQ — gdy coś pójdzie nie tak" data-i18n-en="FAQ — if something goes wrong">FAQ — если что-то пошло не так</a><a href="resources.html" data-i18n-ru="Ресурсы" data-i18n-pl="Zasoby" data-i18n-en="Resources">Ресурсы</a><a href="university.html" data-i18n-ru="ABC студента DSW Ideis" data-i18n-pl="ABC studenta DSW Ideis" data-i18n-en="DSW Ideis student ABC">ABC студента DSW Ideis</a></nav><main class="main" id="main-content"><header class="hero"><div class="eyebrow">Podstawy informatyki · ćwiczenia 15.12.2026</div><h1>Тренажёр: от систем счисления до машины Тьюринга</h1><p>9 шагов. В каждом короткая теория и задачи, которые проверяются сразу. Шаг засчитывается после 3 правильных ответов подряд. Прогресс сохраняется в браузере.</p></header><div class="wrap">
+<div class="tr-layout"><aside class="tr-nav" id="trNav"></aside><section class="tr-panel" id="trPanel"></section></div>
+</div><footer>CloudPath · Тренажёр информатики</footer></main>
+<style>
+.tr-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.tr-layout{grid-template-columns:1fr}}
+.tr-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;background:#0f1c2a;border:1px solid #1f3346;border-radius:12px;padding:10px}
+.tr-nav button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;color:#9fb3c8;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.tr-nav button:hover{background:#152536;color:#e7ecf2}
+.tr-nav button.on{background:#152536;color:#4fd8c4;font-weight:600}
+.tr-nav .tr-reset{margin-top:8px;font-size:12px;color:#6b7f94;justify-content:center}
+.tr-card{background:#0f1c2a;border:1px solid #1f3346;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.tr-card h2{margin:0 0 10px;font-size:22px}
+.tr-card h3{margin:14px 0 6px;font-size:16px;color:#4fd8c4}
+.tr-card table{border-collapse:collapse;margin:8px 0}
+.tr-card td,.tr-card th{border:1px solid #2a3b4d;padding:4px 9px;text-align:center}
+.tr-card th{background:#132436}
+.tr-q{font-size:18px;margin:4px 0 12px;line-height:1.5}
+.tr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tr-in{flex:1;min-width:200px;font:18px Consolas,monospace;padding:9px 12px;background:#0b1622;color:#e7ecf2;border:1px solid #2a3b4d;border-radius:9px}
+.tr-btn{background:#152536;color:#4fd8c4;border:1px solid #24405a;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit}
+.tr-btn.main{background:#1f6f63;color:#fff;border-color:#2a9d8f}
+.tr-btn:disabled{opacity:.45;cursor:default}
+.tr-fb{margin-top:12px;padding:12px 14px;border-radius:10px;line-height:1.6;display:none}
+.tr-fb.ok{display:block;background:#10302a;border:1px solid #2a9d8f}
+.tr-fb.bad{display:block;background:#331a1d;border:1px solid #b5525c}
+.tr-stat{color:#8fa4b8;font-size:14px;margin-top:10px}
+.tr-dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.tr-dots i{width:12px;height:12px;border-radius:50%;background:#24384c;display:inline-block}
+.tr-dots i.f{background:#4fd8c4}
+.tr-done{color:#4fd8c4;font-weight:700}
+.tr-ta{width:100%;min-height:170px;font:14px/1.45 Consolas,monospace;background:#0b1622;color:#e7ecf2;border:1px solid #2a3b4d;border-radius:9px;padding:9px;margin:8px 0}
+.tr-tests{font:13px/1.6 Consolas,monospace}
+.tr-tests .p{color:#4fd8c4}.tr-tests .f{color:#ff8b94}
+.tr-hint{color:#9fb3c8;font-size:14px}
+.tr-mono{font-family:Consolas,monospace}
+.tr-timer{font:700 26px Consolas,monospace;color:#4fd8c4}
+.tr-tq{border-top:1px solid #1f3346;padding:12px 0}
+details.tr-sol summary{cursor:pointer;color:#9fb3c8;margin-top:8px}
+</style>
+<script>
+(function(){
+const KEY='infTrainer';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||!S.steps) S={log:[],steps:{},build:{},tests:[],cur:1};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const up=(n,b)=>n.toString(b).toUpperCase();
+const dv=v=>v>9?`${v.toString(16).toUpperCase()}(=${v})`:String(v);
+const sub=b=>`<sub>${b}</sub>`;
+const fmt=x=>String(+x.toFixed(8)).replace('.',',');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- normalizers ---------- */
+function nNum(s){s=String(s).trim().toUpperCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[₀-₉]+$/,'').replace(/[_(].*$/,'');
+ if(s.includes('.')){s=s.replace(/0+$/,'').replace(/\.$/,'');}
+ s=s.replace(/^0+(?=[0-9A-Z])/,''); if(s.startsWith('.'))s='0'+s; return s;}
+const NORM={
+ num:nNum,
+ exact:s=>String(s).replace(/\s+/g,''),
+ yesno:s=>{s=String(s).trim().toUpperCase();return /^(ДА|TAK|YES|Д|T|Y)$/.test(s)?'ДА':/^(НЕТ|NIE|NO|Н|N)$/.test(s)?'НЕТ':s;},
+ range:s=>(String(s).match(/[-−–]?\d+/g)||[]).map(x=>x.replace(/[−–]/,'-')).map(Number).join('..'),
+ tape:s=>String(s).replace(/[\s_□#]/g,'').replace(/^B+|B+$/g,''),
+ conf:s=>String(s).replace(/\s+/g,'').toLowerCase().replace(/[_□#]/g,'b')
+};
+
+/* ---------- generators ---------- */
+function weights(s,b){const L=s.length;const t=[...s].map((c,i)=>({c,v:parseInt(c,36),p:L-1-i}));
+ const tot=t.reduce((a,x)=>a+x.v*b**x.p,0);
+ return t.map(x=>`${dv(x.v)}·${b}<sup>${x.p}</sup>`).join(' + ')+'<br>= '+t.map(x=>x.v*b**x.p).join(' + ')+` = <b>${tot}</b>`;}
+function toDecFrom(s,b){return{kind:'Перевод в десятичную',q:`Переведи в десятичную: <b class="tr-mono">${s}${sub(b)}</b>`,ans:String(parseInt(s,b)),norm:'num',expl:'Каждую цифру умножаем на основание в степени позиции (позиции справа налево с 0):<br>'+weights(s,b)};}
+function genToDec(){const b=pick([2,2,8,16,16,3,5,6]);const n=b===2?rnd(20,250):rnd(30,700);return toDecFrom(up(n,b),b);}
+function validFrom(s,b){const bad=[...s].filter(c=>parseInt(c,36)>=b);const ok=!bad.length;
+ return{kind:'Допустимые цифры',q:`Может ли существовать число <b class="tr-mono">${s}${sub(b)}</b>? Ответь «да» или «нет».`,ans:ok?'ДА':'НЕТ',norm:'yesno',expl:ok?`Да: все цифры от 0 до ${b-1}.`:`Нет: в системе с основанием ${b} цифры только 0…${b-1}, а здесь есть ${[...new Set(bad)].join(', ')}.`};}
+function genValid(){const b=pick([2,3,5,6,8,8]);const L=rnd(3,4);const d=[];for(let i=0;i<L;i++)d.push(rnd(0,b-1));if(Math.random()<.5)d[rnd(0,L-1)]=rnd(b,Math.min(9,b+2));if(d[0]===0)d[0]=1;return validFrom(d.join(''),b);}
+function genFromDec(){const b=pick([2,2,8,16,16,5,6,3]);const n=b===2?rnd(20,300):rnd(50,999);const s=up(n,b);let x=n,L=[];
+ while(x>0){const q=Math.floor(x/b),r=x%b;L.push(`${x} : ${b} = ${q}, остаток <b>${up(r,b)}</b>${r>9?` (${r})`:''}`);x=q;}
+ return{kind:'Из десятичной',q:`Переведи <b class="tr-mono">${n}${sub(10)}</b> в систему с основанием <b>${b}</b>`,ans:s,norm:'num',expl:'Делим на '+b+' и записываем остатки:<br>'+L.join('<br>')+`<br>Читаем остатки <b>снизу вверх</b>: <b>${s}${sub(b)}</b>`};}
+function fracParts(){const m=rnd(2,5);let k=rnd(1,2**m-1);if(k%2===0)k=k-1||1;const ip=rnd(0,13);return{ip,k,m,val:ip+k/2**m,bin:up(ip,2)+'.'+k.toString(2).padStart(m,'0')};}
+function genFrac(){const F=fracParts();
+ if(Math.random()<.6){let f=F.k/2**F.m,L=[];while(f>0){const y=f*2,d=Math.floor(y);L.push(`${fmt(f)} · 2 = ${fmt(y)} → <b>${d}</b>`);f=y-d;}
+  return{kind:'Дробь 10 → 2',q:`Переведи <b class="tr-mono">${fmt(F.val)}${sub(10)}</b> в двоичную (целую и дробную часть; дробь пиши через запятую или точку)`,ans:F.bin,norm:'num',
+   expl:`Целая часть: ${F.ip} = ${up(F.ip,2)}${sub(2)} (делением на 2).<br>Дробная часть: умножаем на 2, целую часть результата выписываем:<br>${L.join('<br>')}<br>Читаем <b>сверху вниз</b>: <b>${F.bin.replace('.',',')}${sub(2)}</b>`};}
+ const [a,c]=F.bin.split('.');const t=[];[...a].forEach((d,i)=>{if(d==='1')t.push(`2<sup>${a.length-1-i}</sup>=${2**(a.length-1-i)}`)});[...c].forEach((d,i)=>{if(d==='1')t.push(`2<sup>−${i+1}</sup>=${fmt(2**-(i+1))}`)});
+ return{kind:'Дробь 2 → 10',q:`Переведи <b class="tr-mono">${F.bin.replace('.',',')}${sub(2)}</b> в десятичную`,ans:String(F.val),norm:'num',expl:`Складываем веса единиц (после запятой степени отрицательные):<br>${t.join(' + ')}<br>= <b>${fmt(F.val)}</b>`};}
+function groups(bin,k){const p=bin.padStart(Math.ceil(bin.length/k)*k,'0');const g=[];for(let i=0;i<p.length;i+=k)g.push(p.slice(i,i+k));return g;}
+function genGroup(){const kind=pick(['2to16','2to8','16to2','8to2','16to8','8to16']);const n=rnd(60,4000);const B=n.toString(2);
+ if(kind==='2to16'||kind==='2to8'){const k=kind==='2to16'?4:3,base=2**k,g=groups(B,k);return{kind:'2 → '+base,q:`Переведи <b class="tr-mono">${B}${sub(2)}</b> в систему ${base} <i>без</i> десятичной`,ans:up(n,base),norm:'num',expl:`Группы по ${k} бита справа налево (слева дополняем нулями):<br><span class="tr-mono">${g.join(' | ')}</span> → ${g.map(x=>up(parseInt(x,2),base)).join(' ')}<br>Ответ: <b>${up(n,base)}${sub(base)}</b>`};}
+ if(kind==='16to2'||kind==='8to2'){const base=kind==='16to2'?16:8,k=base===16?4:3,s=up(n,base);return{kind:base+' → 2',q:`Переведи <b class="tr-mono">${s}${sub(base)}</b> в двоичную`,ans:B,norm:'num',expl:`Каждую цифру заменяем ${k} битами:<br>${[...s].map(c=>`${c} → ${parseInt(c,base).toString(2).padStart(k,'0')}`).join(', ')}<br>Ответ (без ведущих нулей): <b>${B}${sub(2)}</b>`};}
+ const from=kind==='16to8'?16:8,to=from===16?8:16,s=up(n,from),kf=from===16?4:3,kt=to===16?4:3;
+ return{kind:from+' → '+to,q:`Переведи <b class="tr-mono">${s}${sub(from)}</b> в систему ${to} через двоичную`,ans:up(n,to),norm:'num',expl:`1) Каждую цифру в ${kf} бита: ${[...s].map(c=>parseInt(c,from).toString(2).padStart(kf,'0')).join(' ')}<br>2) Перегруппировать по ${kt} справа: <span class="tr-mono">${groups(B,kt).join(' | ')}</span><br>3) → <b>${up(n,to)}${sub(to)}</b>`};}
+function colAdd(x,y,b){const A=up(x,b),Bs=up(y,b),L=Math.max(A.length,Bs.length),pa=A.padStart(L,'0'),pb=Bs.padStart(L,'0');let c=0,out=[];
+ for(let i=L-1;i>=0;i--){const u=parseInt(pa[i],b),v=parseInt(pb[i],b),s=u+v+c,r=s%b,nc=Math.floor(s/b);out.push(`разряд ${L-1-i}: ${dv(u)} + ${dv(v)}${c?' + 1 (перенос)':''} = ${s}`+(nc?` = ${b} + ${r} → пишем <b>${up(r,b)}</b>, перенос 1`:` → пишем <b>${up(r,b)}</b>`));c=nc;}
+ if(c)out.push('остался перенос 1 → пишем его впереди');return out;}
+function colSub(x,y,b){const A=up(x,b),Bs=up(y,b).padStart(A.length,'0');let br=0,out=[];
+ for(let i=A.length-1;i>=0;i--){let u=parseInt(A[i],b)-br,v=parseInt(Bs[i],b);let line=`разряд ${A.length-1-i}: ${dv(parseInt(A[i],b))}${br?' − 1 (заём)':''} − ${dv(v)}`;
+  if(u<v){u+=b;br=1;line+=` → не хватает, занимаем: +${b} → ${u} − ${v} = <b>${up(u-v,b)}</b>`;}else{br=0;line+=` = <b>${up(u-v,b)}</b>`;}out.push(line);}return out;}
+function genArith(){const kind=pick(['add2','add2','sub2','add8','sub8','add16','mul2']);
+ if(kind==='mul2'){const x=rnd(5,27),y=rnd(3,7),X=up(x,2),Y=up(y,2);const parts=[];[...Y].reverse().forEach((d,i)=>{if(d==='1')parts.push(X+'0'.repeat(i))});
+  return{kind:'Умножение в 2',q:`Вычисли <b class="tr-mono">${X}${sub(2)} · ${Y}${sub(2)}</b> (ответ в двоичной)`,ans:up(x*y,2),norm:'num',expl:`Для каждой 1 во втором множителе берём первый, сдвинутый влево на её позицию:<br><span class="tr-mono">${parts.join(' + ')}</span> = <b>${up(x*y,2)}${sub(2)}</b><br>Проверка: ${x} · ${y} = ${x*y}`};}
+ const b={add2:2,sub2:2,add8:8,sub8:8,add16:16}[kind];const big=b===2?rnd(20,120):rnd(60,900),sm=b===2?rnd(5,big-3):rnd(20,big-10);
+ if(kind.startsWith('add')){const x=big,y=sm;return{kind:'Сложение в '+b,q:`Вычисли <b class="tr-mono">${up(x,b)}${sub(b)} + ${up(y,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(x+y,b),norm:'num',expl:colAdd(x,y,b).join('<br>')+`<br>Ответ: <b>${up(x+y,b)}${sub(b)}</b>. Проверка в десятичной: ${x} + ${y} = ${x+y}`};}
+ return{kind:'Вычитание в '+b,q:`Вычисли <b class="tr-mono">${up(big,b)}${sub(b)} − ${up(sm,b)}${sub(b)}</b> (ответ в системе ${b})`,ans:up(big-sm,b),norm:'num',expl:colSub(big,sm,b).join('<br>')+`<br>Ответ: <b>${up(big-sm,b)}${sub(b)}</b>. Проверка: ${big} − ${sm} = ${big-sm}`};}
+function genU2(){const kind=pick(['enc','enc','dec','dec','range']);const n=pick([8,8,8,6,4,10]);
+ if(kind==='range')return{kind:'Диапазон U2',q:`Какой диапазон чисел можно записать в <b>${n}-битном</b> U2? Напиши «мин..макс»`,ans:`${-(2**(n-1))}..${2**(n-1)-1}`,norm:'range',expl:`n бит в U2: от −2<sup>n−1</sup> до 2<sup>n−1</sup>−1 → от ${-(2**(n-1))} до ${2**(n-1)-1}.`};
+ if(kind==='enc'){const x=rnd(1,2**(n-1)),p=up(x,2).padStart(n,'0'),inv=[...p].map(c=>c==='0'?'1':'0').join(''),res=(2**n-x).toString(2).padStart(n,'0');
+  return{kind:'Запись в U2',q:`Запиши <b>−${x}</b> в коде U2 на <b>${n}</b> бит`,ans:res,norm:'exact',expl:`1) ${x} на ${n} бит: <span class="tr-mono">${p}</span><br>2) Инвертируем все биты: <span class="tr-mono">${inv}</span><br>3) Прибавляем 1: <span class="tr-mono"><b>${res}</b></span>`};}
+ const v=rnd(-(2**(n-1)),2**(n-1)-1),bits=(v<0?2**n+v:v).toString(2).padStart(n,'0');const t=[];[...bits].forEach((d,i)=>{if(d==='1')t.push(i===0?`−${2**(n-1)}`:String(2**(n-1-i)))});
+ return{kind:'Чтение U2',q:`Какое десятичное число записано в U2: <b class="tr-mono">${bits}</b>?`,ans:String(v),norm:'num',expl:`Старший бит весит −2<sup>${n-1}</sup> = −${2**(n-1)}, остальные как обычно:<br>${t.length?t.join(' + '):'0'} = <b>${v}</b>`};}
+
+/* ---------- Turing machine ---------- */
+const blank=s=>(s==='B'||s==='□'||s==='#'||s==='_')?'_':s;
+function parseRules(text){const r={},bad=[];text.split('\n').forEach((line,i)=>{let l=line.replace(/\/\/.*/,'').trim();if(!l)return;
+ l=l.replace(/δ/g,'').replace(/->|→|=>|=/g,',').replace(/[()]/g,' ');const t=l.split(/[\s,;]+/).filter(Boolean);
+ if(t.length!==5){bad.push(i+1);return;}const mv={L:-1,R:1,P:1,S:0,N:0}[t[4].toUpperCase()];if(mv===undefined){bad.push(i+1);return;}
+ r[t[0]+'|'+blank(t[1])]=[t[2],blank(t[3]),mv];});return{r,bad};}
+const HALT=new Set(['qH','qT','qN']);
+function runTM(r,input,max=3000){const tape={};[...input].forEach((c,i)=>tape[i]=blank(c));let h=0,q='q0',steps=0;
+ const cell=i=>tape[i]===undefined?'_':tape[i];
+ const conf=()=>{const ks=Object.keys(tape).map(Number).filter(i=>tape[i]!=='_');let lo=Math.min(h,...ks),hi=Math.max(h,...ks);const o=[];for(let i=lo;i<=hi;i++){if(i===h)o.push(q);o.push(cell(i)==='_'?'B':cell(i));}return o.join(' ');};
+ const confs=[conf()];
+ while(steps<max&&!HALT.has(q)){const t=r[q+'|'+cell(h)];if(!t)break;tape[h]=t[1];h+=t[2];q=t[0];steps++;confs.push(conf());}
+ const ks=Object.keys(tape).map(Number).filter(i=>tape[i]!=='_').sort((a,b)=>a-b);let out='';if(ks.length)for(let i=ks[0];i<=ks[ks.length-1];i++)out+=cell(i);
+ return{q,steps,out,loop:steps>=max,confs};}
+function rulesTable(text){const{r}=parseRules(text);const st=[],sy=[];Object.keys(r).forEach(k=>{const[q,a]=k.split('|');if(!st.includes(q))st.push(q);if(!sy.includes(a))sy.push(a);});
+ const sh=a=>a==='_'?'B':a;return'<table><tr><th>состояние</th>'+sy.map(a=>`<th>${sh(a)}</th>`).join('')+'</tr>'+st.map(q=>'<tr><td>'+q+'</td>'+sy.map(a=>{const t=r[q+'|'+a];return'<td class="tr-mono">'+(t?`${t[0]}, ${sh(t[1])}, ${t[2]<0?'L':t[2]>0?'R':'S'}`:'—')+'</td>'}).join('')+'</tr>').join('')+'</table>';}
+const TM={
+ inv:{name:'инверсия битов',rules:'q0,0 -> q0,1,R\nq0,1 -> q0,0,R\nq0,_ -> qH,_,S',inp:()=>up(rnd(4,15),2)},
+ inc:{name:'двоичный +1',rules:'q0,0 -> q0,0,R\nq0,1 -> q0,1,R\nq0,_ -> q1,_,L\nq1,1 -> q1,0,L\nq1,0 -> qH,1,S\nq1,_ -> qH,1,S',inp:()=>up(rnd(4,31),2)},
+ uadd:{name:'унарное сложение',rules:'q0,1 -> q0,1,R\nq0,+ -> q1,1,R\nq1,1 -> q1,1,R\nq1,_ -> q2,_,L\nq2,1 -> qH,_,S',inp:()=>'1'.repeat(rnd(1,3))+'+'+'1'.repeat(rnd(1,3))},
+ x2:{name:'умножение на 2',rules:'q0,0 -> q0,0,R\nq0,1 -> q0,1,R\nq0,_ -> qH,0,S',inp:()=>up(rnd(2,15),2)}
+};
+function genTrace(){const m=TM[pick(['inc','inc','inv','uadd','x2'])],inp=m.inp(),{r}=parseRules(m.rules),res=runTM(r,inp);
+ const head=`Машина «${m.name}». Старт: состояние q0, головка на первом символе, B — пустая клетка.${rulesTable(m.rules)}`;
+ const trace='Все конфигурации:<br><span class="tr-mono">'+res.confs.map((c,i)=>`${i}: ${c}`).join('<br>')+'</span>';
+ if(Math.random()<.5||res.steps<3)return{kind:'Прогон МТ: результат',q:head+`Что будет на ленте, когда машина остановится, если вход <b class="tr-mono">${inp}</b>?`,ans:res.out,norm:'tape',expl:trace+`<br>Результат: <b>${res.out||'(пусто)'}</b>`};
+ const k=rnd(2,res.steps-1);return{kind:'Прогон МТ: конфигурация',q:head+`Вход <b class="tr-mono">${inp}</b>. Запиши конфигурацию <b>после ${k}-го шага</b> в виде «символы, а перед символом под головкой — состояние», например <span class="tr-mono">1 0 q1 1 1</span>. Пустую клетку пиши B.`,ans:res.confs[k],norm:'conf',expl:trace+`<br>После шага ${k}: <b class="tr-mono">${res.confs[k]}</b>`};}
+
+/* ---------- steps ---------- */
+const STEPS=[
+{t:'Позиционная система → 10',gens:[genToDec,genToDec,genValid],first:[()=>toDecFrom('110110',2),()=>toDecFrom('157',8),()=>toDecFrom('B4',16),()=>toDecFrom('1021',3),()=>validFrom('2193',8)],th:`
+<p>Каждая цифра умножается на <b>основание в степени своей позиции</b>; позиции считаем справа налево с нуля:</p>
+<p class="tr-mono" style="font-size:17px">(a<sub>n</sub>…a<sub>1</sub>a<sub>0</sub>)<sub>b</sub> = a<sub>n</sub>·b<sup>n</sup> + … + a<sub>1</sub>·b + a<sub>0</sub></p>
+<ul><li>Цифры только <b>0 … b−1</b> (в восьмеричной нет 8 и 9).</li><li>В 16-ричной: <b>A=10, B=11, C=12, D=13, E=14, F=15</b>.</li><li>Степени двойки наизусть: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</li></ul>
+<h3>Примеры</h3><p>101101<sub>2</sub> = 32 + 8 + 4 + 1 = <b>45</b> &nbsp;·&nbsp; 2F<sub>16</sub> = 2·16 + 15 = <b>47</b> &nbsp;·&nbsp; 213<sub>5</sub> = 2·25 + 1·5 + 3 = <b>58</b></p>`},
+{t:'10 → любая система',gens:[genFromDec],th:`
+<p><b>Делим число на основание</b>, записываем остаток, частное снова делим — пока не получим 0. Ответ — остатки, прочитанные <b>снизу вверх</b>.</p>
+<p>Пример: 45 → 2: 45:2=22 r<b>1</b>; 22:2=11 r<b>0</b>; 11:2=5 r<b>1</b>; 5:2=2 r<b>1</b>; 2:2=1 r<b>0</b>; 1:2=0 r<b>1</b> → <b>101101<sub>2</sub></b>.</p>
+<p>Пример: 200 → 16: 200:16=12 r<b>8</b>; 12:16=0 r<b>12 = C</b> → <b>C8<sub>16</sub></b>. Остатки больше 9 сразу пиши буквой.</p>
+<p>Для двоичной можно и «вычитать степени»: 45 = 32+8+4+1 → единицы на позициях 5, 3, 2, 0.</p>`},
+{t:'Дроби',gens:[genFrac],th:`
+<p><b>10 → 2, дробная часть:</b> умножаем дробь на 2; целая часть результата (0 или 1) — очередная цифра; продолжаем с дробной частью, пока не станет 0. Читаем <b>сверху вниз</b>.</p>
+<p>0,6875·2 = <b>1</b>,375 → 0,375·2 = <b>0</b>,75 → 0,75·2 = <b>1</b>,5 → 0,5·2 = <b>1</b>,0 → <b>0,1011<sub>2</sub></b>.</p>
+<p><b>2 → 10:</b> после запятой веса 2<sup>−1</sup>=0,5, 2<sup>−2</sup>=0,25, 2<sup>−3</sup>=0,125, 2<sup>−4</sup>=0,0625, 2<sup>−5</sup>=0,03125.</p>
+<p>Целую и дробную части переводим <b>отдельно</b>, потом склеиваем.</p>`},
+{t:'2 ↔ 8 ↔ 16 напрямую',gens:[genGroup],th:`
+<p>8 = 2³, 16 = 2⁴, поэтому каждая 8-ричная цифра — ровно <b>3 бита</b>, 16-ричная — <b>4 бита</b>.</p>
+<ul><li><b>2 → 16</b>: режем на группы по 4 <b>справа налево</b>, слева дополняем нулями: 1|1010|0111 → 0001 1010 0111 → <b>1A7</b>.</li><li><b>2 → 8</b>: так же по 3: 110|100|111 → <b>647</b>.</li><li><b>16 → 2</b>: каждую цифру в 4 бита: 3F → 0011 1111.</li><li><b>16 → 8</b>: через двоичную — сначала по 4, потом перегруппировать по 3.</li></ul>
+<table><tr><th>16</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr><tr><th>2</th><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></table>`},
+{t:'Арифметика',gens:[genArith],th:`
+<p>Всё «в столбик», как в десятичной, но перенос и заём идут на <b>основание</b>, а не на 10.</p>
+<ul><li><b>Сложение</b>: если сумма в разряде ≥ b — пишем (сумма − b), переносим 1. В двоичной: 1+1 = 10, 1+1+1 = 11.</li><li><b>Вычитание</b>: не хватает — занимаем 1 у старшего разряда, это <b>+b</b> к текущему. В двоичной: 10 − 1 = 1.</li><li><b>Умножение в двоичной</b>: для каждой единицы множителя — сдвинутая копия первого числа, потом всё сложить.</li></ul>
+<p>Пример (8): 457 + 376: 7+6=13=8+<b>5</b> (перенос) → 5+7+1=13=8+<b>5</b> (перенос) → 4+3+1=8=8+<b>0</b> (перенос) → <b>1055<sub>8</sub></b>.</p>
+<p>Всегда проверяй переводом в десятичную.</p>`},
+{t:'Код U2',gens:[genU2],th:`
+<ul><li>В U2 на n бит старший бит имеет вес <b>−2<sup>n−1</sup></b>, остальные — обычные.</li><li>Диапазон: <b>−2<sup>n−1</sup> … 2<sup>n−1</sup>−1</b> (8 бит: −128 … 127).</li><li><b>Записать −x</b>: x в двоичной на n бит → <b>инвертировать</b> все биты → <b>+1</b>.</li><li><b>Прочитать</b>: старший бит 0 — обычное число; 1 — складываем −2<sup>n−1</sup> и веса остальных единиц.</li></ul>
+<p>−45 на 8 бит: 00101101 → 11010010 → <b>11010011</b>. &nbsp; 11101100 = −128 + 64 + 32 + 8 + 4 = <b>−20</b>.</p>`},
+{t:'Машина Тьюринга: прогон',gens:[genTrace],th:`
+<ul><li><b>Лента</b> (taśma) — бесконечная, в клетках символы; пустая клетка — <b>B</b> (на доске □ или #).</li><li><b>Головка</b> (głowica) читает и пишет символ под собой и сдвигается: <b>L</b>, <b>R</b> (P — prawo) или <b>S</b> (стоит).</li><li><b>Состояния</b>: старт <b>q0</b>, остановка <b>qH</b> (или qT — «да», qN — «нет»).</li><li><b>Функция перехода</b> δ(q, a) = (q′, b, ruch): «в состоянии q читаю a → пишу b, двигаюсь, перехожу в q′». Нет правила — машина стоит.</li></ul>
+<p><b>Конфигурация</b>: лента, а перед символом под головкой — состояние. Пример, машина +1 на входе 1011:</p>
+<p class="tr-mono">q0 1 0 1 1 → 1 q0 0 1 1 → 1 0 q0 1 1 → 1 0 1 q0 1 → 1 0 1 1 q0 B → 1 0 1 q1 1 → 1 0 q1 1 0 → 1 q1 0 0 0 → 1 qH 1 0 0</p>
+<p>Результат 1100 = 12 ✓. На каждом шаге: найди в таблице строку (состояние, символ под головкой) и сделай ровно то, что там написано.</p>`},
+{t:'Машина Тьюринга: строим',build:true,th:`
+<p>Пиши правила по одному на строку: <span class="tr-mono">q0,1 -&gt; q0,0,R</span> (можно и <span class="tr-mono">δ(q0,1)=(q0,0,R)</span>). Пустая клетка — <b>B</b> или <b>_</b>. Старт q0 на первом символе. Остановка: qH; для задач «да/нет» — qT (да) и qN или «нет правила» (нет). Комментарий — после <span class="tr-mono">//</span>.</p>
+<p><b>Рецепт:</b> 1) опиши идею словами; 2) каждый этап — своё состояние; 3) для каждого состояния перебери все символы (0, 1, B, служебные X/Y); 4) проверь на крайних входах. Приём «на 5»: <b>пометить символ (X), сбегать, вернуться</b>.</p>`},
+{t:'Контрольная на время',test:true,th:`<p>10 случайных задач со всех шагов, 30 минут. Ответы проверяются после «Сдать», с разбором каждой.</p>`}
+];
+const BUILD=[
+ {id:'inv',t:'Инверсия битов',d:'Каждый 0 заменить на 1, каждую 1 — на 0.',type:'tape',tests:[['101','010'],['0','1'],['1100','0011'],['1','0']],sol:'q0,0 -> q0,1,R\nq0,1 -> q0,0,R\nq0,B -> qH,B,S'},
+ {id:'x2',t:'Умножить двоичное число на 2',d:'Например 101 → 1010.',type:'tape',tests:[['101','1010'],['1','10'],['111','1110'],['10','100']],sol:'q0,0 -> q0,0,R\nq0,1 -> q0,1,R\nq0,B -> qH,0,S'},
+ {id:'even',t:'Чётное ли число?',d:'Двоичное число. Чётное → закончить в qT, нечётное → qN.',type:'accept',tests:[['10',1],['111',0],['0',1],['1101',0],['100',1],['1',0]],sol:'q0,0 -> q0,0,R\nq0,1 -> q0,1,R\nq0,B -> q1,B,L\nq1,0 -> qT,0,S\nq1,1 -> qN,1,S'},
+ {id:'inc',t:'Двоичный +1',d:'1011 → 1100, 111 → 1000.',type:'tape',tests:[['1011','1100'],['111','1000'],['0','1'],['1001','1010'],['1','10']],sol:'q0,0 -> q0,0,R\nq0,1 -> q0,1,R\nq0,B -> q1,B,L\nq1,1 -> q1,0,L\nq1,0 -> qH,1,S\nq1,B -> qH,1,S'},
+ {id:'uadd',t:'Унарное сложение',d:'111+11 → 11111 (n единиц + m единиц).',type:'tape',tests:[['111+11','11111'],['1+1','11'],['111+','111'],['+11','11']],sol:'q0,1 -> q0,1,R\nq0,+ -> q1,1,R\nq1,1 -> q1,1,R\nq1,B -> q2,B,L\nq2,1 -> qH,B,S'},
+ {id:'anbn',t:'0ⁿ1ⁿ (на 5)',d:'Принять слова 01, 0011, 000111 и пустое; отвергнуть 001, 011, 10, 0101.',type:'accept',tests:[['01',1],['0011',1],['000111',1],['',1],['001',0],['011',0],['10',0],['0101',0],['1',0]],sol:'q0,0 -> q1,X,R\nq0,Y -> q3,Y,R\nq0,B -> qT,B,S\nq1,0 -> q1,0,R\nq1,Y -> q1,Y,R\nq1,1 -> q2,Y,L\nq2,0 -> q2,0,L\nq2,Y -> q2,Y,L\nq2,X -> q0,X,R\nq3,Y -> q3,Y,R\nq3,B -> qT,B,S'},
+ {id:'pal',t:'Палиндром над {a,b} (на 5)',d:'abba, aba, a, пустое → да; ab, abab, aab → нет.',type:'accept',tests:[['abba',1],['aba',1],['',1],['a',1],['ab',0],['abab',0],['baab',1],['aab',0]],sol:'q0,a -> qa,B,R\nq0,b -> qb,B,R\nq0,B -> qT,B,S\nqa,a -> qa,a,R\nqa,b -> qa,b,R\nqa,B -> qa2,B,L\nqa2,a -> q3,B,L\nqa2,b -> qN,b,S\nqa2,B -> qT,B,S\nqb,a -> qb,a,R\nqb,b -> qb,b,R\nqb,B -> qb2,B,L\nqb2,b -> q3,B,L\nqb2,a -> qN,a,S\nqb2,B -> qT,B,S\nq3,a -> q3,a,L\nq3,b -> q3,b,L\nq3,B -> q0,B,R'}
+];
+
+/* ---------- UI ---------- */
+const nav=document.getElementById('trNav'),panel=document.getElementById('trPanel');
+const st=i=>S.steps[i]||(S.steps[i]={ok:0,all:0,streak:0,done:false});
+function stepDone(i){const s=STEPS[i-1];if(s.build)return BUILD.every(b=>S.build[b.id]);if(s.test)return S.tests.length>0;return st(i).done;}
+function renderNav(){nav.innerHTML=STEPS.map((s,i)=>`<button class="${S.cur===i+1?'on':''}" data-i="${i+1}"><span>${i+1}. ${s.t}</span><span>${stepDone(i+1)?'✅':''}</span></button>`).join('')+'<button class="tr-reset" id="trReset">сбросить прогресс</button>';
+ nav.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;save();renderNav();renderStep();});
+ document.getElementById('trReset').onclick=()=>{if(confirm('Сбросить весь прогресс тренажёра?')){S={log:[],steps:{},build:{},tests:[],cur:1};save();renderNav();renderStep();}};}
+function log(step,task,a,ok){S.log.push({t:new Date().toISOString(),step,kind:task.kind,q:task.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a,exp:task.ans,ok});if(S.log.length>500)S.log=S.log.slice(-500);
+ const s=st(step);s.all++;if(ok){s.ok++;s.streak++;if(s.streak>=3)s.done=true;}else s.streak=0;save();renderNav();}
+function check(task,a){return NORM[task.norm](a)===NORM[task.norm](task.ans);}
+let cur=null;
+function newTask(i){const s=STEPS[i-1],k=st(i);if(s.first&&k.all<s.first.length)return s.first[k.all]();return pick(s.gens)();}
+function renderStep(){const i=S.cur,s=STEPS[i-1];
+ let h=`<div class="tr-card"><h2>Шаг ${i}. ${s.t}</h2>${s.th}</div>`;
+ if(s.build){h+=BUILD.map(b=>`<div class="tr-card" id="b-${b.id}"><h3>${S.build[b.id]?'✅ ':''}${b.t}</h3><p>${b.d}</p><textarea class="tr-ta" spellcheck="false" placeholder="q0,0 -> q0,1,R">${esc((S.buildSrc||{})[b.id]||'')}</textarea><div class="tr-row"><button class="tr-btn main">Проверить на тестах</button></div><div class="tr-tests"></div><details class="tr-sol"><summary>показать решение</summary><pre class="tr-mono">${b.sol}</pre></details></div>`).join('');panel.innerHTML=h;
+  BUILD.forEach(b=>{const box=document.getElementById('b-'+b.id),ta=box.querySelector('textarea'),out=box.querySelector('.tr-tests');
+   box.querySelector('button').onclick=()=>{S.buildSrc=S.buildSrc||{};S.buildSrc[b.id]=ta.value;const{r,bad}=parseRules(ta.value);let all=true;const lines=[];
+    if(bad.length)lines.push(`<span class="f">⚠ не понял строки: ${bad.join(', ')} — формат q0,1 -&gt; q1,0,R</span>`);
+    b.tests.forEach(([inp,exp])=>{const res=runTM(r,inp);let ok,got;
+     if(b.type==='tape'){ok=!res.loop&&res.out===exp;got=res.loop?'зациклилась':`«${res.out}» (стоп в ${res.q})`;}else{ok=!res.loop&&((res.q==='qT')===!!exp);got=res.loop?'зациклилась':(res.q==='qT'?'принято (qT)':`отвергнуто (${res.q})`);}
+     if(!ok)all=false;lines.push(`<span class="${ok?'p':'f'}">${ok?'✔':'✘'} вход «${inp||'пусто'}» → ${got}; нужно ${b.type==='tape'?`«${exp}»`:(exp?'принять':'отвергнуть')}</span>`);});
+    out.innerHTML=lines.join('<br>')+(all&&!bad.length?'<br><b class="p">Все тесты пройдены! 🎉</b>':'');
+    if(all&&!bad.length)S.build[b.id]=true;S.log.push({t:new Date().toISOString(),step:8,kind:'МТ строим: '+b.t,q:'',a:ta.value,exp:'',ok:all&&!bad.length});save();renderNav();box.querySelector('h3').textContent=(S.build[b.id]?'✅ ':'')+b.t;};});return;}
+ if(s.test){h+=`<div class="tr-card" id="tst"><div class="tr-row"><button class="tr-btn main" id="tStart">Начать контрольную (30 мин)</button><span class="tr-timer" id="tTimer"></span></div><div id="tBody"></div></div>`+(S.tests.length?`<div class="tr-card"><h3>Прошлые попытки</h3>${S.tests.map(t=>`<div>${new Date(t.t).toLocaleString('ru-RU')}: <b>${t.score}/10</b>, ${t.min} мин</div>`).join('')}</div>`:'');panel.innerHTML=h;
+  document.getElementById('tStart').onclick=startTest;return;}
+ const k=st(i);
+ h+=`<div class="tr-card"><h3>Задача</h3><div class="tr-q" id="tq"></div><div class="tr-row"><input class="tr-in" id="ta" autocomplete="off" placeholder="ответ"><button class="tr-btn main" id="tc">Проверить</button><button class="tr-btn" id="tn">Не знаю</button><button class="tr-btn" id="tx" disabled>Следующая →</button></div><div class="tr-fb" id="tf"></div>
+ <div class="tr-stat">Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}</div></div>`;
+ panel.innerHTML=h;nextTask();}
+function nextTask(){const i=S.cur;cur=newTask(i);document.getElementById('tq').innerHTML=cur.q;const a=document.getElementById('ta');a.value='';a.disabled=false;a.focus();
+ document.getElementById('tc').disabled=false;document.getElementById('tn').disabled=false;document.getElementById('tx').disabled=true;const f=document.getElementById('tf');f.className='tr-fb';f.innerHTML='';
+ document.getElementById('tc').onclick=()=>answer(false);document.getElementById('tn').onclick=()=>answer(true);document.getElementById('tx').onclick=()=>renderStep();
+ a.onkeydown=e=>{if(e.key==='Enter'){if(!document.getElementById('tc').disabled)answer(false);else renderStep();}};}
+function answer(giveUp){const a=document.getElementById('ta').value;if(!giveUp&&!a.trim())return;const ok=!giveUp&&check(cur,a);log(S.cur,cur,giveUp?'(не знаю)':a,ok);
+ const f=document.getElementById('tf');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ <b>Верно!</b>':giveUp?`Правильный ответ: <b class="tr-mono">${cur.ans}</b>`:`❌ Не так. Ты ответил <b class="tr-mono">${esc(a)}</b>, правильно <b class="tr-mono">${cur.ans}</b>.`)+'<br>'+cur.expl;
+ document.getElementById('ta').disabled=true;document.getElementById('tc').disabled=true;document.getElementById('tn').disabled=true;const x=document.getElementById('tx');x.disabled=false;x.focus();
+ const k=st(S.cur);document.querySelector('.tr-stat').innerHTML=`Правильно подряд:<span class="tr-dots">${[0,1,2].map(j=>`<i class="${j<Math.min(k.streak,3)?'f':''}"></i>`).join('')}</span> · всего верно ${k.ok} из ${k.all} ${k.done?' · <span class="tr-done">шаг пройден ✅</span>':''}`;}
+let timerId=null;
+function startTest(){const gens=[genToDec,genFromDec,genFrac,genGroup,genArith,genArith,genU2,genU2,genTrace,genTrace];const T=gens.map(g=>g());const t0=Date.now();
+ const body=document.getElementById('tBody');body.innerHTML=T.map((t,j)=>`<div class="tr-tq"><div class="tr-q"><b>${j+1}.</b> ${t.q}</div><input class="tr-in" data-j="${j}" autocomplete="off"><div class="tr-fb"></div></div>`).join('')+'<div class="tr-row" style="margin-top:12px"><button class="tr-btn main" id="tSubmit">Сдать</button></div>';
+ document.getElementById('tStart').disabled=true;const tm=document.getElementById('tTimer');clearInterval(timerId);
+ timerId=setInterval(()=>{const left=1800-Math.floor((Date.now()-t0)/1000);if(left<=0){clearInterval(timerId);submit();return;}tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;},500);
+ function submit(){clearInterval(timerId);let score=0;body.querySelectorAll('.tr-tq').forEach((el,j)=>{const inp=el.querySelector('input'),t=T[j],ok=!!inp.value.trim()&&check(t,inp.value);if(ok)score++;inp.disabled=true;
+   const f=el.querySelector('.tr-fb');f.className='tr-fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✅ Верно':`❌ Ответ: <b class="tr-mono">${t.ans}</b>`)+'<br>'+t.expl;
+   S.log.push({t:new Date().toISOString(),step:9,kind:'КР: '+t.kind,q:t.q.replace(/<table[\s\S]*?<\/table>/g,'[таблица]').replace(/<[^>]+>/g,''),a:inp.value,exp:t.ans,ok});});
+  const min=Math.round((Date.now()-t0)/60000);S.tests.push({t:new Date().toISOString(),score,min});save();renderNav();tm.textContent=`Итог: ${score}/10`;document.getElementById('tSubmit').disabled=true;document.getElementById('tStart').disabled=false;document.getElementById('tStart').textContent='Ещё раз';}
+ document.getElementById('tSubmit').onclick=submit;}
+window.__trainer={S:()=>S,gens:{genToDec,genFromDec,genFrac,genGroup,genArith,genU2,genTrace,genValid},check,BUILD,parseRules,runTM};
+renderNav();renderStep();
+})();
+</script>
+<script src="site-enhancements.js?v=20261214-1"></script><script src="search-data.js?v=20261214-1"></script><script src="search-widget.js?v=20261116-1"></script></body></html>
