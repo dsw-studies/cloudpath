@@ -1,4 +1,4 @@
-﻿const CACHE = 'cloudpath-v95';
+const CACHE = 'cloudpath-v95';
 const CORE = [
   'content-i18n.js',
   '/practice-random.js',
